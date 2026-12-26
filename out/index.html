@@ -795,88 +795,170 @@ function selectForecast(id) {
 // ---------- lineage ----------
 function buildLineage() {
   const s = document.getElementById("lin");
+  const ERA_CUT = [1830, 1900, 1960, 2010];
+  const eraOf = y => ERAS[ERA_CUT.findIndex(c => y < c) < 0 ? 4 : ERA_CUT.findIndex(c => y < c)];
+  // nodes: curated lineage graph (movements, institutions, shocks) + social-web laws, events and emerging movements from the logic library
+  const nodes = D.graph.nodes.map(n => Object.assign({ src: "curated" }, n));
+  const byId = {}; nodes.forEach(n => byId[n.id] = n);
+  LG.nodes.filter(n => n.web === "social" && !byId[n.id] && n.kind !== "prediction").forEach(n => {
+    const t = n.kind === "law" ? "law" : n.kind === "event" ? "shock" : n.kind === "emerging" ? "emerging" : "movement";
+    const m = { id: n.id, name: n.name, type: t, year: n.year, era: eraOf(n.year), src: "logic" };
+    nodes.push(m); byId[m.id] = m;
+  });
   const eraOn = {}, relOn = {}; ERAS.forEach(e => eraOn[e] = true); Object.keys(REL_COL).forEach(r => relOn[r] = true);
-  let showInst = true, showPending = true;
-  const W = 1800, H = 760, X0 = 60, X1 = W - 60;
-  const nodes = D.graph.nodes.map(n => Object.assign({}, n)); const byId = {}; nodes.forEach(n => byId[n.id] = n);
-  // x by year with mild compression of the quiet 1900-1960 span
-  const yr = y => { return y; };
-  const xmin = 1780, xmax = 2030; nodes.forEach(n => n.x = X0 + (yr(n.year) - xmin) / (xmax - xmin) * (X1 - X0));
-  // y by 1-D relaxation
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  nodes.forEach(n => n.y = 60 + rnd() * (H - 120));
-  const links = D.graph.edges.filter(e => byId[e.src] && byId[e.dst]);
-  for (let it = 0; it < 400; it++) {
-    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i], b = nodes[j], dx = Math.abs(a.x - b.x);
-      if (dx < 70) { const dy = a.y - b.y, d = Math.abs(dy) + .1, f = (70 - dx) / 70 * 26 / d; const m = Math.sign(dy || (rnd() - .5)) * Math.min(f, 5); a.y += m; b.y -= m; }
-    }
-    links.forEach(e => { const a = byId[e.src], b = byId[e.dst], dy = (b.y - a.y) * 0.012; a.y += dy; b.y -= dy; });
-    nodes.forEach(n => n.y = Math.max(40, Math.min(H - 40, n.y)));
-  }
-  s.append(el("div", { class: "panel" }, el("div", { class: "ctl" },
-    el("b", {}, "Eras:"), ERAS.map((e, i) => el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { eraOn[e] = ev.target.checked; render(); } }), " ", el("span", { class: "dot", style: `background:${ERA_COL[i]}` }), e)),
-    el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { showInst = ev.target.checked; render(); } }), " institutions"),
-    el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { showPending = ev.target.checked; render(); } }), " pending-review edges")),
-    el("div", { class: "ctl" }, el("b", {}, "Edge types:"), Object.keys(REL_COL).map(r => el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { relOn[r] = ev.target.checked; render(); } }), " ", el("span", { style: `color:${REL_COL[r]}` }, "\u2501 "), r.replace(/_/g, " ")))),
-    el("div", { class: "sm mut" }, "Circles = movements, squares = institutions, diamonds = shock events. Horizontal axis is time. Click a node for provenance. Scroll to zoom, drag to pan. Dashed edges are LLM-proposed and await human review.")));
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}` });
-  s.append(el("div", { class: "panel", style: "padding:6px" }, svg));
-  const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node or edge."));
-  s.append(info);
-  let vb = { x: 0, y: 0, w: W, h: H };
-  const setVB = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  svg.addEventListener("wheel", ev => { ev.preventDefault(); const r = svg.getBoundingClientRect(), f = ev.deltaY > 0 ? 1.15 : 1 / 1.15; const mx = vb.x + (ev.clientX - r.left) / r.width * vb.w, my = vb.y + (ev.clientY - r.top) / r.height * vb.h; vb = { x: mx - (mx - vb.x) * f, y: my - (my - vb.y) * f, w: vb.w * f, h: vb.h * f }; setVB(); }, { passive: false });
-  let drag = null; svg.addEventListener("mousedown", ev => { drag = { x: ev.clientX, y: ev.clientY, vb: { ...vb } }; });
-  addEventListener("mouseup", () => drag = null);
-  addEventListener("mousemove", ev => { if (!drag) return; const r = svg.getBoundingClientRect(); vb.x = drag.vb.x - (ev.clientX - drag.x) / r.width * vb.w; vb.y = drag.vb.y - (ev.clientY - drag.y) / r.height * vb.h; setVB(); });
-  let selected = null;
-  function visNode(n) { return eraOn[n.era] && (showInst || n.type !== "institution"); }
-  function render() {
-    svg.replaceChildren();
-    const defs = sv("defs"); Object.entries(REL_COL).forEach(([r, c]) => defs.append(sv("marker", { id: "m_" + r, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, sv("path", { d: "M0,0 L10,5 L0,10 z", fill: c }))));
-    svg.append(defs);
-    for (let y = 1800; y <= 2020; y += 20) { const x = X0 + (y - xmin) / (xmax - xmin) * (X1 - X0); svg.append(sv("line", { x1: x, x2: x, y1: 10, y2: H - 10, stroke: "#18223a" }), sv("text", { x, y: H - 2, "text-anchor": "middle", fill: "#556" }, y)); }
-    D.graph.edges.forEach(e => {
-      const a = byId[e.src], b = byId[e.dst]; if (!a || !b || !relOn[e.rel] || !visNode(a) || !visNode(b)) return;
-      if (e.status === "pending_review" && !showPending) return;
-      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Math.abs(a.x - b.x) * 0.08;
-      const p = sv("path", { d: `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`, fill: "none", stroke: REL_COL[e.rel], "stroke-width": 0.8 + e.confidence * 1.6, opacity: .75, "marker-end": `url(#m_${e.rel})`, "stroke-dasharray": e.status === "pending_review" ? "5 4" : "", style: "cursor:pointer" });
-      p.addEventListener("mousemove", ev => showTip(ev, `${a.name} ${e.rel.replace(/_/g, " ")} ${b.name} (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`)); p.addEventListener("mouseleave", hideTip);
-      p.addEventListener("click", ev => { ev.stopPropagation(); showEdge(e, a, b); });
-      svg.append(p);
+  let showInst = false, showLaws = true, showEmerging = true, showPending = true, mode = "both", selected = null;
+  const vis = n => eraOn[n.era] && (showInst || n.type !== "institution") && (showLaws || n.src !== "logic" || n.type === "movement") && (showEmerging || n.type !== "emerging");
+  // logic-derived links among the visible nodes; a hidden social law or event in between becomes "via"
+  const pairKey = (a, b) => a < b ? a + "|" + b : b + "|" + a;
+  function logicEdges() {
+    const out = {}, V = id => byId[id] && vis(byId[id]);
+    LG.edges.forEach(e => {
+      if (V(e.src) && V(e.dst)) { out[e.src + ">" + e.dst] = { src: e.src, dst: e.dst, kind: e.kind, atoms: e.atoms, via: null }; return; }
+      if (V(e.src) && !V(e.dst) && LN[e.dst] && LN[e.dst].web === "social")
+        LG.edges.forEach(f => { if (f.src === e.dst && V(f.dst) && f.dst !== e.src && !out[e.src + ">" + f.dst]) out[e.src + ">" + f.dst] = { src: e.src, dst: f.dst, kind: f.kind, atoms: f.atoms, via: e.dst }; });
     });
-    nodes.forEach(n => {
-      if (!visNode(n)) return;
-      const ei = ERAS.indexOf(n.era), col = ERA_COL[ei], g = sv("g", { style: "cursor:pointer" });
-      let shape;
-      if (n.type === "movement") shape = sv("circle", { cx: n.x, cy: n.y, r: 6, fill: col, stroke: selected === n.id ? "#fff" : "none", "stroke-width": 2 });
-      else if (n.type === "institution") shape = sv("rect", { x: n.x - 4, y: n.y - 4, width: 8, height: 8, fill: "none", stroke: col, "stroke-width": selected === n.id ? 3 : 1.5 });
-      else shape = sv("path", { d: `M${n.x},${n.y - 7} L${n.x + 7},${n.y} L${n.x},${n.y + 7} L${n.x - 7},${n.y} Z`, fill: "#e06aa8" });
-      g.append(shape);
-      if (n.type !== "institution" || selected === n.id) g.append(sv("text", { x: n.x + 9, y: n.y + 3, fill: "#c9d3e8", style: "paint-order:stroke;stroke:#0c111b;stroke-width:3px" }, n.name.length > 30 ? n.name.slice(0, 29) + "\u2026" : n.name));
-      g.addEventListener("click", ev => { ev.stopPropagation(); selected = n.id; render(); showNode(n); });
-      g.addEventListener("mousemove", ev => showTip(ev, n.name + " (" + (n.year | 0) + ")")); g.addEventListener("mouseleave", hideTip);
+    return Object.values(out);
+  }
+  // agreement: a curated pair that the logic also links, directly or through one social node
+  const logicPairs = new Set();
+  LG.edges.forEach(e => {
+    logicPairs.add(pairKey(e.src, e.dst));
+    if (LN[e.dst] && LN[e.dst].web === "social") LG.edges.forEach(f => { if (f.src === e.dst && f.dst !== e.src) logicPairs.add(pairKey(e.src, f.dst)); });
+  });
+  const curatedPairs = new Set(D.graph.edges.map(e => pairKey(e.src, e.dst)));
+  const agrees = e => logicPairs.has(pairKey(e.src, e.dst));
+  // layout: time on x, first-fit rows on y (labels never collide horizontally within a row)
+  const W = 3400, H = 1150, X0 = 40, X1 = W - 260, ROWS = 28;
+  // decades after 1950 get 2.5x the width: that is where most nodes are
+  const warp = y => y <= 1950 ? y - 1780 : 170 + (y - 1950) * 2.5, x = y => X0 + warp(Math.min(y, 2032)) / warp(2032) * (X1 - X0);
+  const last = new Array(ROWS).fill(-1e9);
+  nodes.slice().sort((a, b) => a.year - b.year).forEach(n => {
+    n.x = n.type === "emerging" ? x(2026) + 70 : x(Math.max(1780, n.year)); let r = last.findIndex(v => v + 150 < n.x); if (r < 0) r = last.indexOf(Math.min(...last));
+    last[r] = n.x; n.y = 40 + r * ((H - 80) / (ROWS - 1));
+  });
+  const box = (lab, on, fn, sw) => el("label", { class: "sm", style: "margin-right:12px" }, el("input", Object.assign({ type: "checkbox", onchange: ev => { fn(ev.target.checked); render(); } }, on ? { checked: "checked" } : {})), " ", sw ? el("span", { class: "dot", style: "background:" + sw }) : null, lab);
+  const modeSel = el("select", { onchange: ev => { mode = ev.target.value; render(); } },
+    [["both", "Curated lineage + logic-derived links"], ["curated", "Curated lineage only"], ["logic", "Logic-derived links only"], ["agree", "Only where they agree"]].map(([v, l]) => el("option", { value: v }, l)));
+  const agreeN = D.graph.edges.filter(agrees).length;
+  s.append(el("div", { class: "panel" },
+    el("p", { class: "sm", style: "margin-top:0" }, "The movement lineage from the first build (analyst-curated edges plus LLM-extracted edges awaiting review), now laid over the links the logic library derives from its simulation. ",
+      el("b", {}, agreeN + " of " + D.graph.edges.length), " curated or LLM edges are also linked by the logic (thick, with a white outline). Laws, events and emerging movements from the logic library appear as squares, diamonds and dashed circles. Click a node or edge for its logic and evidence; click empty space (or press Esc) to see everything again."),
+    el("div", { class: "ctl" }, el("b", { class: "sm" }, "Links: "), modeSel, box("pending-review LLM edges", true, v => showPending = v), box("laws & events from the logic library", true, v => showLaws = v), box("emerging movements (2025-26)", true, v => showEmerging = v), box("institutions", false, v => showInst = v)),
+    el("div", { class: "ctl" }, el("b", { class: "sm" }, "Eras: "), ERAS.map((e, i) => box(e, true, v => eraOn[e] = v, ERA_COL[i]))),
+    el("div", { class: "ctl" }, el("b", { class: "sm" }, "Curated edge types: "), Object.keys(REL_COL).map(r => el("label", { class: "sm", style: "margin-right:10px" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { relOn[r] = ev.target.checked; render(); } }), " ", el("span", { style: `color:${REL_COL[r]}` }, "\u2501 "), r.replace(/_/g, " "))),
+      el("span", { class: "sm mut" }, "  Logic links: ", el("span", { style: "color:#8a97b3" }, "\u2504 enables "), el("span", { style: "color:#4cc38a" }, "\u2504 resolves "), el("span", { style: "color:#ef6a6a" }, "\u2504 defeats")))));
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, style: "display:block" });
+  const scroller = el("div", { class: "webscroll" }, svg);
+  let scale = 0.6; const zl = el("span", { class: "sm mut" });
+  const setScale = k => { const cx = (scroller.scrollLeft + scroller.clientWidth / 2) / scale; scale = Math.max(.35, Math.min(2.5, k)); svg.setAttribute("width", W * scale); svg.setAttribute("height", H * scale); scroller.scrollLeft = cx * scale - scroller.clientWidth / 2; zl.textContent = Math.round(scale * 100) + "%"; };
+  s.append(el("div", { class: "ctl" }, el("button", { class: "b", onclick: () => setScale(scale / 1.25) }, "Zoom out"), el("button", { class: "b", onclick: () => setScale(scale * 1.25) }, "Zoom in"),
+    el("button", { class: "b", onclick: () => setScale(scroller.clientWidth / W) }, "Fit whole timeline"), zl, el("span", { class: "sm mut" }, "Drag or scroll sideways to move through time.")));
+  s.append(scroller);
+  const info = el("div", { class: "panel", style: "margin-top:14px" }, el("span", { class: "mut" }, "Select a node or edge."));
+  s.append(info);
+  let drag = null, moved = 0;
+  scroller.addEventListener("mousedown", ev => { drag = { x: ev.clientX, y: ev.clientY, l: scroller.scrollLeft, t: scroller.scrollTop }; moved = 0; });
+  addEventListener("mouseup", () => drag = null);
+  scroller.addEventListener("mousemove", ev => { if (!drag) return; moved = Math.max(moved, Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y)); scroller.scrollLeft = drag.l - (ev.clientX - drag.x); scroller.scrollTop = drag.t - (ev.clientY - drag.y); });
+  const clear = () => { selected = null; render(); info.replaceChildren(el("span", { class: "mut" }, "Select a node or edge.")); };
+  svg.addEventListener("click", () => { if (moved < 5) clear(); });
+  addEventListener("keydown", ev => { if (ev.key === "Escape" && s.classList.contains("on")) clear(); });
+  const LCOL = { enables: "#8a97b3", resolves: "#4cc38a", defeats: "#ef6a6a" };
+  function render() {
+    svg.replaceChildren(); svg.setAttribute("width", W * scale); svg.setAttribute("height", H * scale); zl.textContent = Math.round(scale * 100) + "%";
+    const defs = sv("defs"); Object.entries(Object.assign({}, REL_COL, LCOL)).forEach(([r, c]) => defs.append(sv("marker", { id: "lm_" + r, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, sv("path", { d: "M0,0 L10,5 L0,10 z", fill: c }))));
+    svg.append(defs);
+    for (let y = 1780; y <= 2030; y += 10) svg.append(sv("line", { x1: x(y), x2: x(y), y1: 10, y2: H - 24, stroke: y % 50 ? "#141c2e" : "#22304a" }), sv("text", { x: x(y), y: H - 8, "text-anchor": "middle", fill: "#667", style: "font-size:12px" }, y));
+    svg.append(sv("line", { x1: x(2026), x2: x(2026), y1: 10, y2: H - 24, stroke: "#f0b34a", "stroke-dasharray": "6 4" }),
+      sv("text", { x: x(2026) + 66, y: 26, fill: "#f0b34a", style: "font-size:12px" }, "emerging (2025-26)"));
+    const nbr = new Set(selected ? [selected] : []), draw = [];
+    const ok = (a, b) => a && b && vis(a) && vis(b);
+    if (mode !== "logic") D.graph.edges.forEach(e => {
+      const a = byId[e.src], b = byId[e.dst]; if (!ok(a, b) || !relOn[e.rel] || (e.status === "pending_review" && !showPending)) return;
+      if (mode === "agree" && !agrees(e)) return; draw.push(["c", e, a, b]);
+    });
+    if (mode !== "curated") logicEdges().forEach(e => {
+      if (mode === "agree" && !curatedPairs.has(pairKey(e.src, e.dst))) return;
+      if (mode === "both" && curatedPairs.has(pairKey(e.src, e.dst))) return;  // drawn once, as the agreeing curated edge
+      draw.push(["l", e, byId[e.src], byId[e.dst]]);
+    });
+    if (selected) draw.forEach(([, e]) => { if (e.src === selected) nbr.add(e.dst); if (e.dst === selected) nbr.add(e.src); });
+    draw.forEach(([t, e, a, b]) => {
+      const on = !selected || e.src === selected || e.dst === selected, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Math.abs(a.x - b.x) * 0.08, d = `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
+      const g = sv("g", { style: "cursor:pointer", opacity: selected ? (on ? 1 : .05) : 1 });
+      if (t === "c") {
+        const ag = agrees(e);
+        if (ag && mode !== "curated") g.append(sv("path", { d, fill: "none", stroke: "#ffffff", "stroke-width": 1.4 + e.confidence * 2.4, opacity: .55 }));
+        g.append(sv("path", { d, fill: "none", stroke: REL_COL[e.rel], "stroke-width": (ag && mode !== "curated" ? 1.2 : .7) + e.confidence * 1.4, opacity: .85, "marker-end": `url(#lm_${e.rel})`, "stroke-dasharray": e.status === "pending_review" ? "5 4" : "" }));
+        g.addEventListener("mousemove", ev => showTip(ev, `${a.name} ${e.rel.replace(/_/g, " ")} ${b.name} (${e.status.replace(/_/g, " ")}${ag ? "; logic agrees" : ""})`));
+        g.addEventListener("click", ev => { ev.stopPropagation(); edgeInfo(e, a, b); });
+      } else {
+        g.append(sv("path", { d, fill: "none", stroke: LCOL[e.kind], "stroke-width": 1.1, opacity: .6, "stroke-dasharray": "2 3", "marker-end": `url(#lm_${e.kind})` }));
+        g.addEventListener("mousemove", ev => showTip(ev, `Logic: ${a.name} ${e.kind} ${b.name}${e.via ? " via " + LN[e.via].name : ""} (${e.atoms.map(z => z.replace(/_/g, " ")).join(", ")})`));
+        g.addEventListener("click", ev => { ev.stopPropagation(); logicEdgeInfo(e, a, b); });
+      }
+      g.addEventListener("mouseleave", hideTip);
+      svg.append(g);
+    });
+    nodes.filter(vis).forEach(n => {
+      const col = ERA_COL[ERAS.indexOf(n.era)], g = sv("g", { style: "cursor:pointer", opacity: selected && !nbr.has(n.id) ? .25 : 1 }), sel = selected === n.id;
+      let shp;
+      if (n.type === "movement") shp = sv("circle", { cx: n.x, cy: n.y, r: 6.5, fill: col });
+      else if (n.type === "emerging") shp = sv("circle", { cx: n.x, cy: n.y, r: 6, fill: "#0c111b", stroke: col, "stroke-width": 2, "stroke-dasharray": "3 2" });
+      else if (n.type === "law") shp = sv("rect", { x: n.x - 5.5, y: n.y - 5.5, width: 11, height: 11, fill: col });
+      else if (n.type === "institution") shp = sv("rect", { x: n.x - 4, y: n.y - 4, width: 8, height: 8, fill: "none", stroke: col, "stroke-width": 1.5 });
+      else shp = sv("path", { d: `M${n.x},${n.y - 7} L${n.x + 7},${n.y} L${n.x},${n.y + 7} L${n.x - 7},${n.y} Z`, fill: "#e06aa8" });
+      if (sel) g.append(sv("circle", { cx: n.x, cy: n.y, r: 11, fill: "none", stroke: "#fff", "stroke-width": 2 }));
+      g.append(shp);
+      if (n.type !== "institution" || sel) g.append(sv("text", { x: n.x + 10, y: n.y + 4, fill: "#d5deef", style: "font-size:12px;paint-order:stroke;stroke:#0c111b;stroke-width:3px" }, n.name.length > 24 ? n.name.slice(0, 23) + "\u2026" : n.name));
+      g.addEventListener("click", ev => { ev.stopPropagation(); selected = n.id; render(); nodeInfo(n); });
+      g.addEventListener("mousemove", ev => showTip(ev, n.name + " (" + Math.floor(n.year) + ")" + (LN[n.id] ? " - " + LN[n.id].tenet : ""))); g.addEventListener("mouseleave", hideTip);
       svg.append(g);
     });
   }
-  function showNode(n) {
-    const out = D.graph.edges.filter(e => e.src === n.id), inn = D.graph.edges.filter(e => e.dst === n.id);
-    const line = (e, dir) => el("li", { class: "sm" }, dir === "out" ? `${e.rel.replace(/_/g, " ")} \u2192 ${byId[e.dst].name}` : `${byId[e.src].name} ${e.rel.replace(/_/g, " ")} \u2192 this`, ` (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`);
-    const hk = D.historical_kinds[n.id];
+  const nm = id => byId[id] ? byId[id].name : LN[id] ? LN[id].name : id;
+  const go = id => el("a", { href: "#", onclick: ev => { ev.preventDefault(); if (byId[id] && vis(byId[id])) { selected = id; render(); nodeInfo(byId[id]); } else openNode(id); } }, nm(id));
+  function nodeInfo(n) {
+    const L = LN[n.id], hk = D.historical_kinds[n.id];
+    const cout = D.graph.edges.filter(e => e.src === n.id), cin = D.graph.edges.filter(e => e.dst === n.id);
+    const lin = LG.edges.filter(e => e.dst === n.id), lout = LG.edges.filter(e => e.src === n.id);
+    const cross = lin.filter(e => LN[e.src] && LN[e.src].web !== "social");
+    const cLine = (e, dir) => el("li", { class: "sm" }, dir === "out" ? [e.rel.replace(/_/g, " "), " \u2192 ", go(e.dst)] : [go(e.src), " ", e.rel.replace(/_/g, " "), " \u2192 this"],
+      ` (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`, agrees(e) ? el("span", { class: "pill-ok" }, " logic agrees") : el("span", { class: "mut" }, " no logic link"));
+    const lLine = (e, dir) => el("li", { class: "sm" }, el("span", { style: "color:" + WEB_COL[LN[dir === "out" ? e.dst : e.src].web] }, "\u25CF "), dir === "out" ? [e.kind, " ", go(e.dst)] : [go(e.src), " ", e.kind, " this"], el("span", { class: "mut" }, " via " + e.atoms.map(z => z.replace(/_/g, " ")).join(", ")));
+    const env = L ? Object.assign(worldAt(L.year), L.inputs_at_emergence || {}) : null;
     info.replaceChildren(el("h3", {}, n.name, " ", el("span", { class: "tag" }, n.type), el("span", { class: "tag" }, Math.floor(n.year)), el("span", { class: "tag" }, n.era)),
-      LN[n.id] ? el("p", { class: "sm" }, el("b", {}, "Core logic: "), LN[n.id].tenet, "  ", el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(n.id); } }, "Open in Four Webs")) : null,
-      n.type === "movement" ? el("div", { class: "sm" }, "Curated form: ", el("b", {}, kindLabel(D.historical_kinds[n.id] && D.historical_kinds[n.id].curated)), " | LLM classifier: ", el("b", {}, kindLabel(hk && hk.pred)), hk && hk.pred === hk.curated ? el("span", { class: "pill-ok" }, " (agree)") : el("span", { class: "pill-warn" }, " (disagree)")) : null,
-      el("div", { class: "grid two" }, el("div", {}, el("b", { class: "sm" }, "Outgoing"), el("ul", { class: "tight" }, out.map(e => line(e, "out")))), el("div", {}, el("b", { class: "sm" }, "Incoming"), el("ul", { class: "tight" }, inn.map(e => line(e, "in"))))));
+      L ? el("p", { class: "sm" }, el("b", {}, "Core logic: "), L.tenet, "  ", el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(n.id); } }, "Open in Four Webs")) : el("p", { class: "sm mut" }, "Not in the logic library (an institution in the curated graph)."),
+      L && L.status.length ? el("p", { class: "sm" }, el("b", {}, "What happened to its logic: "), L.status.map((st, i) => el("span", {}, i ? "; " : "", Math.floor(st.year) + " ", el("b", { class: st.status.startsWith("won") ? "pill-ok" : st.status === "reactivated" ? "pill-warn" : "pill-bad" }, st.status), " after ", go(st.cause)))) : null,
+      hk ? el("div", { class: "sm" }, "Curated form: ", el("b", {}, kindLabel(hk.curated)), " | LLM classifier: ", el("b", {}, kindLabel(hk.pred)), hk.pred === hk.curated ? el("span", { class: "pill-ok" }, " (agree)") : el("span", { class: "pill-warn" }, " (disagree)")) : null,
+      el("div", { class: "grid two", style: "margin-top:8px" },
+        el("div", {}, L ? [el("h3", {}, "Its rule when it appeared"), ruleView(L, env)] : null,
+          cross.length ? [el("h3", { style: "margin-top:10px" }, "Driven by the other webs (" + cross.length + ")"), el("ul", { class: "tight" }, cross.map(e => lLine(e, "in")))] : null),
+        el("div", {}, el("h3", {}, "Curated lineage"), cin.length + cout.length ? el("ul", { class: "tight" }, cin.map(e => cLine(e, "in")), cout.map(e => cLine(e, "out"))) : el("div", { class: "sm mut" }, "None."),
+          el("h3", { style: "margin-top:10px" }, "Logic-derived links (" + (lin.length + lout.length) + ")"), el("ul", { class: "tight" }, lin.map(e => lLine(e, "in")), lout.map(e => lLine(e, "out"))))));
   }
-  function showEdge(e, a, b) {
+  function edgeInfo(e, a, b) {
     const ps = e.evidence.map(id => D.passages.find(p => p.id === id)).filter(Boolean);
+    const lk = LG.edges.filter(f => (f.src === e.src && f.dst === e.dst) || (f.src === e.dst && f.dst === e.src));
+    const via = [];
+    LG.edges.forEach(f => { if ((f.src === e.src || f.src === e.dst) && LN[f.dst] && LN[f.dst].web === "social") LG.edges.forEach(g => { if (g.src === f.dst && (g.dst === e.src || g.dst === e.dst) && g.dst !== f.src) via.push([f, g]); }); });
     info.replaceChildren(el("h3", {}, a.name, " ", el("span", { style: `color:${REL_COL[e.rel]}` }, e.rel.replace(/_/g, " ")), " ", b.name),
       el("div", { class: "sm" }, "Confidence " + pct(e.confidence) + (e.llm_confidence != null ? " (LLM " + pct(e.llm_confidence) + ")" : "") + " | status: ", el("b", {}, e.status.replace(/_/g, " ")), " | sources: " + e.sources.join(", ")),
+      el("div", { class: "panel", style: "margin:8px 0;background:#121a2b" }, el("b", { class: "sm" }, "Logic library: "),
+        lk.length || via.length ? el("ul", { class: "tight sm" }, lk.map(f => el("li", {}, go(f.src), " " + f.kind + " ", go(f.dst), el("span", { class: "mut" }, " via " + f.atoms.join(", ")))),
+          via.map(([f, g]) => el("li", {}, go(f.src), " " + f.kind + " ", go(f.dst), ", which " + g.kind + " ", go(g.dst))))
+          : el("span", { class: "sm pill-warn" }, "no link. The two nodes' rules share no fact that one changes and the other depends on.")),
       ps.length ? ps.map(p => el("div", { class: "panel", style: "margin:8px 0;background:#121a2b" }, el("div", { class: "sm" }, p.text), el("div", { class: "sm mut" }, "Primary artifact to link: " + p.artifact))) : el("div", { class: "sm pill-warn" }, "No source passage attached. Analyst judgment only; needs a primary artifact before use."));
   }
+  function logicEdgeInfo(e, a, b) {
+    info.replaceChildren(el("h3", {}, "Logic link: ", go(e.src), " ", el("span", { style: "color:" + LCOL[e.kind] }, e.kind), " ", go(e.dst)),
+      el("p", { class: "sm" }, (e.via ? ["Through ", go(e.via), ". "] : ""), "The shared facts: ", e.atoms.map(z => atomDesc(z)).join("; "), "."),
+      el("p", { class: "sm mut" }, KIND_LAB[e.kind] + ". Not in the curated lineage graph, so it is a candidate edge for review."));
+  }
   render();
+  scroller.scrollLeft = 0;
 }
+
 
 // ---------- shocks ----------
 (function () {
@@ -933,7 +1015,7 @@ function buildWebs() {
   const visible = n => webOn[n.web] && (showPred || n.kind !== "prediction");
   const ctl = (lab, on, fn, sw) => el("label", { class: "sm", style: "margin-right:12px" }, el("input", Object.assign({ type: "checkbox", onchange: ev => { fn(ev.target.checked); render(); } }, on ? { checked: "checked" } : {})), " ", sw ? el("span", { class: "sw", style: "background:" + sw }) : null, lab);
   s.append(el("div", { class: "panel" },
-    el("p", { class: "sm", style: "margin-top:0" }, "Four webs on one timeline, in separate bands. Every link is derived from the logic library, not drawn by hand. A link means a node changed a fact that another node's rule depends on: it ", el("b", {}, "enables"), " the other node, ", el("b", {}, "resolves"), " it (its demand was met and it became precedent), or ", el("b", {}, "defeats"), " it (its premise was falsified). Node size is pivotal score (direct links plus half its two-hop reach). Click a node to see its Catala logic and trace it. Use the zoom buttons, and drag or scroll sideways to move through time."),
+    el("p", { class: "sm", style: "margin-top:0" }, "Four webs on one timeline, in separate bands. Every link is derived from the logic library, not drawn by hand. A link means a node changed a fact that another node's rule depends on: it ", el("b", {}, "enables"), " the other node, ", el("b", {}, "resolves"), " it (its demand was met and it became precedent), or ", el("b", {}, "defeats"), " it (its premise was falsified). Node size is pivotal score (direct links plus half its two-hop reach). Click a node to see its Catala logic and trace it; click empty space (or press Esc) to see every node again. Use the zoom buttons, and drag or scroll sideways to move through time."),
     el("div", { class: "ctl" }, el("b", { class: "sm" }, "Webs: "), LG.webs.map(w => ctl(w.label, true, v => webOn[w.id] = v, WEB_COL[w.id]))),
     el("div", { class: "ctl" }, el("b", { class: "sm" }, "Links: "), ctl("enables", true, v => kindOn.enables = v, "#8a97b3"), ctl("resolves", true, v => kindOn.resolves = v, "#4cc38a"), ctl("defeats", true, v => kindOn.defeats = v, "#ef6a6a"),
       ctl("cross-web links only", false, v => crossOnly = v), ctl("contested premises (petrodollar readings)", true, v => contested = v), ctl("predictions", true, v => showPred = v), ctl("label every node", false, v => allLabels = v))));
@@ -947,12 +1029,16 @@ function buildWebs() {
     el("button", { class: "b", onclick: fit }, "Fit whole timeline"), zl, el("span", { class: "sm mut" }, "Scroll sideways to move through time.")));
   s.append(scroller);
   const side = el("div", { class: "panel list", style: "max-height:760px;overflow:auto" });
-  const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node."));
+  const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node. Click empty space to clear the selection."));
   s.append(el("div", { class: "grid webs-grid", style: "grid-template-columns:1fr 320px;gap:14px;margin-top:14px" }, info, side));
-  let drag = null;
-  scroller.addEventListener("mousedown", ev => drag = { x: ev.clientX, y: ev.clientY, l: scroller.scrollLeft, t: scroller.scrollTop });
+  let drag = null, moved = 0;
+  scroller.addEventListener("mousedown", ev => { drag = { x: ev.clientX, y: ev.clientY, l: scroller.scrollLeft, t: scroller.scrollTop }; moved = 0; });
   addEventListener("mouseup", () => drag = null);
-  scroller.addEventListener("mousemove", ev => { if (!drag) return; scroller.scrollLeft = drag.l - (ev.clientX - drag.x); scroller.scrollTop = drag.t - (ev.clientY - drag.y); });
+  scroller.addEventListener("mousemove", ev => { if (!drag) return; moved = Math.max(moved, Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y)); scroller.scrollLeft = drag.l - (ev.clientX - drag.x); scroller.scrollTop = drag.t - (ev.clientY - drag.y); });
+  // click on empty space (not a drag) clears the focus so every node shows again
+  const clear = () => { if (selected === null) return; selected = null; render(); info.replaceChildren(el("span", { class: "mut" }, "Select a node. Click empty space to clear the selection.")); };
+  svg.addEventListener("click", () => { if (moved < 5) clear(); });
+  addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("webs").classList.contains("on")) clear(); });
   function render() {
     svg.replaceChildren();
     LG.webs.forEach((w, wi) => {
