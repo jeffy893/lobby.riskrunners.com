@@ -76,6 +76,18 @@ Captured from `out/index.html` (headless Chrome). All figures come from the seed
 
 ![Methods](docs/screenshots/06-methods.png)
 
+## Hosting (GitHub Pages)
+
+`publish` writes the dashboard to `index.html` at the repository root as well as `out/index.html`. Pages is served from the `main` branch, root folder, with `CNAME` = lobby.riskrunners.com. The share image (`lobby-logo.png`, 1200x630), `favicon.png` and `apple-touch-icon.png` sit at the root next to it; `tests/render_assets.sh` re-renders them from `lobby-logo.svg` and `lobby-icon.svg`.
+
+## Media panel
+
+The "Media" tab on the right edge holds Video, Podcast and Slides, the same component as arbiter.riskrunners.com. Each tab shows a placeholder until its file exists in `media/`; see `media/README.md` for the file names.
+
+## Credentials
+
+The pipeline reads AWS credentials only from the standard AWS credential chain (environment or `~/.aws`). No keys, tokens or account identifiers are stored in this repository.
+
 ## License
 
 Proprietary, all rights reserved. See `LICENSE`.

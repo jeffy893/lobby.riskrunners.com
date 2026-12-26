@@ -3,9 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lobby RiskRunners: Ideological Lineage &amp; Institutionalization Forecast (POC)</title>
+<title>Lobby Intelligence: Movements, Money, Wars and Technology — Risk Runners</title>
+<meta name="description" content="Four webs of American history (social movements, economic and fiscal decisions, wars, technology), each node's logic written in Catala, the links between them derived from a simulation, and predictions for what comes next.">
+<meta name="author" content="Integral Mass">
+<meta name="theme-color" content="#0f1f3d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lobby.riskrunners.com/">
+<meta property="og:title" content="Lobby Intelligence: the logic that links movements, money, wars and technology">
+<meta property="og:description" content="Every movement, law, Fed decision, war and invention as a Catala rule. A simulated world from 1770 to today shows what turned into what, and what comes next.">
+<meta property="og:image" content="https://lobby.riskrunners.com/lobby-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Risk Runners: Lobby Intelligence. Four colored strands branching from one root on a navy square.">
+<meta property="og:site_name" content="Risk Runners Lobby">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://lobby.riskrunners.com/">
+<meta name="twitter:title" content="Lobby Intelligence: the logic that links movements, money, wars and technology">
+<meta name="twitter:description" content="Every movement, law, Fed decision, war and invention as a Catala rule. A simulated world from 1770 to today shows what turned into what, and what comes next.">
+<meta name="twitter:image" content="https://lobby.riskrunners.com/lobby-logo.png">
+<meta name="twitter:image:alt" content="Risk Runners: Lobby Intelligence. Four colored strands branching from one root on a navy square.">
 <style>
-:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d263a;--line:#2b3750;--tx:#e6eaf2;--mut:#93a0ba;--acc:#5ab0ff;--ok:#4cc38a;--warn:#f0b34a;--bad:#ef6a6a}
+:root{--accent:#1d4468;--bg:#0f1420;--panel:#171e2e;--panel2:#1d263a;--line:#2b3750;--tx:#e6eaf2;--mut:#93a0ba;--acc:#5ab0ff;--ok:#4cc38a;--warn:#f0b34a;--bad:#ef6a6a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -91,6 +112,7 @@ a{color:var(--acc)}a:visited{color:#8fc3ff}
 <section id="methods"></section>
 </main>
 <!--__FOOTER__-->
+<!--__MEDIA__-->
 <div class="tip" id="tip"></div>
 <script>
 const D = /*__DATA__*/null;
@@ -833,6 +855,8 @@ function meter(used, limit) {
   const [tab, arg] = (location.hash || "#overview").slice(1).split(":");
   show(tab in Object.fromEntries(TABS) ? tab : "overview");
   if (tab === "forecast" && arg && D.forecast.some(f => f.id === arg)) selectForecast(arg);
+  // a #tab link would otherwise scroll to the section and hide the header and tabs
+  if (!arg) addEventListener("load", () => scrollTo(0, 0));
 })();
 </script>
 </body>
