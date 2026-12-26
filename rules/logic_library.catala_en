@@ -1,0 +1,4741 @@
+# Logic library: the predicate calculus of movements, decisions, wars and technologies
+
+Generated from pipeline/logic_library.py by pipeline/logic.py. Each scope states one node's core
+logic as a rule with exceptions. Inputs are facts about the world; outputs are the conclusions the
+node asserts. Hand-authored research encoding, not legal or historical fact. Status: DRAFT.
+
+## Social movements
+
+### Federalists (1787)
+
+A strong national government with taxing power, national commerce and an independent judiciary protects liberty better than thirteen weak states.
+
+```catala
+declaration scope NFed:
+  input confederation_weak content boolean
+  input commerce_disorder content boolean
+  output strong_union_needed content boolean
+
+scope NFed:
+  label strong_union_needed_base
+  definition strong_union_needed equals false
+  label strong_union_needed_when
+  exception strong_union_needed_base
+  definition strong_union_needed under condition
+    (confederation_weak and commerce_disorder)
+  consequence equals true
+```
+
+### Anti-Federalists (1787)
+
+Concentrated federal power threatens liberty. Power belongs close to the people, and no constitution is safe without a bill of rights.
+
+```catala
+declaration scope NAntifed:
+  input strong_union_needed content boolean
+  input bill_of_rights content boolean
+  output federal_power_threatens_liberty content boolean
+
+scope NAntifed:
+  label federal_power_threatens_liberty_base
+  definition federal_power_threatens_liberty equals false
+  label federal_power_threatens_liberty_when
+  exception federal_power_threatens_liberty_base
+  definition federal_power_threatens_liberty under condition
+    (strong_union_needed and not (bill_of_rights))
+  consequence equals true
+```
+
+### Second Great Awakening (1800)
+
+Personal conversion and moral perfection of society.
+
+```catala
+declaration scope NGreatAwakening:
+  input natural_rights_claim content boolean
+  output society_must_be_perfected content boolean
+
+scope NGreatAwakening:
+  label society_must_be_perfected_base
+  definition society_must_be_perfected equals false
+  label society_must_be_perfected_when
+  exception society_must_be_perfected_base
+  definition society_must_be_perfected under condition
+    natural_rights_claim
+  consequence equals true
+```
+
+### Temperance movement (1808)
+
+Drink ruins families and souls. Voluntary abstinence, then law, should end it.
+
+```catala
+declaration scope NTemper:
+  input alcohol_legal content boolean
+  input alcohol_social_harm content boolean
+  input religious_revival content boolean
+  output drinking_is_social_ruin content boolean
+
+scope NTemper:
+  label drinking_is_social_ruin_base
+  definition drinking_is_social_ruin equals false
+  label drinking_is_social_ruin_when
+  exception drinking_is_social_ruin_base
+  definition drinking_is_social_ruin under condition
+    (alcohol_legal and alcohol_social_harm and religious_revival)
+  consequence equals true
+```
+
+### Morgan affair (1826) (1826)
+
+A critic of Freemasonry disappears; Masons are accused of a cover-up.
+
+```catala
+declaration scope NMorgan:
+  input natural_rights_claim content boolean
+  input mass_pamphleteering content boolean
+  output masonic_coverup_alleged content boolean
+
+scope NMorgan:
+  label masonic_coverup_alleged_base
+  definition masonic_coverup_alleged equals false
+  label masonic_coverup_alleged_when
+  exception masonic_coverup_alleged_base
+  definition masonic_coverup_alleged under condition
+    (natural_rights_claim and mass_pamphleteering)
+  consequence equals true
+```
+
+### Anti-Masonic movement (1826)
+
+Secret fraternal oaths corrupt courts and government; Masons should be barred from office.
+
+```catala
+declaration scope NAntimason:
+  input secret_society_scandal content boolean
+  output secret_societies_corrupt content boolean
+
+scope NAntimason:
+  label secret_societies_corrupt_base
+  definition secret_societies_corrupt equals false
+  label secret_societies_corrupt_when
+  exception secret_societies_corrupt_base
+  definition secret_societies_corrupt under condition
+    secret_society_scandal
+  consequence equals true
+```
+
+### Abolitionism (1830)
+
+Slavery is a sin and a violation of natural rights. Emancipation must be immediate.
+
+```catala
+declaration scope NAboli:
+  input slavery_legal content boolean
+  input natural_rights_claim content boolean
+  input religious_revival content boolean
+  output slavery_must_end content boolean
+
+scope NAboli:
+  label slavery_must_end_base
+  definition slavery_must_end equals false
+  label slavery_must_end_when
+  exception slavery_must_end_base
+  definition slavery_must_end under condition
+    (slavery_legal and natural_rights_claim and religious_revival)
+  consequence equals true
+```
+
+### Nativism (Know-Nothings) (1843)
+
+Catholic immigrants owe loyalty to Rome and threaten republican self-government.
+
+```catala
+declaration scope NNativ:
+  input immigration_surge content boolean
+  input catholic_immigration content boolean
+  output immigrants_threaten_republic content boolean
+
+scope NNativ:
+  label immigrants_threaten_republic_base
+  definition immigrants_threaten_republic equals false
+  label immigrants_threaten_republic_when
+  exception immigrants_threaten_republic_base
+  definition immigrants_threaten_republic under condition
+    (immigration_surge and catholic_immigration)
+  consequence equals true
+```
+
+### Women's suffrage (1848)
+
+Women are equal citizens and must have the vote.
+
+```catala
+declaration scope NSuffrage:
+  input women_vote content boolean
+  input natural_rights_claim content boolean
+  input moral_reform_networks content boolean
+  output women_must_vote content boolean
+
+scope NSuffrage:
+  label women_must_vote_base
+  definition women_must_vote equals false
+  label women_must_vote_when
+  exception women_must_vote_base
+  definition women_must_vote under condition
+    (not (women_vote) and natural_rights_claim and moral_reform_networks)
+  consequence equals true
+```
+
+### Free Soil movement (1848)
+
+Free labor and free soil: slavery must not spread into the West, even if it survives in the South.
+
+```catala
+declaration scope NFreesoil:
+  input slavery_expanding_west content boolean
+  input slavery_must_end content boolean
+  output slavery_must_not_expand content boolean
+
+scope NFreesoil:
+  label slavery_must_not_expand_base
+  definition slavery_must_not_expand equals false
+  label slavery_must_not_expand_when
+  exception slavery_must_not_expand_base
+  definition slavery_must_not_expand under condition
+    (slavery_expanding_west and slavery_must_end)
+  consequence equals true
+```
+
+### johnbrown (1859)
+
+Armed action against slavery is justified.
+
+```catala
+declaration scope NJohnbrown:
+  input slavery_must_end content boolean
+  input slavery_expanding_west content boolean
+  output armed_abolition_justified content boolean
+
+scope NJohnbrown:
+  label armed_abolition_justified_base
+  definition armed_abolition_justified equals false
+  label armed_abolition_justified_when
+  exception armed_abolition_justified_base
+  definition armed_abolition_justified under condition
+    (slavery_must_end and slavery_expanding_west)
+  consequence equals true
+```
+
+### Lost Cause (1865)
+
+The Confederacy fought honorably for states' rights; Reconstruction is tyranny.
+
+```catala
+declaration scope NLostcause:
+  input confederacy_defeated content boolean
+  input federal_power_threatens_liberty content boolean
+  output confederacy_honorable_claim content boolean
+
+scope NLostcause:
+  label confederacy_honorable_claim_base
+  definition confederacy_honorable_claim equals false
+  label confederacy_honorable_claim_when
+  exception confederacy_honorable_claim_base
+  definition confederacy_honorable_claim under condition
+    (confederacy_defeated and federal_power_threatens_liberty)
+  consequence equals true
+```
+
+### 13th-15th Amendments (1865-70) (1865)
+
+Slavery is abolished; freedmen are citizens with equal protection and the vote.
+
+```catala
+declaration scope NReconAmend:
+  input confederacy_defeated content boolean
+  input slavery_must_end content boolean
+  output freedmen_are_citizens content boolean
+
+scope NReconAmend:
+  label freedmen_are_citizens_base
+  definition freedmen_are_citizens equals false
+  label freedmen_are_citizens_when
+  exception freedmen_are_citizens_base
+  definition freedmen_are_citizens under condition
+    (confederacy_defeated and slavery_must_end)
+  consequence equals true
+```
+
+### Agrarian populism (Grange/Alliances) (1867)
+
+Railroads and tight money exploit farmers; cooperatives and regulation must check them.
+
+```catala
+declaration scope NGrange:
+  input farm_distress content boolean
+  input money_supply_tight content boolean
+  input railroads_expanding content boolean
+  output farmers_exploited_by_rails_and_money content boolean
+
+scope NGrange:
+  label farmers_exploited_by_rails_and_money_base
+  definition farmers_exploited_by_rails_and_money equals false
+  label farmers_exploited_by_rails_and_money_when
+  exception farmers_exploited_by_rails_and_money_base
+  definition farmers_exploited_by_rails_and_money under condition
+    (farm_distress and money_supply_tight and railroads_expanding)
+  consequence equals true
+```
+
+### Late-19th-century labor movement (1869)
+
+Workers need one big union to win fair wages and hours.
+
+```catala
+declaration scope NKnights:
+  input labor_exploited content boolean
+  input union_rights_legal content boolean
+  output workers_need_collective_power content boolean
+
+scope NKnights:
+  label workers_need_collective_power_base
+  definition workers_need_collective_power equals false
+  label workers_need_collective_power_when
+  exception workers_need_collective_power_base
+  definition workers_need_collective_power under condition
+    (labor_exploited and not (union_rights_legal))
+  consequence equals true
+```
+
+### End of Reconstruction (1877) (1877)
+
+Northern patience with Reconstruction is spent; home rule returns to the South.
+
+```catala
+declaration scope NCompromise1877:
+  input confederacy_honorable_claim content boolean
+  input financial_crisis content boolean
+  output home_rule_restored content boolean
+
+scope NCompromise1877:
+  label home_rule_restored_base
+  definition home_rule_restored equals false
+  label home_rule_restored_when
+  exception home_rule_restored_base
+  definition home_rule_restored under condition
+    (confederacy_honorable_claim and financial_crisis)
+  consequence equals true
+```
+
+### Progressive movement (1890)
+
+Experts and regulation must tame monopoly, corruption and unsafe industry.
+
+```catala
+declaration scope NProgress:
+  input monopoly_power content boolean
+  input farmers_exploited_by_rails_and_money content boolean
+  input labor_exploited content boolean
+  input mass_print_media content boolean
+  output government_must_regulate_monopoly content boolean
+
+scope NProgress:
+  label government_must_regulate_monopoly_base
+  definition government_must_regulate_monopoly equals false
+  label government_must_regulate_monopoly_when
+  exception government_must_regulate_monopoly_base
+  definition government_must_regulate_monopoly under condition
+    (monopoly_power and (farmers_exploited_by_rails_and_money or labor_exploited) and mass_print_media)
+  consequence equals true
+```
+
+### Prohibition (Anti-Saloon League) (1893)
+
+The saloon is the root of crime and poverty; outlaw it by constitutional amendment.
+
+```catala
+declaration scope NAsl:
+  input drinking_is_social_ruin content boolean
+  input alcohol_legal content boolean
+  output saloon_must_be_banned content boolean
+
+scope NAsl:
+  label saloon_must_be_banned_base
+  definition saloon_must_be_banned equals false
+  label saloon_must_be_banned_when
+  exception saloon_must_be_banned_base
+  definition saloon_must_be_banned under condition
+    (drinking_is_social_ruin and alcohol_legal)
+  consequence equals true
+```
+
+### Jim Crow laws and Plessy v. Ferguson (1896) (1896)
+
+Separate but equal: racial segregation by state law is constitutional.
+
+```catala
+declaration scope NJimcrow:
+  input confederacy_honorable_claim content boolean
+  input reconstruction_ended content boolean
+  output segregation_upheld content boolean
+
+scope NJimcrow:
+  label segregation_upheld_base
+  definition segregation_upheld equals false
+  label segregation_upheld_when
+  exception segregation_upheld_base
+  definition segregation_upheld under condition
+    (confederacy_honorable_claim and reconstruction_ended)
+  consequence equals true
+```
+
+### Kishinev pogrom (1903) (1903)
+
+Violence against Jews abroad and bias at home demand organized defense.
+
+```catala
+declaration scope NKishinev:
+  input antisemitic_violence content boolean
+  input immigration_surge content boolean
+  output jews_need_organized_defense content boolean
+
+scope NKishinev:
+  label jews_need_organized_defense_base
+  definition jews_need_organized_defense equals false
+  label jews_need_organized_defense_when
+  exception jews_need_organized_defense_base
+  definition jews_need_organized_defense under condition
+    (antisemitic_violence or immigration_surge)
+  consequence equals true
+```
+
+### Jewish communal defense organizing (1903)
+
+Organized, professional defense against antisemitism through law, lobbying and education.
+
+```catala
+declaration scope NJewdef:
+  input jews_need_organized_defense content boolean
+  input immigration_surge content boolean
+  output anti_defamation_needed content boolean
+
+scope NJewdef:
+  label anti_defamation_needed_base
+  definition anti_defamation_needed equals false
+  label anti_defamation_needed_when
+  exception anti_defamation_needed_base
+  definition anti_defamation_needed under condition
+    (jews_need_organized_defense and immigration_surge)
+  consequence equals true
+```
+
+### Springfield race riot (1908) (1908)
+
+Mob violence against Black citizens.
+
+```catala
+declaration scope NSpringfield1908:
+  input segregation_legal content boolean
+  input black_vote_suppressed content boolean
+  output racial_terror content boolean
+
+scope NSpringfield1908:
+  label racial_terror_base
+  definition racial_terror equals false
+  label racial_terror_when
+  exception racial_terror_base
+  definition racial_terror under condition
+    (segregation_legal and black_vote_suppressed)
+  consequence equals true
+```
+
+### Niagara Movement / NAACP founding (1909)
+
+Equal citizenship must be won through courts, publicity and law.
+
+```catala
+declaration scope NNaacp:
+  input segregation_legal content boolean
+  input racial_violence_visible content boolean
+  input natural_rights_claim content boolean
+  output equal_citizenship_must_be_litigated content boolean
+
+scope NNaacp:
+  label equal_citizenship_must_be_litigated_base
+  definition equal_citizenship_must_be_litigated equals false
+  label equal_citizenship_must_be_litigated_when
+  exception equal_citizenship_must_be_litigated_base
+  definition equal_citizenship_must_be_litigated under condition
+    (segregation_legal and racial_violence_visible and natural_rights_claim)
+  consequence equals true
+```
+
+### Fundamentalism (1910)
+
+Scripture is literally true; modernist theology and evolution must be resisted.
+
+```catala
+declaration scope NFundam:
+  input secular_modernism content boolean
+  input mass_print_media content boolean
+  output modernism_threatens_faith content boolean
+
+scope NFundam:
+  label modernism_threatens_faith_base
+  definition modernism_threatens_faith equals false
+  label modernism_threatens_faith_when
+  exception modernism_threatens_faith_base
+  definition modernism_threatens_faith under condition
+    (secular_modernism and mass_print_media)
+  consequence equals true
+```
+
+### 18th Amendment: Prohibition (1919) (1919)
+
+Prohibition is national law.
+
+```catala
+declaration scope NProhib18:
+  input saloon_must_be_banned content boolean
+  input income_tax content boolean
+  output prohibition_enacted content boolean
+
+scope NProhib18:
+  label prohibition_enacted_base
+  definition prohibition_enacted equals false
+  label prohibition_enacted_when
+  exception prohibition_enacted_base
+  definition prohibition_enacted under condition
+    (saloon_must_be_banned and income_tax)
+  consequence equals true
+```
+
+### Anti-communism (First Red Scare) (1919)
+
+Radicals and foreign Bolsheviks threaten the nation and must be purged.
+
+```catala
+declaration scope NRedscare:
+  input communism_threat content boolean
+  input labor_unrest content boolean
+  output radicals_threaten_nation content boolean
+
+scope NRedscare:
+  label radicals_threaten_nation_base
+  definition radicals_threaten_nation equals false
+  label radicals_threaten_nation_when
+  exception radicals_threaten_nation_base
+  definition radicals_threaten_nation under condition
+    (communism_threat and labor_unrest)
+  consequence equals true
+```
+
+### 19th Amendment (1920) (1920)
+
+Women vote nationally.
+
+```catala
+declaration scope NSuffrage19:
+  input women_must_vote content boolean
+  input women_war_work content boolean
+  output women_vote_won content boolean
+
+scope NSuffrage19:
+  label women_vote_won_base
+  definition women_vote_won equals false
+  label women_vote_won_when
+  exception women_vote_won_base
+  definition women_vote_won under condition
+    (women_must_vote and women_war_work)
+  consequence equals true
+```
+
+### Mexican-American civic organizing (1921)
+
+Mexican Americans are loyal citizens entitled to equal schools and juries.
+
+```catala
+declaration scope NMexam:
+  input mexican_migration content boolean
+  input segregation_legal content boolean
+  input ethnic_defense_model content boolean
+  output mexican_americans_need_civic_defense content boolean
+
+scope NMexam:
+  label mexican_americans_need_civic_defense_base
+  definition mexican_americans_need_civic_defense equals false
+  label mexican_americans_need_civic_defense_when
+  exception mexican_americans_need_civic_defense_base
+  definition mexican_americans_need_civic_defense under condition
+    (mexican_migration and segregation_legal and ethnic_defense_model)
+  consequence equals true
+```
+
+### Nisei civic organizing (1923)
+
+Nisei are Americans; prove loyalty and fight exclusion through civic organization.
+
+```catala
+declaration scope NJacl:
+  input asian_exclusion content boolean
+  input ethnic_defense_model content boolean
+  output nisei_need_civic_defense content boolean
+
+scope NJacl:
+  label nisei_need_civic_defense_base
+  definition nisei_need_civic_defense equals false
+  label nisei_need_civic_defense_when
+  exception nisei_need_civic_defense_base
+  definition nisei_need_civic_defense under condition
+    (asian_exclusion and ethnic_defense_model)
+  consequence equals true
+```
+
+### 21st Amendment: Repeal (1933) (1933)
+
+Prohibition failed; repeal it to cut crime and raise tax revenue.
+
+```catala
+declaration scope NRepeal21:
+  input alcohol_legal content boolean
+  input organized_crime_visible content boolean
+  input unemployment_high content boolean
+  output prohibition_failed content boolean
+
+scope NRepeal21:
+  label prohibition_failed_base
+  definition prohibition_failed equals false
+  label prohibition_failed_when
+  exception prohibition_failed_base
+  definition prohibition_failed under condition
+    (not (alcohol_legal) and organized_crime_visible and unemployment_high)
+  consequence equals true
+```
+
+### America First (1940) (1940)
+
+America should stay out of foreign wars that do not threaten it directly.
+
+```catala
+declaration scope NAmfirst:
+  input foreign_war_abroad content boolean
+  input broadcast_radio content boolean
+  input foreign_attack_on_us content boolean
+  output stay_out_of_foreign_war content boolean
+
+scope NAmfirst:
+  label stay_out_of_foreign_war_base
+  definition stay_out_of_foreign_war equals false
+  label stay_out_of_foreign_war_when
+  exception stay_out_of_foreign_war_base
+  definition stay_out_of_foreign_war under condition
+    (foreign_war_abroad and broadcast_radio)
+  consequence equals true
+  label stay_out_of_foreign_war_unless
+  exception stay_out_of_foreign_war_when
+  definition stay_out_of_foreign_war under condition
+    foreign_attack_on_us
+  consequence equals false
+```
+
+### Brown v. Board of Education (1954) (1954)
+
+Separate is inherently unequal.
+
+```catala
+declaration scope NBrown:
+  input equal_citizenship_must_be_litigated content boolean
+  input cold_war_image content boolean
+  output segregation_unconstitutional content boolean
+
+scope NBrown:
+  label segregation_unconstitutional_base
+  definition segregation_unconstitutional equals false
+  label segregation_unconstitutional_when
+  exception segregation_unconstitutional_base
+  definition segregation_unconstitutional under condition
+    (equal_citizenship_must_be_litigated and cold_war_image)
+  consequence equals true
+```
+
+### Massive Resistance (segregationist) (1954)
+
+Federal desegregation is unconstitutional tyranny; resist it through every lawful and political means.
+
+```catala
+declaration scope NMassres:
+  input court_ruled_segregation_unconstitutional content boolean
+  input confederacy_honorable_claim content boolean
+  input legal_equality_won content boolean
+  output segregation_must_be_defended content boolean
+
+scope NMassres:
+  label segregation_must_be_defended_base
+  definition segregation_must_be_defended equals false
+  label segregation_must_be_defended_when
+  exception segregation_must_be_defended_base
+  definition segregation_must_be_defended under condition
+    (court_ruled_segregation_unconstitutional and confederacy_honorable_claim)
+  consequence equals true
+  label segregation_must_be_defended_unless
+  exception segregation_must_be_defended_when
+  definition segregation_must_be_defended under condition
+    legal_equality_won
+  consequence equals false
+```
+
+### Peoples Temple (1955)
+
+A separate, egalitarian community under a prophetic leader can escape a corrupt racist society.
+
+```catala
+declaration scope NTempl:
+  input segregation_legal content boolean
+  input religious_revival content boolean
+  output withdraw_into_community content boolean
+
+scope NTempl:
+  label withdraw_into_community_base
+  definition withdraw_into_community equals false
+  label withdraw_into_community_when
+  exception withdraw_into_community_base
+  definition withdraw_into_community under condition
+    (segregation_legal and religious_revival)
+  consequence equals true
+```
+
+### Civil Rights Movement (1955)
+
+Nonviolent direct action and law must end segregation now.
+
+```catala
+declaration scope NCivilrights:
+  input segregation_legal content boolean
+  input court_ruled_segregation_unconstitutional content boolean
+  input broadcast_tv content boolean
+  output segregation_must_end_now content boolean
+
+scope NCivilrights:
+  label segregation_must_end_now_base
+  definition segregation_must_end_now equals false
+  label segregation_must_end_now_when
+  exception segregation_must_end_now_base
+  definition segregation_must_end_now under condition
+    (segregation_legal and court_ruled_segregation_unconstitutional and broadcast_tv)
+  consequence equals true
+```
+
+### Branch Davidians (1959)
+
+The end times are near; a prophet will reveal the seals.
+
+```catala
+declaration scope NDavids:
+  input nuclear_weapons content boolean
+  input religious_revival content boolean
+  output apocalypse_imminent content boolean
+
+scope NDavids:
+  label apocalypse_imminent_base
+  definition apocalypse_imminent equals false
+  label apocalypse_imminent_when
+  exception apocalypse_imminent_base
+  definition apocalypse_imminent under condition
+    (nuclear_weapons and religious_revival)
+  consequence equals true
+```
+
+### Goldwater-Reagan conservatism (1960)
+
+Limited government at home and victory over communism abroad.
+
+```catala
+declaration scope NGoldwater:
+  input communism_threat content boolean
+  input federal_regulation_expanding content boolean
+  output limited_government_and_anticommunism content boolean
+
+scope NGoldwater:
+  label limited_government_and_anticommunism_base
+  definition limited_government_and_anticommunism equals false
+  label limited_government_and_anticommunism_when
+  exception limited_government_and_anticommunism_base
+  definition limited_government_and_anticommunism under condition
+    (communism_threat and federal_regulation_expanding)
+  consequence equals true
+```
+
+### Engel v. Vitale: school prayer ruling (1962) (1962)
+
+Government-led school prayer violates the Establishment Clause.
+
+```catala
+declaration scope NEngel:
+  input secular_modernism content boolean
+  output no_state_prayer content boolean
+
+scope NEngel:
+  label no_state_prayer_base
+  definition no_state_prayer equals false
+  label no_state_prayer_when
+  exception no_state_prayer_base
+  definition no_state_prayer under condition
+    secular_modernism
+  consequence equals true
+```
+
+### Modern environmental movement (1962)
+
+Nature must be protected by law from industrial poisons.
+
+```catala
+declaration scope NEnviron:
+  input environmental_harm_visible content boolean
+  input synthetic_pesticides content boolean
+  output nature_must_be_protected_by_law content boolean
+
+scope NEnviron:
+  label nature_must_be_protected_by_law_base
+  definition nature_must_be_protected_by_law equals false
+  label nature_must_be_protected_by_law_when
+  exception nature_must_be_protected_by_law_base
+  definition nature_must_be_protected_by_law under condition
+    (environmental_harm_visible and synthetic_pesticides)
+  consequence equals true
+```
+
+### Civil Rights Act, Voting Rights Act, EO 11246 (1964-65) (1964)
+
+Discrimination in public life, work and voting is illegal.
+
+```catala
+declaration scope NCra1964:
+  input segregation_must_end_now content boolean
+  input broadcast_tv content boolean
+  output civil_rights_enacted content boolean
+
+scope NCra1964:
+  label civil_rights_enacted_base
+  definition civil_rights_enacted equals false
+  label civil_rights_enacted_when
+  exception civil_rights_enacted_base
+  definition civil_rights_enacted under condition
+    (segregation_must_end_now and broadcast_tv)
+  consequence equals true
+```
+
+### Anti-Vietnam War movement (1965)
+
+The Vietnam War is unjust; end the draft and the war.
+
+```catala
+declaration scope NAntiwar:
+  input war_draft_active content boolean
+  input war_casualties_high content boolean
+  input foreign_attack_on_us content boolean
+  output war_is_unjust content boolean
+
+scope NAntiwar:
+  label war_is_unjust_base
+  definition war_is_unjust equals false
+  label war_is_unjust_when
+  exception war_is_unjust_base
+  definition war_is_unjust under condition
+    (war_draft_active and war_casualties_high)
+  consequence equals true
+  label war_is_unjust_unless
+  exception war_is_unjust_when
+  definition war_is_unjust under condition
+    foreign_attack_on_us
+  consequence equals false
+```
+
+### Watts uprising (1965) (1965)
+
+Urban riots over policing and poverty.
+
+```catala
+declaration scope NWatts1965:
+  input legal_equality_won content boolean
+  input police_violence_visible content boolean
+  output urban_rebellion content boolean
+
+scope NWatts1965:
+  label urban_rebellion_base
+  definition urban_rebellion equals false
+  label urban_rebellion_when
+  exception urban_rebellion_base
+  definition urban_rebellion under condition
+    ((legal_equality_won and police_violence_visible) or legal_equality_won)
+  consequence equals true
+```
+
+### Chicano movement (1965)
+
+Chicano self-determination; farmworkers and students must organize and litigate.
+
+```catala
+declaration scope NChicano:
+  input segregation_must_end_now content boolean
+  input labor_exploited content boolean
+  input ethnic_defense_model content boolean
+  output chicano_power content boolean
+
+scope NChicano:
+  label chicano_power_base
+  definition chicano_power equals false
+  label chicano_power_when
+  exception chicano_power_base
+  definition chicano_power under condition
+    (segregation_must_end_now and labor_exploited and ethnic_defense_model)
+  consequence equals true
+```
+
+### Consumer advocacy (1965)
+
+Corporations sell unsafe products; consumers need federal protection.
+
+```catala
+declaration scope NNader:
+  input automobile_mass content boolean
+  input broadcast_tv content boolean
+  input consumer_protection_law content boolean
+  output consumers_need_protection content boolean
+
+scope NNader:
+  label consumers_need_protection_base
+  definition consumers_need_protection equals false
+  label consumers_need_protection_when
+  exception consumers_need_protection_base
+  definition consumers_need_protection under condition
+    (automobile_mass and broadcast_tv and not (consumer_protection_law))
+  consequence equals true
+```
+
+### Black Power (1966)
+
+Legal integration is not enough; Black communities need power, pride and self-determination.
+
+```catala
+declaration scope NBlackpower:
+  input legal_equality_won content boolean
+  input urban_unrest content boolean
+  output integration_insufficient content boolean
+
+scope NBlackpower:
+  label integration_insufficient_base
+  definition integration_insufficient equals false
+  label integration_insufficient_when
+  exception integration_insufficient_base
+  definition integration_insufficient under condition
+    (legal_equality_won and urban_unrest)
+  consequence equals true
+```
+
+### State abortion reform laws (1967) (1967)
+
+Abortion law should be reformed for health and choice.
+
+```catala
+declaration scope NAbortreform:
+  input oral_contraceptive content boolean
+  output abortion_reform_justified content boolean
+
+scope NAbortreform:
+  label abortion_reform_justified_base
+  definition abortion_reform_justified equals false
+  label abortion_reform_justified_when
+  exception abortion_reform_justified_base
+  definition abortion_reform_justified under condition
+    oral_contraceptive
+  consequence equals true
+```
+
+### Back-to-the-land communes (1967)
+
+Drop out of a violent, materialist society into communal life.
+
+```catala
+declaration scope NCommune:
+  input war_is_unjust content boolean
+  input oral_contraceptive content boolean
+  output drop_out_of_mainstream content boolean
+
+scope NCommune:
+  label drop_out_of_mainstream_base
+  definition drop_out_of_mainstream equals false
+  label drop_out_of_mainstream_when
+  exception drop_out_of_mainstream_base
+  definition drop_out_of_mainstream under condition
+    (war_is_unjust and oral_contraceptive)
+  consequence equals true
+```
+
+### Pro-life movement (1967)
+
+Unborn life is human life and must be protected by law.
+
+```catala
+declaration scope NProlife:
+  input abortion_liberalizing content boolean
+  input abortion_legal_federal content boolean
+  output unborn_must_be_protected content boolean
+
+scope NProlife:
+  label unborn_must_be_protected_base
+  definition unborn_must_be_protected equals false
+  label unborn_must_be_protected_when
+  exception unborn_must_be_protected_base
+  definition unborn_must_be_protected under condition
+    (abortion_liberalizing or abortion_legal_federal)
+  consequence equals true
+```
+
+### Assassination of Martin Luther King Jr. (1968) (1968)
+
+Martyrdom of the civil rights leader.
+
+```catala
+declaration scope NKing1968:
+  input segregation_must_end_now content boolean
+  output martyrdom content boolean
+
+scope NKing1968:
+  label martyrdom_base
+  definition martyrdom equals false
+  label martyrdom_when
+  exception martyrdom_base
+  definition martyrdom under condition
+    segregation_must_end_now
+  consequence equals true
+```
+
+### Weather Underground (1969)
+
+Only revolutionary violence can stop imperialist war and racism.
+
+```catala
+declaration scope NWeather:
+  input war_is_unjust content boolean
+  input political_violence_wave content boolean
+  output revolution_required content boolean
+
+scope NWeather:
+  label revolution_required_base
+  definition revolution_required equals false
+  label revolution_required_when
+  exception revolution_required_base
+  definition revolution_required under condition
+    (war_is_unjust and political_violence_wave)
+  consequence equals true
+```
+
+### Stonewall uprising (1969) (1969)
+
+Resisting police raids on gay bars.
+
+```catala
+declaration scope NStonewall:
+  input drop_out_of_mainstream content boolean
+  output resist_raids content boolean
+
+scope NStonewall:
+  label resist_raids_base
+  definition resist_raids equals false
+  label resist_raids_when
+  exception resist_raids_base
+  definition resist_raids under condition
+    drop_out_of_mainstream
+  consequence equals true
+```
+
+### Gay rights movement (1969)
+
+Gay people are equal citizens; end persecution and win legal equality.
+
+```catala
+declaration scope NGayrts:
+  input police_raid_visible content boolean
+  input drop_out_of_mainstream content boolean
+  output lgbt_equality_claim content boolean
+
+scope NGayrts:
+  label lgbt_equality_claim_base
+  definition lgbt_equality_claim equals false
+  label lgbt_equality_claim_when
+  exception lgbt_equality_claim_base
+  definition lgbt_equality_claim under condition
+    (police_raid_visible and drop_out_of_mainstream)
+  consequence equals true
+```
+
+### Controlled Substances Act (1970) (1970)
+
+Drugs are a threat to order; classify and prohibit them federally.
+
+```catala
+declaration scope NCsa1970:
+  input drop_out_of_mainstream content boolean
+  output drugs_must_be_controlled content boolean
+
+scope NCsa1970:
+  label drugs_must_be_controlled_base
+  definition drugs_must_be_controlled equals false
+  label drugs_must_be_controlled_when
+  exception drugs_must_be_controlled_base
+  definition drugs_must_be_controlled under condition
+    drop_out_of_mainstream
+  consequence equals true
+```
+
+### Cannabis legalization (1970)
+
+Cannabis prohibition is unjust and does more harm than the drug.
+
+```catala
+declaration scope NCanna:
+  input drug_prohibition content boolean
+  input drop_out_of_mainstream content boolean
+  output drug_war_unjust content boolean
+
+scope NCanna:
+  label drug_war_unjust_base
+  definition drug_war_unjust equals false
+  label drug_war_unjust_when
+  exception drug_war_unjust_base
+  definition drug_war_unjust under condition
+    (drug_prohibition and drop_out_of_mainstream)
+  consequence equals true
+```
+
+### Libertarian movement (1971)
+
+The state is coercion; free markets and sound money protect liberty.
+
+```catala
+declaration scope NLibert:
+  input wage_price_controls content boolean
+  input fiat_dollar content boolean
+  input limited_government_and_anticommunism content boolean
+  output state_is_coercion content boolean
+
+scope NLibert:
+  label state_is_coercion_base
+  definition state_is_coercion equals false
+  label state_is_coercion_when
+  exception state_is_coercion_base
+  definition state_is_coercion under condition
+    (wage_price_controls or (fiat_dollar and limited_government_and_anticommunism))
+  consequence equals true
+```
+
+### Roe v. Wade (1973) (1973)
+
+Abortion is a constitutional right.
+
+```catala
+declaration scope NRoe:
+  input abortion_liberalizing content boolean
+  input women_vote content boolean
+  input oral_contraceptive content boolean
+  output abortion_right content boolean
+
+scope NRoe:
+  label abortion_right_base
+  definition abortion_right equals false
+  label abortion_right_when
+  exception abortion_right_base
+  definition abortion_right under condition
+    (abortion_liberalizing and women_vote and oral_contraceptive)
+  consequence equals true
+```
+
+### Anti-affirmative-action legal movement (1978)
+
+The Constitution is colorblind; race-conscious remedies are discrimination.
+
+```catala
+declaration scope NColorblind:
+  input affirmative_action_legal content boolean
+  input legal_equality_won content boolean
+  input limited_government_and_anticommunism content boolean
+  output law_must_be_colorblind content boolean
+
+scope NColorblind:
+  label law_must_be_colorblind_base
+  definition law_must_be_colorblind equals false
+  label law_must_be_colorblind_when
+  exception law_must_be_colorblind_base
+  definition law_must_be_colorblind under condition
+    (affirmative_action_legal and legal_equality_won and limited_government_and_anticommunism)
+  consequence equals true
+```
+
+### Religious Right (1979)
+
+America must return to God and traditional family morality through politics.
+
+```catala
+declaration scope NMoralmaj:
+  input secular_shift content boolean
+  input abortion_legal_federal content boolean
+  input modernism_threatens_faith content boolean
+  input broadcast_tv content boolean
+  output nation_must_return_to_faith content boolean
+
+scope NMoralmaj:
+  label nation_must_return_to_faith_base
+  definition nation_must_return_to_faith equals false
+  label nation_must_return_to_faith_when
+  exception nation_must_return_to_faith_base
+  definition nation_must_return_to_faith under condition
+    (secular_shift and abortion_legal_federal and modernism_threatens_faith and broadcast_tv)
+  consequence equals true
+```
+
+### White-rights organizing (1980s-90s) (1980)
+
+White people need their own civil-rights organization (stayed marginal).
+
+```catala
+declaration scope NWhiterts:
+  input ethnic_defense_model content boolean
+  input affirmative_action_legal content boolean
+  input segregation_must_be_defended content boolean
+  output whites_need_group_advocacy content boolean
+
+scope NWhiterts:
+  label whites_need_group_advocacy_base
+  definition whites_need_group_advocacy equals false
+  label whites_need_group_advocacy_when
+  exception whites_need_group_advocacy_base
+  definition whites_need_group_advocacy under condition
+    (ethnic_defense_model and affirmative_action_legal and segregation_must_be_defended)
+  consequence equals true
+```
+
+### Conservative legal movement (1980)
+
+Judges must follow the original meaning of the Constitution, not make policy.
+
+```catala
+declaration scope NFedsoc:
+  input judicial_activism_claim content boolean
+  input limited_government_and_anticommunism content boolean
+  output judges_must_follow_original_meaning content boolean
+
+scope NFedsoc:
+  label judges_must_follow_original_meaning_base
+  definition judges_must_follow_original_meaning equals false
+  label judges_must_follow_original_meaning_when
+  exception judges_must_follow_original_meaning_base
+  definition judges_must_follow_original_meaning under condition
+    (judicial_activism_claim and limited_government_and_anticommunism)
+  consequence equals true
+```
+
+### Psychedelic decriminalization (1986)
+
+Psychedelics are medicine; research and decriminalize them.
+
+```catala
+declaration scope NPsyched:
+  input drug_war_unjust content boolean
+  input drug_prohibition content boolean
+  output psychedelics_are_medicine content boolean
+
+scope NPsyched:
+  label psychedelics_are_medicine_base
+  definition psychedelics_are_medicine equals false
+  label psychedelics_are_medicine_when
+  exception psychedelics_are_medicine_base
+  definition psychedelics_are_medicine under condition
+    (drug_war_unjust and drug_prohibition)
+  consequence equals true
+```
+
+### Net neutrality (2006)
+
+Internet carriers must not discriminate among content.
+
+```catala
+declaration scope NNetneut:
+  input internet content boolean
+  input open_internet_rule content boolean
+  output open_internet_must_be_protected content boolean
+
+scope NNetneut:
+  label open_internet_must_be_protected_base
+  definition open_internet_must_be_protected equals false
+  label open_internet_must_be_protected_when
+  exception open_internet_must_be_protected_base
+  definition open_internet_must_be_protected under condition
+    (internet and not (open_internet_rule))
+  consequence equals true
+```
+
+### Tea Party (2009)
+
+Bailouts and federal spending threaten liberty; return to constitutional limits.
+
+```catala
+declaration scope NTeaparty:
+  input bank_bailouts content boolean
+  input federal_spending_surge content boolean
+  input state_is_coercion content boolean
+  output government_spending_threatens_liberty content boolean
+
+scope NTeaparty:
+  label government_spending_threatens_liberty_base
+  definition government_spending_threatens_liberty equals false
+  label government_spending_threatens_liberty_when
+  exception government_spending_threatens_liberty_base
+  definition government_spending_threatens_liberty under condition
+    (bank_bailouts and federal_spending_surge and state_is_coercion)
+  consequence equals true
+```
+
+### Right to repair (early) (2010)
+
+Owners should be able to repair what they buy.
+
+```catala
+declaration scope NRepair:
+  input manufacturer_lockin content boolean
+  input repair_law content boolean
+  output owners_must_be_able_to_repair content boolean
+
+scope NRepair:
+  label owners_must_be_able_to_repair_base
+  definition owners_must_be_able_to_repair equals false
+  label owners_must_be_able_to_repair_when
+  exception owners_must_be_able_to_repair_base
+  definition owners_must_be_able_to_repair under condition
+    (manufacturer_lockin and not (repair_law))
+  consequence equals true
+```
+
+### Occupy Wall Street (2011)
+
+Finance has captured democracy; the 99% must reclaim it.
+
+```catala
+declaration scope NOccupy:
+  input bank_bailouts content boolean
+  input unemployment_high content boolean
+  output finance_captured_democracy content boolean
+
+scope NOccupy:
+  label finance_captured_democracy_base
+  definition finance_captured_democracy equals false
+  label finance_captured_democracy_when
+  exception finance_captured_democracy_base
+  definition finance_captured_democracy under condition
+    (bank_bailouts and unemployment_high)
+  consequence equals true
+```
+
+### Digital privacy (2013)
+
+Mass data collection must be limited by law.
+
+```catala
+declaration scope NPrivacy:
+  input surveillance_revealed content boolean
+  input internet content boolean
+  output surveillance_must_be_limited content boolean
+
+scope NPrivacy:
+  label surveillance_must_be_limited_base
+  definition surveillance_must_be_limited equals false
+  label surveillance_must_be_limited_when
+  exception surveillance_must_be_limited_base
+  definition surveillance_must_be_limited under condition
+    (surveillance_revealed and internet)
+  consequence equals true
+```
+
+### Zimmerman acquittal (2013) (2013)
+
+Acquittal in the killing of an unarmed Black teenager.
+
+```catala
+declaration scope NTrayvon:
+  input social_media content boolean
+  input legal_equality_won content boolean
+  output injustice_viral content boolean
+
+scope NTrayvon:
+  label injustice_viral_base
+  definition injustice_viral equals false
+  label injustice_viral_when
+  exception injustice_viral_base
+  definition injustice_viral under condition
+    (social_media and legal_equality_won)
+  consequence equals true
+```
+
+### Black Lives Matter (2013)
+
+Police violence against Black people is systemic and must end.
+
+```catala
+declaration scope NBlm:
+  input police_violence_visible content boolean
+  input social_media content boolean
+  input legal_equality_won content boolean
+  output police_violence_systemic content boolean
+
+scope NBlm:
+  label police_violence_systemic_base
+  definition police_violence_systemic equals false
+  label police_violence_systemic_when
+  exception police_violence_systemic_base
+  definition police_violence_systemic under condition
+    (police_violence_visible and social_media and legal_equality_won)
+  consequence equals true
+```
+
+### Obergefell v. Hodges (2015) (2015)
+
+Same-sex couples have the right to marry.
+
+```catala
+declaration scope NObergefell:
+  input lgbt_equality_claim content boolean
+  input social_media content boolean
+  output marriage_equality content boolean
+
+scope NObergefell:
+  label marriage_equality_base
+  definition marriage_equality equals false
+  label marriage_equality_when
+  exception marriage_equality_base
+  definition marriage_equality under condition
+    (lgbt_equality_claim and social_media)
+  consequence equals true
+```
+
+### Climate youth activism (Sunrise) (2017)
+
+Climate change is an emergency; a Green New Deal must transform the economy.
+
+```catala
+declaration scope NSunrise:
+  input climate_science_consensus content boolean
+  input climate_policy_federal content boolean
+  input social_media content boolean
+  output climate_emergency content boolean
+
+scope NSunrise:
+  label climate_emergency_base
+  definition climate_emergency equals false
+  label climate_emergency_when
+  exception climate_emergency_base
+  definition climate_emergency under condition
+    (climate_science_consensus and not (climate_policy_federal) and social_media)
+  consequence equals true
+```
+
+### Weinstein reports (2017) (2017)
+
+Exposure of serial harassment by a powerful producer.
+
+```catala
+declaration scope NWeinstein:
+  input social_media content boolean
+  output harassment_exposed content boolean
+
+scope NWeinstein:
+  label harassment_exposed_base
+  definition harassment_exposed equals false
+  label harassment_exposed_when
+  exception harassment_exposed_base
+  definition harassment_exposed under condition
+    social_media
+  consequence equals true
+```
+
+### #MeToo (2017)
+
+Sexual harassment must be exposed and punished.
+
+```catala
+declaration scope NMetoo:
+  input sexual_harassment_exposed content boolean
+  input social_media content boolean
+  output harassment_must_be_exposed content boolean
+
+scope NMetoo:
+  label harassment_must_be_exposed_base
+  definition harassment_must_be_exposed equals false
+  label harassment_must_be_exposed_when
+  exception harassment_must_be_exposed_base
+  definition harassment_must_be_exposed under condition
+    (sexual_harassment_exposed and social_media)
+  consequence equals true
+```
+
+### FCC repeals net neutrality (2017) (2017)
+
+Light-touch regulation of internet carriers.
+
+```catala
+declaration scope NFccrepeal:
+  input government_spending_threatens_liberty content boolean
+  input open_internet_rule content boolean
+  output deregulate_isps content boolean
+
+scope NFccrepeal:
+  label deregulate_isps_base
+  definition deregulate_isps equals false
+  label deregulate_isps_when
+  exception deregulate_isps_base
+  definition deregulate_isps under condition
+    (government_spending_threatens_liberty and open_internet_rule)
+  consequence equals true
+```
+
+### Murder of George Floyd (2020) (2020)
+
+The killing of George Floyd.
+
+```catala
+declaration scope NFloyd2020:
+  input police_violence_systemic content boolean
+  output martyrdom_2020 content boolean
+
+scope NFloyd2020:
+  label martyrdom_2020_base
+  definition martyrdom_2020 equals false
+  label martyrdom_2020_when
+  exception martyrdom_2020_base
+  definition martyrdom_2020 under condition
+    police_violence_systemic
+  consequence equals true
+```
+
+### Anti-ESG backlash (2021)
+
+ESG is political capture of capital; states must protect fossil and firearm industries.
+
+```catala
+declaration scope NAntiesg:
+  input esg_mandates content boolean
+  input government_spending_threatens_liberty content boolean
+  output esg_is_political_capture content boolean
+
+scope NAntiesg:
+  label esg_is_political_capture_base
+  definition esg_is_political_capture equals false
+  label esg_is_political_capture_when
+  exception esg_is_political_capture_base
+  definition esg_is_political_capture under condition
+    (esg_mandates and government_spending_threatens_liberty)
+  consequence equals true
+```
+
+### Border crossings surge (2021-23) (2021)
+
+Record border crossings.
+
+```catala
+declaration scope NBorder2021:
+  input unemployment_high content boolean
+  input pandemic content boolean
+  output border_surge content boolean
+
+scope NBorder2021:
+  label border_surge_base
+  definition border_surge equals false
+  label border_surge_when
+  exception border_surge_base
+  definition border_surge under condition
+    (unemployment_high or pandemic)
+  consequence equals true
+```
+
+### Dobbs v. Jackson (2022) (2022)
+
+Abortion is returned to the states.
+
+```catala
+declaration scope NDobbs:
+  input nation_must_return_to_faith content boolean
+  input judges_must_follow_original_meaning content boolean
+  input abortion_legal_federal content boolean
+  output abortion_to_states content boolean
+
+scope NDobbs:
+  label abortion_to_states_base
+  definition abortion_to_states equals false
+  label abortion_to_states_when
+  exception abortion_to_states_base
+  definition abortion_to_states under condition
+    (nation_must_return_to_faith and judges_must_follow_original_meaning and abortion_legal_federal)
+  consequence equals true
+```
+
+### SFFA v. Harvard (2023) (2023)
+
+Race-conscious admissions violate equal protection.
+
+```catala
+declaration scope NSffa:
+  input law_must_be_colorblind content boolean
+  input judges_must_follow_original_meaning content boolean
+  output admissions_colorblind content boolean
+
+scope NSffa:
+  label admissions_colorblind_base
+  definition admissions_colorblind equals false
+  label admissions_colorblind_when
+  exception admissions_colorblind_base
+  definition admissions_colorblind under condition
+    (law_must_be_colorblind and judges_must_follow_original_meaning)
+  consequence equals true
+```
+
+### Federal AI executive order (2023) (2023)
+
+Frontier AI must be tested and reported to government.
+
+```catala
+declaration scope NAieo2023:
+  input ai_capability_frontier content boolean
+  output ai_must_be_governed content boolean
+
+scope NAieo2023:
+  label ai_must_be_governed_base
+  definition ai_must_be_governed equals false
+  label ai_must_be_governed_when
+  exception ai_must_be_governed_base
+  definition ai_must_be_governed under condition
+    ai_capability_frontier
+  consequence equals true
+```
+
+### MAHA (Make America Healthy Again) (2024)
+
+Chemicals in food and over-medication are making Americans sick; health agencies are captured.
+
+```catala
+declaration scope NMaha:
+  input chemical_in_food_supply content boolean
+  input chronic_disease_rising content boolean
+  input distrust_of_health_agencies content boolean
+  input glyphosate_in_use content boolean
+  input agricultural_chemical_dependency content boolean
+  output food_system_is_harmful content boolean
+  output glyphosate_must_be_restricted content boolean
+
+scope NMaha:
+  label food_system_is_harmful_base
+  definition food_system_is_harmful equals false
+  label food_system_is_harmful_when
+  exception food_system_is_harmful_base
+  definition food_system_is_harmful under condition
+    (chemical_in_food_supply and chronic_disease_rising and distrust_of_health_agencies)
+  consequence equals true
+  label glyphosate_must_be_restricted_base
+  definition glyphosate_must_be_restricted equals false
+  label glyphosate_must_be_restricted_when
+  exception glyphosate_must_be_restricted_base
+  definition glyphosate_must_be_restricted under condition
+    (food_system_is_harmful and glyphosate_in_use)
+  consequence equals true
+  label glyphosate_must_be_restricted_unless
+  exception glyphosate_must_be_restricted_when
+  definition glyphosate_must_be_restricted under condition
+    agricultural_chemical_dependency
+  consequence equals false
+```
+
+### Executive orders ending DEI and the AI order (Jan 2025) (2025)
+
+Federal DEI programs end; colorblind enforcement.
+
+```catala
+declaration scope NDeieo2025:
+  input law_must_be_colorblind content boolean
+  input government_spending_threatens_liberty content boolean
+  output dei_ended content boolean
+
+scope NDeieo2025:
+  label dei_ended_base
+  definition dei_ended equals false
+  label dei_ended_when
+  exception dei_ended_base
+  definition dei_ended under condition
+    (law_must_be_colorblind and government_spending_threatens_liberty)
+  consequence equals true
+```
+
+### Climate superfund cost-recovery laws (2025)
+
+Polluters must pay for climate damage.
+
+```catala
+declaration scope NESuperfund:
+  input climate_emergency content boolean
+  input oil_economy content boolean
+  input climate_policy_federal content boolean
+  output c_superfund content boolean
+
+scope NESuperfund:
+  label c_superfund_base
+  definition c_superfund equals false
+  label c_superfund_when
+  exception c_superfund_base
+  definition c_superfund under condition
+    (climate_emergency and oil_economy and not (climate_policy_federal))
+  consequence equals true
+```
+
+### Rights of Nature ordinances (2025)
+
+Ecosystems should have legal standing to sue.
+
+```catala
+declaration scope NENature:
+  input environmental_harm_visible content boolean
+  input climate_emergency content boolean
+  output c_nature content boolean
+
+scope NENature:
+  label c_nature_base
+  definition c_nature equals false
+  label c_nature_when
+  exception c_nature_base
+  definition c_nature under condition
+    (environmental_harm_visible and climate_emergency)
+  consequence equals true
+```
+
+### Wind/solar siting opposition (local moratoria) (2025)
+
+Utility-scale renewables threaten local land and control.
+
+```catala
+declaration scope NESiting:
+  input renewable_buildout content boolean
+  input government_spending_threatens_liberty content boolean
+  output c_siting content boolean
+
+scope NESiting:
+  label c_siting_base
+  definition c_siting equals false
+  label c_siting_when
+  exception c_siting_base
+  definition c_siting under condition
+    (renewable_buildout and government_spending_threatens_liberty)
+  consequence equals true
+```
+
+### Community solar and energy equity (2025)
+
+Clean energy access is an equity issue.
+
+```catala
+declaration scope NECommsolar:
+  input renewable_buildout content boolean
+  input finance_captured_democracy content boolean
+  output c_commsolar content boolean
+
+scope NECommsolar:
+  label c_commsolar_base
+  definition c_commsolar equals false
+  label c_commsolar_when
+  exception c_commsolar_base
+  definition c_commsolar under condition
+    (renewable_buildout and finance_captured_democracy)
+  consequence equals true
+```
+
+### Data-center energy and water moratoria (2025)
+
+Data centers drain local power and water.
+
+```catala
+declaration scope NEDatacenter:
+  input energy_demand_surge content boolean
+  output c_datacenter content boolean
+
+scope NEDatacenter:
+  label c_datacenter_base
+  definition c_datacenter equals false
+  label c_datacenter_when
+  exception c_datacenter_base
+  definition c_datacenter under condition
+    energy_demand_surge
+  consequence equals true
+```
+
+### AI safety / frontier-model regulation (2025)
+
+Frontier AI needs testing and liability before deployment.
+
+```catala
+declaration scope NEAisafety:
+  input ai_capability_frontier content boolean
+  input ai_regulation_federal content boolean
+  output c_aisafety content boolean
+
+scope NEAisafety:
+  label c_aisafety_base
+  definition c_aisafety equals false
+  label c_aisafety_when
+  exception c_aisafety_base
+  definition c_aisafety under condition
+    (ai_capability_frontier and not (ai_regulation_federal))
+  consequence equals true
+```
+
+### Algorithmic accountability / bias audits (2025)
+
+Automated decisions discriminate and must be audited.
+
+```catala
+declaration scope NEAlgaudit:
+  input ai_capability_frontier content boolean
+  input legal_equality_won content boolean
+  output c_algaudit content boolean
+
+scope NEAlgaudit:
+  label c_algaudit_base
+  definition c_algaudit equals false
+  label c_algaudit_when
+  exception c_algaudit_base
+  definition c_algaudit under condition
+    (ai_capability_frontier and legal_equality_won)
+  consequence equals true
+```
+
+### Children's online safety / age verification (2025)
+
+Platforms harm children; impose duty of care and age checks.
+
+```catala
+declaration scope NEKids:
+  input social_media content boolean
+  input smartphones content boolean
+  input mental_health_crisis_youth content boolean
+  output c_kids content boolean
+
+scope NEKids:
+  label c_kids_base
+  definition c_kids equals false
+  label c_kids_when
+  exception c_kids_base
+  definition c_kids under condition
+    (social_media and smartphones and mental_health_crisis_youth)
+  consequence equals true
+```
+
+### Right to repair (expansion) (2025)
+
+Extend repair rights to more products.
+
+```catala
+declaration scope NERepair:
+  input repair_law content boolean
+  input manufacturer_lockin content boolean
+  output c_repair content boolean
+
+scope NERepair:
+  label c_repair_base
+  definition c_repair equals false
+  label c_repair_when
+  exception c_repair_base
+  definition c_repair under condition
+    (repair_law and manufacturer_lockin)
+  consequence equals true
+```
+
+### Creator / artist AI-copyright coalition (2025)
+
+AI training takes creative work without consent or pay.
+
+```catala
+declaration scope NECreators:
+  input ai_capability_frontier content boolean
+  input internet content boolean
+  output c_creators content boolean
+
+scope NECreators:
+  label c_creators_base
+  definition c_creators equals false
+  label c_creators_when
+  exception c_creators_base
+  definition c_creators under condition
+    (ai_capability_frontier and internet)
+  consequence equals true
+```
+
+### Medical freedom / anti-mandate (2025)
+
+Mandates violate bodily autonomy and informed consent.
+
+```catala
+declaration scope NEMedfreedom:
+  input government_mandate_on_body content boolean
+  input distrust_of_health_agencies content boolean
+  output c_medfreedom content boolean
+
+scope NEMedfreedom:
+  label c_medfreedom_base
+  definition c_medfreedom equals false
+  label c_medfreedom_when
+  exception c_medfreedom_base
+  definition c_medfreedom under condition
+    (government_mandate_on_body or distrust_of_health_agencies)
+  consequence equals true
+```
+
+### Psychedelic therapy access (2025)
+
+Supervised psychedelic therapy should be legal.
+
+```catala
+declaration scope NEPsychther:
+  input drug_war_unjust content boolean
+  input cannabis_medical_legal content boolean
+  output c_psychther content boolean
+
+scope NEPsychther:
+  label c_psychther_base
+  definition c_psychther equals false
+  label c_psychther_when
+  exception c_psychther_base
+  definition c_psychther under condition
+    (drug_war_unjust and cannabis_medical_legal)
+  consequence equals true
+```
+
+### Pharmacy benefit manager (PBM) reform (2025)
+
+Drug-pricing middlemen rig prices.
+
+```catala
+declaration scope NEPbm:
+  input synthetic_drugs content boolean
+  input glp1_drugs content boolean
+  input monopoly_power content boolean
+  output c_pbm content boolean
+
+scope NEPbm:
+  label c_pbm_base
+  definition c_pbm equals false
+  label c_pbm_when
+  exception c_pbm_base
+  definition c_pbm under condition
+    (synthetic_drugs and glp1_drugs and monopoly_power)
+  consequence equals true
+```
+
+### Food-dye / ultra-processed food restrictions (2025)
+
+Food dyes and ultra-processed foods must be restricted.
+
+```catala
+declaration scope NEFood:
+  input food_system_is_harmful content boolean
+  input chronic_disease_rising content boolean
+  output c_food content boolean
+
+scope NEFood:
+  label c_food_base
+  definition c_food equals false
+  label c_food_when
+  exception c_food_base
+  definition c_food under condition
+    (food_system_is_harmful and chronic_disease_rising)
+  consequence equals true
+```
+
+### Reproductive-access ballot measures (2025)
+
+Abortion access must be restored by state ballot.
+
+```catala
+declaration scope NERepro:
+  input abortion_legal_federal content boolean
+  input women_vote content boolean
+  output c_repro content boolean
+
+scope NERepro:
+  label c_repro_base
+  definition c_repro equals false
+  label c_repro_when
+  exception c_repro_base
+  definition c_repro under condition
+    (not (abortion_legal_federal) and women_vote)
+  consequence equals true
+```
+
+### Embryo / IVF personhood policy (2025)
+
+Embryos are persons under law.
+
+```catala
+declaration scope NEIvf:
+  input nation_must_return_to_faith content boolean
+  input abortion_legal_federal content boolean
+  output c_ivf content boolean
+
+scope NEIvf:
+  label c_ivf_base
+  definition c_ivf equals false
+  label c_ivf_when
+  exception c_ivf_base
+  definition c_ivf under condition
+    (nation_must_return_to_faith and not (abortion_legal_federal))
+  consequence equals true
+```
+
+### Wellness-conspiratorial syncretist communities (2025)
+
+Mainstream medicine and media lie; trust intuition and alternative healers.
+
+```catala
+declaration scope NEWellness:
+  input distrust_of_health_agencies content boolean
+  input social_media content boolean
+  output c_wellness content boolean
+
+scope NEWellness:
+  label c_wellness_base
+  definition c_wellness equals false
+  label c_wellness_when
+  exception c_wellness_base
+  definition c_wellness under condition
+    (distrust_of_health_agencies and social_media)
+  consequence equals true
+```
+
+### Explicit white-identity advocacy organization (H1) (2025)
+
+White Americans need an explicit group-advocacy organization (hypothesis H1).
+
+```catala
+declaration scope NEWhiteid:
+  input whites_need_group_advocacy content boolean
+  input affirmative_action_legal content boolean
+  input federal_dei_programs content boolean
+  output c_whiteid content boolean
+
+scope NEWhiteid:
+  label c_whiteid_base
+  definition c_whiteid equals false
+  label c_whiteid_when
+  exception c_whiteid_base
+  definition c_whiteid under condition
+    (whites_need_group_advocacy and (affirmative_action_legal or federal_dei_programs))
+  consequence equals true
+```
+
+### Anti-DEI / colorblind civil-rights litigation (2025)
+
+Race-conscious programs discriminate against majority-group plaintiffs.
+
+```catala
+declaration scope NEAntidei:
+  input law_must_be_colorblind content boolean
+  input private_dei_programs content boolean
+  output c_antidei content boolean
+
+scope NEAntidei:
+  label c_antidei_base
+  definition c_antidei equals false
+  label c_antidei_when
+  exception c_antidei_base
+  definition c_antidei under condition
+    (law_must_be_colorblind and private_dei_programs)
+  consequence equals true
+```
+
+### European-heritage ethnic coalition advocacy (2025)
+
+European-heritage groups need anti-defamation and representation advocacy.
+
+```catala
+declaration scope NEEuroeth:
+  input ethnic_defense_model content boolean
+  input social_media content boolean
+  output c_euroeth content boolean
+
+scope NEEuroeth:
+  label c_euroeth_base
+  definition c_euroeth equals false
+  label c_euroeth_when
+  exception c_euroeth_base
+  definition c_euroeth under condition
+    (ethnic_defense_model and social_media)
+  consequence equals true
+```
+
+### MAHA splinter: state pesticide-labeling and glyphosate litigation campaign (2026) [prediction]
+
+If Washington will not restrict glyphosate, states, juries and labels will.
+
+```catala
+declaration scope NPSocMahaSplit:
+  input food_system_is_harmful content boolean
+  input agricultural_chemical_dependency content boolean
+  input glyphosate_must_be_restricted content boolean
+  output route_around_federal_block content boolean
+
+scope NPSocMahaSplit:
+  label route_around_federal_block_base
+  definition route_around_federal_block equals false
+  label route_around_federal_block_when
+  exception route_around_federal_block_base
+  definition route_around_federal_block under condition
+    (food_system_is_harmful and agricultural_chemical_dependency and not (glyphosate_must_be_restricted))
+  consequence equals true
+```
+
+### Multi-state sound-money movement (gold and silver legal tender, state bullion or bitcoin reserves) (2027) [prediction]
+
+Fiat debasement steals savings; states must restore hard money.
+
+```catala
+declaration scope NPSocSoundmoney:
+  input fiat_dollar content boolean
+  input debt_to_gdp_high content boolean
+  input crypto_alt_money content boolean
+  input state_is_coercion content boolean
+  output money_must_be_hard content boolean
+
+scope NPSocSoundmoney:
+  label money_must_be_hard_base
+  definition money_must_be_hard equals false
+  label money_must_be_hard_when
+  exception money_must_be_hard_base
+  definition money_must_be_hard under condition
+    (fiat_dollar and debt_to_gdp_high and crypto_alt_money and state_is_coercion)
+  consequence equals true
+```
+
+### AI job-displacement labor movement (white-collar organizing, 'human-made' rules, robot-tax demands) (2027) [prediction]
+
+Work done by AI must not strip workers of income and dignity; the gains must be shared.
+
+```catala
+declaration scope NPSocAiLabor:
+  input tech_displaces_jobs content boolean
+  input ai_capability_frontier content boolean
+  input ai_regulation_federal content boolean
+  output workers_need_protection_from_ai content boolean
+
+scope NPSocAiLabor:
+  label workers_need_protection_from_ai_base
+  definition workers_need_protection_from_ai equals false
+  label workers_need_protection_from_ai_when
+  exception workers_need_protection_from_ai_base
+  definition workers_need_protection_from_ai under condition
+    (tech_displaces_jobs and ai_capability_frontier and not (ai_regulation_federal))
+  consequence equals true
+```
+
+## Economic & fiscal
+
+### Hamilton: debt assumption and First Bank (1790-91) (1790)
+
+Assume the states' war debts and charter a national bank so the union has credit.
+
+```catala
+declaration scope NHamilton:
+  input war_debt_high content boolean
+  input central_govt_strong content boolean
+  output national_credit_required content boolean
+
+scope NHamilton:
+  label national_credit_required_base
+  definition national_credit_required equals false
+  label national_credit_required_when
+  exception national_credit_required_base
+  definition national_credit_required under condition
+    (war_debt_high and central_govt_strong)
+  consequence equals true
+```
+
+### First Bank charter lapses (1811) (1811)
+
+A national bank is unconstitutional concentration of power.
+
+```catala
+declaration scope NBank1811:
+  input federal_power_threatens_liberty content boolean
+  input central_bank_exists content boolean
+  output bank_unconstitutional content boolean
+
+scope NBank1811:
+  label bank_unconstitutional_base
+  definition bank_unconstitutional equals false
+  label bank_unconstitutional_when
+  exception bank_unconstitutional_base
+  definition bank_unconstitutional under condition
+    (federal_power_threatens_liberty and central_bank_exists)
+  consequence equals true
+```
+
+### Second Bank of the United States (1816) (1816)
+
+War finance chaos proves a national bank is needed.
+
+```catala
+declaration scope NBank1816:
+  input war_finance_chaos content boolean
+  input central_bank_exists content boolean
+  output bank_needed_again content boolean
+
+scope NBank1816:
+  label bank_needed_again_base
+  definition bank_needed_again equals false
+  label bank_needed_again_when
+  exception bank_needed_again_base
+  definition bank_needed_again under condition
+    (war_finance_chaos and not (central_bank_exists))
+  consequence equals true
+```
+
+### Jackson's Bank veto (1832) (1832)
+
+The Bank is a monster of privilege; kill it.
+
+```catala
+declaration scope NJackson1832:
+  input central_bank_exists content boolean
+  input federal_power_threatens_liberty content boolean
+  output bank_is_monster content boolean
+
+scope NJackson1832:
+  label bank_is_monster_base
+  definition bank_is_monster equals false
+  label bank_is_monster_when
+  exception bank_is_monster_base
+  definition bank_is_monster under condition
+    (central_bank_exists and federal_power_threatens_liberty)
+  consequence equals true
+```
+
+### Legal Tender Act: greenbacks (1862) (1862)
+
+Print greenbacks to pay for the war.
+
+```catala
+declaration scope NLegaltender:
+  input war_finance_need content boolean
+  input central_bank_exists content boolean
+  output print_money_for_war content boolean
+
+scope NLegaltender:
+  label print_money_for_war_base
+  definition print_money_for_war equals false
+  label print_money_for_war_when
+  exception print_money_for_war_base
+  definition print_money_for_war under condition
+    (war_finance_need and not (central_bank_exists))
+  consequence equals true
+```
+
+### Contraction Act retires greenbacks (1866) (1866)
+
+Retire the greenbacks and return to hard money.
+
+```catala
+declaration scope NContraction:
+  input fiat_money_issued content boolean
+  input secession content boolean
+  output contract_currency content boolean
+
+scope NContraction:
+  label contract_currency_base
+  definition contract_currency equals false
+  label contract_currency_when
+  exception contract_currency_base
+  definition contract_currency under condition
+    (fiat_money_issued and not (secession))
+  consequence equals true
+```
+
+### Coinage Act demonetizes silver (1873) (1873)
+
+Silver is demonetized; gold alone is money.
+
+```catala
+declaration scope NCoinage1873:
+  input money_supply_tight content boolean
+  input fiat_money_issued content boolean
+  output gold_only content boolean
+
+scope NCoinage1873:
+  label gold_only_base
+  definition gold_only equals false
+  label gold_only_when
+  exception gold_only_base
+  definition gold_only under condition
+    (money_supply_tight and fiat_money_issued)
+  consequence equals true
+```
+
+### Panic of 1873 (1873)
+
+Railroad speculation collapses.
+
+```catala
+declaration scope NPanic1873:
+  input railroads_expanding content boolean
+  input money_supply_tight content boolean
+  output crash_1873 content boolean
+
+scope NPanic1873:
+  label crash_1873_base
+  definition crash_1873 equals false
+  label crash_1873_when
+  exception crash_1873_base
+  definition crash_1873 under condition
+    (railroads_expanding and money_supply_tight)
+  consequence equals true
+```
+
+### Specie resumption (1879) (1879)
+
+Return to gold convertibility.
+
+```catala
+declaration scope NResumption:
+  input fiat_money_issued content boolean
+  input silver_demonetized content boolean
+  output resume_specie content boolean
+
+scope NResumption:
+  label resume_specie_base
+  definition resume_specie equals false
+  label resume_specie_when
+  exception resume_specie_base
+  definition resume_specie under condition
+    (fiat_money_issued and silver_demonetized)
+  consequence equals true
+```
+
+### Standard Oil Trust and the trust era (1882) (1882)
+
+Combine competitors into trusts for scale and control.
+
+```catala
+declaration scope NTrusts:
+  input oil_economy content boolean
+  input railroads_national content boolean
+  output consolidate_industry content boolean
+
+scope NTrusts:
+  label consolidate_industry_base
+  definition consolidate_industry equals false
+  label consolidate_industry_when
+  exception consolidate_industry_base
+  definition consolidate_industry under condition
+    (oil_economy and railroads_national)
+  consequence equals true
+```
+
+### Sherman Antitrust Act (1890) (1890)
+
+Combinations in restraint of trade are illegal.
+
+```catala
+declaration scope NSherman:
+  input monopoly_power content boolean
+  input government_must_regulate_monopoly content boolean
+  output break_up_trusts content boolean
+
+scope NSherman:
+  label break_up_trusts_base
+  definition break_up_trusts equals false
+  label break_up_trusts_when
+  exception break_up_trusts_base
+  definition break_up_trusts under condition
+    (monopoly_power and government_must_regulate_monopoly)
+  consequence equals true
+```
+
+### Panic of 1893 (1893)
+
+Depression of the 1890s.
+
+```catala
+declaration scope NPanic1893:
+  input money_supply_tight content boolean
+  input railroads_national content boolean
+  output crash_1893 content boolean
+
+scope NPanic1893:
+  label crash_1893_base
+  definition crash_1893 equals false
+  label crash_1893_when
+  exception crash_1893_base
+  definition crash_1893 under condition
+    (money_supply_tight and railroads_national)
+  consequence equals true
+```
+
+### Gold Standard Act (1900) (1900)
+
+Gold is the sole legal standard.
+
+```catala
+declaration scope NGoldstd1900:
+  input currency_gold_backed content boolean
+  input financial_crisis content boolean
+  output gold_standard_formal content boolean
+
+scope NGoldstd1900:
+  label gold_standard_formal_base
+  definition gold_standard_formal equals false
+  label gold_standard_formal_when
+  exception gold_standard_formal_base
+  definition gold_standard_formal under condition
+    (currency_gold_backed and not (financial_crisis))
+  consequence equals true
+```
+
+### Panic of 1907 (1907)
+
+A banking panic stopped only by private bankers.
+
+```catala
+declaration scope NPanic1907:
+  input central_bank_exists content boolean
+  input monopoly_power content boolean
+  output crash_1907 content boolean
+
+scope NPanic1907:
+  label crash_1907_base
+  definition crash_1907 equals false
+  label crash_1907_when
+  exception crash_1907_base
+  definition crash_1907 under condition
+    (not (central_bank_exists) and monopoly_power)
+  consequence equals true
+```
+
+### 16th Amendment: income tax (1913) (1913)
+
+Tax incomes, not just tariffs and liquor.
+
+```catala
+declaration scope NIncometax:
+  input government_must_regulate_monopoly content boolean
+  input farmers_exploited_by_rails_and_money content boolean
+  output tax_incomes content boolean
+
+scope NIncometax:
+  label tax_incomes_base
+  definition tax_incomes equals false
+  label tax_incomes_when
+  exception tax_incomes_base
+  definition tax_incomes under condition
+    (government_must_regulate_monopoly and farmers_exploited_by_rails_and_money)
+  consequence equals true
+```
+
+### Federal Reserve Act (1913) (1913)
+
+An elastic currency and lender of last resort managed by a Federal Reserve.
+
+```catala
+declaration scope NFed1913:
+  input central_bank_demand content boolean
+  input central_bank_exists content boolean
+  output central_bank_needed content boolean
+
+scope NFed1913:
+  label central_bank_needed_base
+  definition central_bank_needed equals false
+  label central_bank_needed_when
+  exception central_bank_needed_base
+  definition central_bank_needed under condition
+    (central_bank_demand and not (central_bank_exists))
+  consequence equals true
+```
+
+### Fedwire: money moves by wire (1918) (1918)
+
+Settle bank balances by wire.
+
+```catala
+declaration scope NFedwire:
+  input federal_reserve content boolean
+  input telegraph content boolean
+  output wire_settlement content boolean
+
+scope NFedwire:
+  label wire_settlement_base
+  definition wire_settlement equals false
+  label wire_settlement_when
+  exception wire_settlement_base
+  definition wire_settlement under condition
+    (federal_reserve and telegraph)
+  consequence equals true
+```
+
+### Crash of 1929 (1929)
+
+Stock market crash and Great Depression.
+
+```catala
+declaration scope NCrash1929:
+  input federal_reserve content boolean
+  input deposit_insurance content boolean
+  output crash_1929 content boolean
+
+scope NCrash1929:
+  label crash_1929_base
+  definition crash_1929 equals false
+  label crash_1929_when
+  exception crash_1929_base
+  definition crash_1929 under condition
+    (federal_reserve and not (deposit_insurance))
+  consequence equals true
+```
+
+### Gold recall and Gold Reserve Act (1933-34) (1933)
+
+Recall private gold and devalue the dollar to fight deflation.
+
+```catala
+declaration scope NGold1933:
+  input financial_crisis content boolean
+  input currency_gold_backed content boolean
+  output end_domestic_gold content boolean
+
+scope NGold1933:
+  label end_domestic_gold_base
+  definition end_domestic_gold equals false
+  label end_domestic_gold_when
+  exception end_domestic_gold_base
+  definition end_domestic_gold under condition
+    (financial_crisis and currency_gold_backed)
+  consequence equals true
+```
+
+### New Deal banking: Glass-Steagall and FDIC (1933) (1933)
+
+Insure deposits, separate banking, and regulate finance.
+
+```catala
+declaration scope NNewdeal:
+  input financial_crisis content boolean
+  input bank_runs content boolean
+  input unemployment_high content boolean
+  output regulate_finance content boolean
+
+scope NNewdeal:
+  label regulate_finance_base
+  definition regulate_finance equals false
+  label regulate_finance_when
+  exception regulate_finance_base
+  definition regulate_finance under condition
+    (financial_crisis and bank_runs and unemployment_high)
+  consequence equals true
+```
+
+### Wagner Act (1935) (1935)
+
+Workers have the right to organize and bargain.
+
+```catala
+declaration scope NWagner:
+  input workers_need_collective_power content boolean
+  input unemployment_high content boolean
+  output protect_unions content boolean
+
+scope NWagner:
+  label protect_unions_base
+  definition protect_unions equals false
+  label protect_unions_when
+  exception protect_unions_base
+  definition protect_unions under condition
+    (workers_need_collective_power and unemployment_high)
+  consequence equals true
+```
+
+### Fed pegs yields for WWII finance (1942) (1942)
+
+The Fed pegs Treasury yields so the war can be financed cheaply.
+
+```catala
+declaration scope NFedpeg:
+  input war_finance_need content boolean
+  input federal_reserve content boolean
+  output peg_rates_for_war content boolean
+
+scope NFedpeg:
+  label peg_rates_for_war_base
+  definition peg_rates_for_war equals false
+  label peg_rates_for_war_when
+  exception peg_rates_for_war_base
+  definition peg_rates_for_war under condition
+    (war_finance_need and federal_reserve)
+  consequence equals true
+```
+
+### Bretton Woods (1944) (1944)
+
+The dollar, convertible to gold, anchors the world's currencies.
+
+```catala
+declaration scope NBrettonwoods:
+  input us_war_creditor content boolean
+  input currency_gold_backed content boolean
+  output dollar_anchors_world content boolean
+
+scope NBrettonwoods:
+  label dollar_anchors_world_base
+  definition dollar_anchors_world equals false
+  label dollar_anchors_world_when
+  exception dollar_anchors_world_base
+  definition dollar_anchors_world under condition
+    (us_war_creditor and not (currency_gold_backed))
+  consequence equals true
+```
+
+### Fed-Treasury Accord (1951) (1951)
+
+End the peg; the Fed must fight inflation independently.
+
+```catala
+declaration scope NAccord1951:
+  input inflation_high content boolean
+  input credit_directed_by_central_bank content boolean
+  output free_the_fed content boolean
+
+scope NAccord1951:
+  label free_the_fed_base
+  definition free_the_fed equals false
+  label free_the_fed_when
+  exception free_the_fed_base
+  definition free_the_fed under condition
+    (inflation_high and credit_directed_by_central_bank)
+  consequence equals true
+```
+
+### Credit Control Act (1969) (1969)
+
+Give the President standby power to control credit.
+
+```catala
+declaration scope NCreditcontrol:
+  input inflation_high content boolean
+  output standby_credit_controls content boolean
+
+scope NCreditcontrol:
+  label standby_credit_controls_base
+  definition standby_credit_controls equals false
+  label standby_credit_controls_when
+  exception standby_credit_controls_base
+  definition standby_credit_controls under condition
+    inflation_high
+  consequence equals true
+```
+
+### Nixon closes the gold window (1971) (1971)
+
+Close the gold window; impose wage and price controls.
+
+```catala
+declaration scope NNixonshock:
+  input gold_outflow content boolean
+  input dollar_gold_link content boolean
+  output close_gold_window content boolean
+
+scope NNixonshock:
+  label close_gold_window_base
+  definition close_gold_window equals false
+  label close_gold_window_when
+  exception close_gold_window_base
+  definition close_gold_window under condition
+    (gold_outflow and dollar_gold_link)
+  consequence equals true
+```
+
+### ACH electronic payments (1974) (1974)
+
+Automate bank payments electronically.
+
+```catala
+declaration scope NAch:
+  input computing_era content boolean
+  input federal_reserve content boolean
+  output automate_payments content boolean
+
+scope NAch:
+  label automate_payments_base
+  definition automate_payments equals false
+  label automate_payments_when
+  exception automate_payments_base
+  definition automate_payments under condition
+    (computing_era and federal_reserve)
+  consequence equals true
+```
+
+### US-Saudi petrodollar arrangement (1974) (1974)
+
+Oil priced in dollars, surpluses recycled into Treasuries, in exchange for security guarantees.
+
+```catala
+declaration scope NPetrodollarDeal:
+  input fiat_dollar content boolean
+  input oil_supply_threatened content boolean
+  output recycle_oil_dollars content boolean
+
+scope NPetrodollarDeal:
+  label recycle_oil_dollars_base
+  definition recycle_oil_dollars equals false
+  label recycle_oil_dollars_when
+  exception recycle_oil_dollars_base
+  definition recycle_oil_dollars under condition
+    (fiat_dollar and oil_supply_threatened)
+  consequence equals true
+```
+
+### Volcker shock (1979) (1979)
+
+Crush inflation with high rates to save the dollar.
+
+```catala
+declaration scope NVolcker:
+  input inflation_high content boolean
+  input fiat_dollar content boolean
+  input dollar_stability_priority content boolean
+  output crush_inflation content boolean
+
+scope NVolcker:
+  label crush_inflation_base
+  definition crush_inflation equals false
+  label crush_inflation_when
+  exception crush_inflation_base
+  definition crush_inflation under condition
+    (inflation_high and fiat_dollar and dollar_stability_priority)
+  consequence equals true
+```
+
+### Carter credit controls (1980) (1980)
+
+Use emergency credit controls to curb borrowing.
+
+```catala
+declaration scope NCredit1980:
+  input credit_control_power content boolean
+  input inflation_high content boolean
+  output direct_credit_1980 content boolean
+
+scope NCredit1980:
+  label direct_credit_1980_base
+  definition direct_credit_1980 equals false
+  label direct_credit_1980_when
+  exception direct_credit_1980_base
+  definition direct_credit_1980 under condition
+    (credit_control_power and inflation_high)
+  consequence equals true
+```
+
+### DIDMCA deregulation (1980) (1980)
+
+Deregulate deposit rates and banking.
+
+```catala
+declaration scope NDidmca:
+  input interest_rates_high content boolean
+  input state_is_coercion content boolean
+  output deregulate_banks content boolean
+
+scope NDidmca:
+  label deregulate_banks_base
+  definition deregulate_banks equals false
+  label deregulate_banks_when
+  exception deregulate_banks_base
+  definition deregulate_banks under condition
+    (interest_rates_high and state_is_coercion)
+  consequence equals true
+```
+
+### Gramm-Leach-Bliley (1999) (1999)
+
+Let banks, brokers and insurers merge.
+
+```catala
+declaration scope NGlba:
+  input deregulation content boolean
+  input banking_separated content boolean
+  output merge_finance content boolean
+
+scope NGlba:
+  label merge_finance_base
+  definition merge_finance equals false
+  label merge_finance_when
+  exception merge_finance_base
+  definition merge_finance under condition
+    (deregulation and banking_separated)
+  consequence equals true
+```
+
+### Iraq moves oil sales to euros (2000) (2000)
+
+An oil exporter sells oil for euros.
+
+```catala
+declaration scope NIraqEuro:
+  input petrodollar content boolean
+  input sanctions_weaponized content boolean
+  output euro_oil content boolean
+
+scope NIraqEuro:
+  label euro_oil_base
+  definition euro_oil equals false
+  label euro_oil_when
+  exception euro_oil_base
+  definition euro_oil under condition
+    ((petrodollar and sanctions_weaponized) or petrodollar)
+  consequence equals true
+```
+
+### Enron collapse (2001) (2001)
+
+Corporate accounting fraud collapses a giant.
+
+```catala
+declaration scope NEnron:
+  input deregulation content boolean
+  output fraud_collapse content boolean
+
+scope NEnron:
+  label fraud_collapse_base
+  definition fraud_collapse equals false
+  label fraud_collapse_when
+  exception fraud_collapse_base
+  definition fraud_collapse under condition
+    deregulation
+  consequence equals true
+```
+
+### Sarbanes-Oxley (2002) (2002)
+
+Executives certify accounts; auditors are regulated.
+
+```catala
+declaration scope NSox:
+  input corporate_fraud_exposed content boolean
+  output certify_accounts content boolean
+
+scope NSox:
+  label certify_accounts_base
+  definition certify_accounts equals false
+  label certify_accounts_when
+  exception certify_accounts_base
+  definition certify_accounts under condition
+    corporate_fraud_exposed
+  consequence equals true
+```
+
+### Terrorism Risk Insurance Act (2002) (2002)
+
+The federal government backstops terrorism insurance so commerce continues.
+
+```catala
+declaration scope NTria:
+  input terrorism_insurance_gap content boolean
+  input terrorism_threat_declared content boolean
+  output backstop_terror_risk content boolean
+
+scope NTria:
+  label backstop_terror_risk_base
+  definition backstop_terror_risk equals false
+  label backstop_terror_risk_when
+  exception backstop_terror_risk_base
+  definition backstop_terror_risk under condition
+    (terrorism_insurance_gap and terrorism_threat_declared)
+  consequence equals true
+```
+
+### Global financial crisis (2008) (2008)
+
+Housing and derivatives collapse.
+
+```catala
+declaration scope NGfc:
+  input financial_risk_buildup content boolean
+  input banking_separated content boolean
+  output crash_2008 content boolean
+
+scope NGfc:
+  label crash_2008_base
+  definition crash_2008 equals false
+  label crash_2008_when
+  exception crash_2008_base
+  definition crash_2008 under condition
+    (financial_risk_buildup and not (banking_separated))
+  consequence equals true
+```
+
+### TARP bailout and QE (2008) (2008)
+
+Rescue the banks and buy bonds to protect the dollar system.
+
+```catala
+declaration scope NTarp:
+  input financial_crisis content boolean
+  input dollar_stability_priority content boolean
+  output rescue_banks content boolean
+
+scope NTarp:
+  label rescue_banks_base
+  definition rescue_banks equals false
+  label rescue_banks_when
+  exception rescue_banks_base
+  definition rescue_banks under condition
+    (financial_crisis and dollar_stability_priority)
+  consequence equals true
+```
+
+### Recovery Act stimulus (2009) (2009)
+
+Fiscal stimulus to end the recession.
+
+```catala
+declaration scope NArra:
+  input unemployment_high content boolean
+  input financial_crisis content boolean
+  output stimulate content boolean
+
+scope NArra:
+  label stimulate_base
+  definition stimulate equals false
+  label stimulate_when
+  exception stimulate_base
+  definition stimulate under condition
+    (unemployment_high and financial_crisis)
+  consequence equals true
+```
+
+### Dodd-Frank (2010) (2010)
+
+Tighten regulation so taxpayers never bail out banks again.
+
+```catala
+declaration scope NDoddfrank:
+  input bank_bailouts content boolean
+  input finance_captured_democracy content boolean
+  output regulate_after_crash content boolean
+
+scope NDoddfrank:
+  label regulate_after_crash_base
+  definition regulate_after_crash equals false
+  label regulate_after_crash_when
+  exception regulate_after_crash_base
+  definition regulate_after_crash under condition
+    ((bank_bailouts and finance_captured_democracy) or bank_bailouts)
+  consequence equals true
+```
+
+### Paris Agreement (2015) (2015)
+
+Commit to national emissions targets.
+
+```catala
+declaration scope NParis:
+  input climate_science_consensus content boolean
+  output commit_to_climate content boolean
+
+scope NParis:
+  label commit_to_climate_base
+  definition commit_to_climate equals false
+  label commit_to_climate_when
+  exception commit_to_climate_base
+  definition commit_to_climate under condition
+    climate_science_consensus
+  consequence equals true
+```
+
+### Paris withdrawal (2017) (2017)
+
+Withdraw from climate commitments that burden industry.
+
+```catala
+declaration scope NParisExit:
+  input government_spending_threatens_liberty content boolean
+  input oil_economy content boolean
+  output exit_climate_deal content boolean
+
+scope NParisExit:
+  label exit_climate_deal_base
+  definition exit_climate_deal equals false
+  label exit_climate_deal_when
+  exception exit_climate_deal_base
+  definition exit_climate_deal under condition
+    (government_spending_threatens_liberty and oil_economy)
+  consequence equals true
+```
+
+### Tariff war with China (2018) and chip export controls (2022) (2018)
+
+Tariffs and chip export controls to contain China's rise.
+
+```catala
+declaration scope NTariffsChina:
+  input dollar_stability_priority content boolean
+  input computing_era content boolean
+  output contain_china content boolean
+
+scope NTariffsChina:
+  label contain_china_base
+  definition contain_china equals false
+  label contain_china_when
+  exception contain_china_base
+  definition contain_china under condition
+    (dollar_stability_priority and computing_era)
+  consequence equals true
+```
+
+### ESG mainstream in asset management (2020) (2020)
+
+Asset managers use ESG criteria to steer capital.
+
+```catala
+declaration scope NEsg:
+  input climate_emergency content boolean
+  input climate_science_consensus content boolean
+  output steer_capital_green content boolean
+
+scope NEsg:
+  label steer_capital_green_base
+  definition steer_capital_green equals false
+  label steer_capital_green_when
+  exception steer_capital_green_base
+  definition steer_capital_green under condition
+    (climate_emergency and climate_science_consensus)
+  consequence equals true
+```
+
+### Pandemic QE and relief (2020) (2020)
+
+Unlimited QE and relief payments to stop a collapse.
+
+```catala
+declaration scope NCovidrelief:
+  input unemployment_high content boolean
+  input dollar_stability_priority content boolean
+  output flood_liquidity content boolean
+
+scope NCovidrelief:
+  label flood_liquidity_base
+  definition flood_liquidity equals false
+  label flood_liquidity_when
+  exception flood_liquidity_base
+  definition flood_liquidity under condition
+    (unemployment_high and dollar_stability_priority)
+  consequence equals true
+```
+
+### Fastest Fed rate hikes since 1980 (2022) (2022)
+
+Raise rates fast to defend the dollar's purchasing power.
+
+```catala
+declaration scope NRatehikes:
+  input inflation_high content boolean
+  input dollar_stability_priority content boolean
+  output hike_rates content boolean
+
+scope NRatehikes:
+  label hike_rates_base
+  definition hike_rates equals false
+  label hike_rates_when
+  exception hike_rates_base
+  definition hike_rates under condition
+    (inflation_high and dollar_stability_priority)
+  consequence equals true
+```
+
+### Inflation Reduction Act (2022) (2022)
+
+Subsidize clean energy at scale.
+
+```catala
+declaration scope NIra:
+  input climate_emergency content boolean
+  input climate_policy_federal content boolean
+  output subsidize_clean_energy content boolean
+
+scope NIra:
+  label subsidize_clean_energy_base
+  definition subsidize_clean_energy equals false
+  label subsidize_clean_energy_when
+  exception subsidize_clean_energy_base
+  definition subsidize_clean_energy under condition
+    (climate_emergency and not (climate_policy_federal))
+  consequence equals true
+```
+
+### FedNow instant payments (2023) (2023)
+
+Instant payments run by the Fed.
+
+```catala
+declaration scope NFednow:
+  input electronic_money content boolean
+  input crypto_alt_money content boolean
+  output instant_payments content boolean
+
+scope NFednow:
+  label instant_payments_base
+  definition instant_payments equals false
+  label instant_payments_when
+  exception instant_payments_base
+  definition instant_payments under condition
+    (electronic_money and crypto_alt_money)
+  consequence equals true
+```
+
+### 2025 budget law phases out clean-energy credits (2025)
+
+Cut clean-energy credits and extend tax cuts.
+
+```catala
+declaration scope NObbba:
+  input climate_policy_federal content boolean
+  input government_spending_threatens_liberty content boolean
+  output cut_climate_credits content boolean
+
+scope NObbba:
+  label cut_climate_credits_base
+  definition cut_climate_credits equals false
+  label cut_climate_credits_when
+  exception cut_climate_credits_base
+  definition cut_climate_credits under condition
+    (climate_policy_federal and government_spending_threatens_liberty)
+  consequence equals true
+```
+
+### GENIUS Act stablecoin law (2025) (2025)
+
+Regulate dollar stablecoins backed by Treasury bills to extend dollar reach.
+
+```catala
+declaration scope NGenius:
+  input crypto_alt_money content boolean
+  input dollar_stability_priority content boolean
+  input dollar_reserve_challenged content boolean
+  output dollar_stablecoins content boolean
+
+scope NGenius:
+  label dollar_stablecoins_base
+  definition dollar_stablecoins equals false
+  label dollar_stablecoins_when
+  exception dollar_stablecoins_base
+  definition dollar_stablecoins under condition
+    (crypto_alt_money and dollar_stability_priority and dollar_reserve_challenged)
+  consequence equals true
+```
+
+### Statutory ban on a Fed retail CBDC, leaving regulated stablecoins as the digital dollar (2027) [prediction]
+
+Digital money must not become a surveillance tool; private dollar stablecoins extend dollar reach instead.
+
+```catala
+declaration scope NPEconCbdcBan:
+  input stablecoin_framework content boolean
+  input instant_digital_money content boolean
+  input surveillance_revealed content boolean
+  input state_is_coercion content boolean
+  output ban_retail_cbdc content boolean
+
+scope NPEconCbdcBan:
+  label ban_retail_cbdc_base
+  definition ban_retail_cbdc equals false
+  label ban_retail_cbdc_when
+  exception ban_retail_cbdc_base
+  definition ban_retail_cbdc under condition
+    (stablecoin_framework and instant_digital_money and surveillance_revealed and state_is_coercion)
+  consequence equals true
+```
+
+### Fiscal dominance: Fed caps long-term yields or formally coordinates with Treasury on debt costs (2029) [prediction]
+
+When debt service threatens the state, keeping the dollar system stable requires capping rates.
+
+```catala
+declaration scope NPEconFiscalDom:
+  input debt_to_gdp_high content boolean
+  input interest_cost_high content boolean
+  input dollar_stability_priority content boolean
+  input inflation_high content boolean
+  output cap_yields content boolean
+
+scope NPEconFiscalDom:
+  label cap_yields_base
+  definition cap_yields equals false
+  label cap_yields_when
+  exception cap_yields_base
+  definition cap_yields under condition
+    (debt_to_gdp_high and interest_cost_high and dollar_stability_priority)
+  consequence equals true
+  label cap_yields_unless
+  exception cap_yields_when
+  definition cap_yields under condition
+    inflation_high
+  consequence equals false
+```
+
+## Wars & security
+
+### American Revolution (1775-83) (1775)
+
+Taxation without representation violates natural rights; independence is justified.
+
+```catala
+declaration scope NRevwar:
+  input taxation_without_representation content boolean
+  input natural_rights_claim content boolean
+  input colonial_press_freedom content boolean
+  output independence_justified content boolean
+
+scope NRevwar:
+  label independence_justified_base
+  definition independence_justified equals false
+  label independence_justified_when
+  exception independence_justified_base
+  definition independence_justified under condition
+    (taxation_without_representation and natural_rights_claim and colonial_press_freedom)
+  consequence equals true
+```
+
+### Chesapeake affair and impressment (1807) (1807)
+
+British impressment of American sailors.
+
+```catala
+declaration scope NImpressment:
+  input central_govt_strong content boolean
+  output sovereignty_violated content boolean
+
+scope NImpressment:
+  label sovereignty_violated_base
+  definition sovereignty_violated equals false
+  label sovereignty_violated_when
+  exception sovereignty_violated_base
+  definition sovereignty_violated under condition
+    central_govt_strong
+  consequence equals true
+```
+
+### War of 1812 (1812)
+
+Impressment of sailors and British arming of tribes violate sovereignty.
+
+```catala
+declaration scope NWar1812:
+  input us_shipping_attacked content boolean
+  input central_govt_strong content boolean
+  output war_justified_1812 content boolean
+
+scope NWar1812:
+  label war_justified_1812_base
+  definition war_justified_1812 equals false
+  label war_justified_1812_when
+  exception war_justified_1812_base
+  definition war_justified_1812 under condition
+    (us_shipping_attacked and central_govt_strong)
+  consequence equals true
+```
+
+### Texas annexation and Manifest Destiny (1845) (1845)
+
+It is America's manifest destiny to overspread the continent.
+
+```catala
+declaration scope NTexas1845:
+  input cotton_profitable content boolean
+  input slavery_expanding_west content boolean
+  output manifest_destiny_claim content boolean
+
+scope NTexas1845:
+  label manifest_destiny_claim_base
+  definition manifest_destiny_claim equals false
+  label manifest_destiny_claim_when
+  exception manifest_destiny_claim_base
+  definition manifest_destiny_claim under condition
+    (cotton_profitable and slavery_expanding_west)
+  consequence equals true
+```
+
+### Mexican-American War (1846-48) (1846)
+
+American blood shed on American soil; the war secures the continent.
+
+```catala
+declaration scope NMexwar:
+  input manifest_destiny content boolean
+  input territory_disputed content boolean
+  output war_justified_1846 content boolean
+
+scope NMexwar:
+  label war_justified_1846_base
+  definition war_justified_1846 equals false
+  label war_justified_1846_when
+  exception war_justified_1846_base
+  definition war_justified_1846 under condition
+    (manifest_destiny and territory_disputed)
+  consequence equals true
+```
+
+### Secession crisis (1860-61) (1860)
+
+A sectional antislavery president threatens slavery; states may secede.
+
+```catala
+declaration scope NSecessionCrisis:
+  input slavery_legal content boolean
+  input sectional_crisis content boolean
+  input cotton_profitable content boolean
+  input slavery_must_not_expand content boolean
+  output secession_justified content boolean
+
+scope NSecessionCrisis:
+  label secession_justified_base
+  definition secession_justified equals false
+  label secession_justified_when
+  exception secession_justified_base
+  definition secession_justified under condition
+    (slavery_legal and sectional_crisis and cotton_profitable and slavery_must_not_expand)
+  consequence equals true
+```
+
+### Civil War (1861-65) (1861)
+
+The Union is indivisible; rebellion must be crushed (and, from 1863, slavery ended).
+
+```catala
+declaration scope NCivilwar:
+  input secession content boolean
+  input central_govt_strong content boolean
+  output preserve_union content boolean
+
+scope NCivilwar:
+  label preserve_union_base
+  definition preserve_union equals false
+  label preserve_union_when
+  exception preserve_union_base
+  definition preserve_union under condition
+    (secession and central_govt_strong)
+  consequence equals true
+```
+
+### USS Maine explosion (1898) (1898)
+
+The Maine exploded in Havana harbor; the yellow press blames Spain.
+
+```catala
+declaration scope NMaine:
+  input european_power_in_hemisphere content boolean
+  input mass_print_media content boolean
+  output remember_the_maine content boolean
+
+scope NMaine:
+  label remember_the_maine_base
+  definition remember_the_maine equals false
+  label remember_the_maine_when
+  exception remember_the_maine_base
+  definition remember_the_maine under condition
+    (european_power_in_hemisphere and mass_print_media)
+  consequence equals true
+```
+
+### Spanish-American War (1898) (1898)
+
+Remember the Maine: free Cuba and expel Spain from the hemisphere.
+
+```catala
+declaration scope NSpanam:
+  input maine_sunk content boolean
+  input european_power_in_hemisphere content boolean
+  output war_justified_1898 content boolean
+
+scope NSpanam:
+  label war_justified_1898_base
+  definition war_justified_1898 equals false
+  label war_justified_1898_when
+  exception war_justified_1898_base
+  definition war_justified_1898 under condition
+    (maine_sunk and european_power_in_hemisphere)
+  consequence equals true
+```
+
+### WWI in Europe and the Lusitania (1914-15) (1914)
+
+Great War in Europe; U-boats sink neutral shipping (Lusitania 1915).
+
+```catala
+declaration scope NWw1Europe:
+  input central_govt_strong content boolean
+  output war_in_europe content boolean
+
+scope NWw1Europe:
+  label war_in_europe_base
+  definition war_in_europe equals false
+  label war_in_europe_when
+  exception war_in_europe_base
+  definition war_in_europe under condition
+    central_govt_strong
+  consequence equals true
+```
+
+### US enters World War I (1917) (1917)
+
+Make the world safe for democracy; unrestricted submarine war and the Zimmermann telegram leave no choice.
+
+```catala
+declaration scope NWw1:
+  input us_shipping_attacked content boolean
+  input foreign_war_abroad content boolean
+  output war_justified_1917 content boolean
+
+scope NWw1:
+  label war_justified_1917_base
+  definition war_justified_1917 equals false
+  label war_justified_1917_when
+  exception war_justified_1917_base
+  definition war_justified_1917 under condition
+    (us_shipping_attacked and foreign_war_abroad)
+  consequence equals true
+```
+
+### Bolshevik Revolution (1917) (1917)
+
+A communist revolution seizes Russia and calls for world revolution.
+
+```catala
+declaration scope NBolshevik:
+  input foreign_war_abroad content boolean
+  output world_revolution content boolean
+
+scope NBolshevik:
+  label world_revolution_base
+  definition world_revolution equals false
+  label world_revolution_when
+  exception world_revolution_base
+  definition world_revolution under condition
+    foreign_war_abroad
+  consequence equals true
+```
+
+### WWII begins in Europe (1939) (1939)
+
+War in Europe and Asia.
+
+```catala
+declaration scope NWw2Europe:
+  input communism_threat content boolean
+  input oil_economy content boolean
+  output war_in_europe_2 content boolean
+
+scope NWw2Europe:
+  label war_in_europe_2_base
+  definition war_in_europe_2 equals false
+  label war_in_europe_2_when
+  exception war_in_europe_2_base
+  definition war_in_europe_2 under condition
+    (communism_threat or oil_economy)
+  consequence equals true
+```
+
+### Pearl Harbor (1941) (1941)
+
+A surprise attack on the US fleet.
+
+```catala
+declaration scope NPearlharbor:
+  input foreign_war_abroad content boolean
+  output attack_on_us_1941 content boolean
+
+scope NPearlharbor:
+  label attack_on_us_1941_base
+  definition attack_on_us_1941 equals false
+  label attack_on_us_1941_when
+  exception attack_on_us_1941_base
+  definition attack_on_us_1941 under condition
+    foreign_war_abroad
+  consequence equals true
+```
+
+### US in World War II (1941-45) (1941)
+
+A day that will live in infamy: the attack demands total war.
+
+```catala
+declaration scope NWw2:
+  input foreign_attack_on_us content boolean
+  input foreign_war_abroad content boolean
+  output war_justified_1941 content boolean
+
+scope NWw2:
+  label war_justified_1941_base
+  definition war_justified_1941 equals false
+  label war_justified_1941_when
+  exception war_justified_1941_base
+  definition war_justified_1941 under condition
+    (foreign_attack_on_us and foreign_war_abroad)
+  consequence equals true
+```
+
+### Cold War and Truman Doctrine (1947) (1947)
+
+Communism must be contained everywhere.
+
+```catala
+declaration scope NColdwar:
+  input communism_threat content boolean
+  input nuclear_weapons content boolean
+  input dollar_reserve_currency content boolean
+  output containment_required content boolean
+
+scope NColdwar:
+  label containment_required_base
+  definition containment_required equals false
+  label containment_required_when
+  exception containment_required_base
+  definition containment_required under condition
+    (communism_threat and nuclear_weapons and dollar_reserve_currency)
+  consequence equals true
+```
+
+### Korean War (1950-53) (1950)
+
+Communist aggression must be stopped.
+
+```catala
+declaration scope NKorea:
+  input containment_required content boolean
+  output war_justified_1950 content boolean
+
+scope NKorea:
+  label war_justified_1950_base
+  definition war_justified_1950 equals false
+  label war_justified_1950_when
+  exception war_justified_1950_base
+  definition war_justified_1950 under condition
+    containment_required
+  consequence equals true
+```
+
+### Vietnam War (1964-73) (1964)
+
+After the Gulf of Tonkin, falling dominoes must be stopped.
+
+```catala
+declaration scope NVietnam:
+  input containment_required content boolean
+  input military_industrial_base content boolean
+  output war_justified_1964 content boolean
+
+scope NVietnam:
+  label war_justified_1964_base
+  definition war_justified_1964 equals false
+  label war_justified_1964_when
+  exception war_justified_1964_base
+  definition war_justified_1964 under condition
+    (containment_required and military_industrial_base)
+  consequence equals true
+```
+
+### War on Drugs declared (1971) (1971)
+
+Drug abuse is public enemy number one.
+
+```catala
+declaration scope NDrugwar:
+  input drugs_must_be_controlled content boolean
+  input drop_out_of_mainstream content boolean
+  output drug_war_justified content boolean
+
+scope NDrugwar:
+  label drug_war_justified_base
+  definition drug_war_justified equals false
+  label drug_war_justified_when
+  exception drug_war_justified_base
+  definition drug_war_justified under condition
+    (drugs_must_be_controlled and drop_out_of_mainstream)
+  consequence equals true
+```
+
+### Munich attack; UN takes up terrorism (1972) (1972)
+
+Terrorism is an international problem requiring collective measures.
+
+```catala
+declaration scope NMunich1972:
+  input cold_war_image content boolean
+  output terrorism_is_international content boolean
+
+scope NMunich1972:
+  label terrorism_is_international_base
+  definition terrorism_is_international equals false
+  label terrorism_is_international_when
+  exception terrorism_is_international_base
+  definition terrorism_is_international under condition
+    cold_war_image
+  consequence equals true
+```
+
+### Yom Kippur War and oil embargo (1973) (1973)
+
+Arab states embargo oil to nations backing Israel.
+
+```catala
+declaration scope NYomkippur:
+  input oil_economy content boolean
+  input cold_war_image content boolean
+  output oil_weapon content boolean
+
+scope NYomkippur:
+  label oil_weapon_base
+  definition oil_weapon equals false
+  label oil_weapon_when
+  exception oil_weapon_base
+  definition oil_weapon under condition
+    (oil_economy and cold_war_image)
+  consequence equals true
+```
+
+### Iranian Revolution (1979) (1979)
+
+Revolution in Iran; oil shock and hostage crisis.
+
+```catala
+declaration scope NIran1979:
+  input petrodollar content boolean
+  input cold_war_image content boolean
+  output oil_shock_2 content boolean
+
+scope NIran1979:
+  label oil_shock_2_base
+  definition oil_shock_2 equals false
+  label oil_shock_2_when
+  exception oil_shock_2_base
+  definition oil_shock_2 under condition
+    (petrodollar and cold_war_image)
+  consequence equals true
+```
+
+### Iraq invades Kuwait (1990) (1990)
+
+Iraq invades Kuwait, threatening Gulf oil.
+
+```catala
+declaration scope NKuwait:
+  input petrodollar content boolean
+  output gulf_oil_threat content boolean
+
+scope NKuwait:
+  label gulf_oil_threat_base
+  definition gulf_oil_threat equals false
+  label gulf_oil_threat_when
+  exception gulf_oil_threat_base
+  definition gulf_oil_threat under condition
+    petrodollar
+  consequence equals true
+```
+
+### Gulf War (1991) (1991)
+
+Aggression against Kuwait and Gulf oil must not stand.
+
+```catala
+declaration scope NGulfwar:
+  input oil_supply_threatened content boolean
+  input containment_required content boolean
+  input petrodollar content boolean
+  input include_contested content boolean
+  output war_justified_1991 content boolean
+
+scope NGulfwar:
+  label war_justified_1991_base
+  definition war_justified_1991 equals false
+  label war_justified_1991_when
+  exception war_justified_1991_base
+  definition war_justified_1991 under condition
+    (oil_supply_threatened and (containment_required or (include_contested and petrodollar)))
+  consequence equals true
+```
+
+### Soviet collapse (1991) (1991)
+
+The Soviet Union dissolves.
+
+```catala
+declaration scope NSovietend:
+  input communism_threat content boolean
+  input dollar_reserve_currency content boolean
+  output cold_war_over content boolean
+
+scope NSovietend:
+  label cold_war_over_base
+  definition cold_war_over equals false
+  label cold_war_over_when
+  exception cold_war_over_base
+  definition cold_war_over under condition
+    (communism_threat and dollar_reserve_currency)
+  consequence equals true
+```
+
+### AEDPA creates the terrorist designation list (1996) (1996)
+
+The government may designate foreign terrorist organizations and ban support to them.
+
+```catala
+declaration scope NAedpa:
+  input terrorism_is_international content boolean
+  output designate_terrorists content boolean
+
+scope NAedpa:
+  label designate_terrorists_base
+  definition designate_terrorists equals false
+  label designate_terrorists_when
+  exception designate_terrorists_base
+  definition designate_terrorists under condition
+    terrorism_is_international
+  consequence equals true
+```
+
+### September 11 attacks (2001) (2001)
+
+Terrorists attack New York and Washington.
+
+```catala
+declaration scope NSept11:
+  input terrorism_designation_tool content boolean
+  input us_unipolar content boolean
+  output attack_on_us_2001 content boolean
+
+scope NSept11:
+  label attack_on_us_2001_base
+  definition attack_on_us_2001 equals false
+  label attack_on_us_2001_when
+  exception attack_on_us_2001_base
+  definition attack_on_us_2001 under condition
+    (terrorism_designation_tool and us_unipolar)
+  consequence equals true
+```
+
+### Afghanistan and the war on terror (2001) (2001)
+
+We will fight terror wherever it is: the war on terror.
+
+```catala
+declaration scope NAfghan:
+  input foreign_attack_on_us content boolean
+  input terrorism_threat_declared content boolean
+  output war_on_terror_justified content boolean
+
+scope NAfghan:
+  label war_on_terror_justified_base
+  definition war_on_terror_justified equals false
+  label war_on_terror_justified_when
+  exception war_on_terror_justified_base
+  definition war_on_terror_justified under condition
+    (foreign_attack_on_us and terrorism_threat_declared)
+  consequence equals true
+```
+
+### WMD claims and the Iraq resolution (2002) (2002)
+
+Iraq has weapons of mass destruction.
+
+```catala
+declaration scope NWmd2002:
+  input war_on_terror content boolean
+  output wmd_asserted content boolean
+
+scope NWmd2002:
+  label wmd_asserted_base
+  definition wmd_asserted equals false
+  label wmd_asserted_when
+  exception wmd_asserted_base
+  definition wmd_asserted under condition
+    war_on_terror
+  consequence equals true
+```
+
+### Iraq War (2003) (2003)
+
+Disarm Iraq of weapons of mass destruction before it arms terrorists.
+
+```catala
+declaration scope NIraq:
+  input war_on_terror content boolean
+  input wmd_claim content boolean
+  input petrodollar_challenged content boolean
+  input include_contested content boolean
+  output war_justified_2003 content boolean
+
+scope NIraq:
+  label war_justified_2003_base
+  definition war_justified_2003 equals false
+  label war_justified_2003_when
+  exception war_justified_2003_base
+  definition war_justified_2003 under condition
+    (war_on_terror and (wmd_claim or (include_contested and petrodollar_challenged)))
+  consequence equals true
+```
+
+### Snowden disclosures (2013) (2013)
+
+Disclosure of mass NSA surveillance.
+
+```catala
+declaration scope NSnowden:
+  input surveillance_expanded content boolean
+  input internet content boolean
+  output surveillance_exposed content boolean
+
+scope NSnowden:
+  label surveillance_exposed_base
+  definition surveillance_exposed equals false
+  label surveillance_exposed_when
+  exception surveillance_exposed_base
+  definition surveillance_exposed under condition
+    (surveillance_expanded and internet)
+  consequence equals true
+```
+
+### Russia-Ukraine war and reserve freeze (2022) (2022)
+
+Russia invades Ukraine; the US arms Ukraine and freezes Russian reserves.
+
+```catala
+declaration scope NUkraine:
+  input us_unipolar content boolean
+  input dollar_reserve_currency content boolean
+  output defend_order_2022 content boolean
+
+scope NUkraine:
+  label defend_order_2022_base
+  definition defend_order_2022 equals false
+  label defend_order_2022_when
+  exception defend_order_2022_base
+  definition defend_order_2022 under condition
+    (us_unipolar and dollar_reserve_currency)
+  consequence equals true
+```
+
+### Cartels designated terrorist organizations (2025) (2025)
+
+Cartels are narco-terrorists; designate them and treat them as enemies.
+
+```catala
+declaration scope NCartelFto:
+  input terrorism_designation_tool content boolean
+  input fentanyl_deaths content boolean
+  input border_crisis_claim content boolean
+  output cartels_are_terrorists content boolean
+
+scope NCartelFto:
+  label cartels_are_terrorists_base
+  definition cartels_are_terrorists equals false
+  label cartels_are_terrorists_when
+  exception cartels_are_terrorists_base
+  definition cartels_are_terrorists under condition
+    (terrorism_designation_tool and fentanyl_deaths and border_crisis_claim)
+  consequence equals true
+```
+
+### US strikes on Iranian nuclear sites (2025) (2025)
+
+Strike Iran's nuclear sites before it gets a bomb.
+
+```catala
+declaration scope NIran2025:
+  input wmd_claim content boolean
+  input war_on_terror content boolean
+  output strike_nuclear_program content boolean
+
+scope NIran2025:
+  label strike_nuclear_program_base
+  definition strike_nuclear_program equals false
+  label strike_nuclear_program_when
+  exception strike_nuclear_program_base
+  definition strike_nuclear_program under condition
+    (wmd_claim and war_on_terror)
+  consequence equals true
+```
+
+### Military strikes on alleged drug boats (2025) (2025)
+
+Use military force against designated narco-terrorists at sea.
+
+```catala
+declaration scope NBoatstrikes:
+  input cartels_designated_terrorist content boolean
+  input war_on_terror_justified content boolean
+  output force_against_cartels content boolean
+
+scope NBoatstrikes:
+  label force_against_cartels_base
+  definition force_against_cartels equals false
+  label force_against_cartels_when
+  exception force_against_cartels_base
+  definition force_against_cartels under condition
+    (cartels_designated_terrorist and war_on_terror_justified)
+  consequence equals true
+```
+
+### Sustained US military campaign against designated cartels, including land strikes (2027) [prediction]
+
+Cartels are narco-terrorists at war with America; the war-on-terror toolkit applies to them.
+
+```catala
+declaration scope NPWarCartels:
+  input cartels_designated_terrorist content boolean
+  input force_against_cartels content boolean
+  input fentanyl_deaths content boolean
+  input border_crisis_claim content boolean
+  output land_war_on_cartels content boolean
+
+scope NPWarCartels:
+  label land_war_on_cartels_base
+  definition land_war_on_cartels equals false
+  label land_war_on_cartels_when
+  exception land_war_on_cartels_base
+  definition land_war_on_cartels under condition
+    (cartels_designated_terrorist and force_against_cartels and fentanyl_deaths and border_crisis_claim)
+  consequence equals true
+```
+
+### Taiwan Strait blockade or quarantine crisis with US naval involvement (2029) [prediction]
+
+Chip supply and the dollar order depend on deterring China around Taiwan.
+
+```catala
+declaration scope NPWarTaiwan:
+  input great_power_rivalry_china content boolean
+  input ai_chip_dependency content boolean
+  input dollar_reserve_challenged content boolean
+  output deter_china_taiwan content boolean
+
+scope NPWarTaiwan:
+  label deter_china_taiwan_base
+  definition deter_china_taiwan equals false
+  label deter_china_taiwan_when
+  exception deter_china_taiwan_base
+  definition deter_china_taiwan under condition
+    (great_power_rivalry_china and ai_chip_dependency and dollar_reserve_challenged)
+  consequence equals true
+```
+
+## Technology & science
+
+### Colonial printing press and pamphlets (1770)
+
+Cheap presses spread political pamphlets (Common Sense, 1776).
+
+```catala
+declaration scope NPress:
+  input colonial_press_freedom content boolean
+  output pamphlets_spread_ideas content boolean
+
+scope NPress:
+  label pamphlets_spread_ideas_base
+  definition pamphlets_spread_ideas equals false
+  label pamphlets_spread_ideas_when
+  exception pamphlets_spread_ideas_base
+  definition pamphlets_spread_ideas under condition
+    colonial_press_freedom
+  consequence equals true
+```
+
+### Cotton gin (1793) (1793)
+
+Mechanically clean short-staple cotton.
+
+```catala
+declaration scope NCottongin:
+  input textile_demand content boolean
+  input slavery_legal content boolean
+  output adopt_gin content boolean
+
+scope NCottongin:
+  label adopt_gin_base
+  definition adopt_gin equals false
+  label adopt_gin_when
+  exception adopt_gin_base
+  definition adopt_gin under condition
+    (textile_demand and slavery_legal)
+  consequence equals true
+```
+
+### Steam railroads (1830) (1830)
+
+Steam railroads move goods and people fast.
+
+```catala
+declaration scope NRailroads:
+  input central_govt_strong content boolean
+  output build_rail content boolean
+
+scope NRailroads:
+  label build_rail_base
+  definition build_rail equals false
+  label build_rail_when
+  exception build_rail_base
+  definition build_rail under condition
+    central_govt_strong
+  consequence equals true
+```
+
+### Penny press (1833) (1833)
+
+Steam printing makes newspapers cheap for everyone.
+
+```catala
+declaration scope NPennypress:
+  input mass_pamphleteering content boolean
+  output cheap_news content boolean
+
+scope NPennypress:
+  label cheap_news_base
+  definition cheap_news equals false
+  label cheap_news_when
+  exception cheap_news_base
+  definition cheap_news under condition
+    mass_pamphleteering
+  consequence equals true
+```
+
+### Mechanical reaper (1834) (1834)
+
+Mechanical reaper replaces harvest labor.
+
+```catala
+declaration scope NReaper:
+  input farm_labor_scarce content boolean
+  output mechanize_harvest content boolean
+
+scope NReaper:
+  label mechanize_harvest_base
+  definition mechanize_harvest equals false
+  label mechanize_harvest_when
+  exception mechanize_harvest_base
+  definition mechanize_harvest under condition
+    farm_labor_scarce
+  consequence equals true
+```
+
+### Steamship-era Catholic immigration (1840s) (1835)
+
+Steamships and famine bring mass Irish and German Catholic immigration.
+
+```catala
+declaration scope NCatholicwave:
+  input railroads_expanding content boolean
+  output mass_migration content boolean
+
+scope NCatholicwave:
+  label mass_migration_base
+  definition mass_migration equals false
+  label mass_migration_when
+  exception mass_migration_base
+  definition mass_migration under condition
+    railroads_expanding
+  consequence equals true
+```
+
+### Telegraph (1844) (1844)
+
+Instant long-distance messages.
+
+```catala
+declaration scope NTelegraphN:
+  input railroads_expanding content boolean
+  output wire_messages content boolean
+
+scope NTelegraphN:
+  label wire_messages_base
+  definition wire_messages equals false
+  label wire_messages_when
+  exception wire_messages_base
+  definition wire_messages under condition
+    railroads_expanding
+  consequence equals true
+```
+
+### Drake oil well (1859) (1859)
+
+Drill for petroleum.
+
+```catala
+declaration scope NOil1859:
+  input railroads_expanding content boolean
+  output drill_oil content boolean
+
+scope NOil1859:
+  label drill_oil_base
+  definition drill_oil equals false
+  label drill_oil_when
+  exception drill_oil_base
+  definition drill_oil under condition
+    railroads_expanding
+  consequence equals true
+```
+
+### Darwin's Origin of Species (1859) (1859)
+
+Species evolve by natural selection.
+
+```catala
+declaration scope NDarwin:
+  input mass_print_media content boolean
+  output evolution content boolean
+
+scope NDarwin:
+  label evolution_base
+  definition evolution equals false
+  label evolution_when
+  exception evolution_base
+  definition evolution under condition
+    mass_print_media
+  consequence equals true
+```
+
+### Bessemer steel and factory industry (1867) (1867)
+
+Bessemer steel and factory industry.
+
+```catala
+declaration scope NSteel:
+  input railroads_expanding content boolean
+  input oil_economy content boolean
+  output industrialize content boolean
+
+scope NSteel:
+  label industrialize_base
+  definition industrialize equals false
+  label industrialize_when
+  exception industrialize_base
+  definition industrialize under condition
+    (railroads_expanding and oil_economy)
+  consequence equals true
+```
+
+### Transcontinental railroad (1869) (1869)
+
+A transcontinental railroad unites the market.
+
+```catala
+declaration scope NTranscon:
+  input railroads_expanding content boolean
+  input territory_gained content boolean
+  output unite_market content boolean
+
+scope NTranscon:
+  label unite_market_base
+  definition unite_market equals false
+  label unite_market_when
+  exception unite_market_base
+  definition unite_market under condition
+    (railroads_expanding and territory_gained)
+  consequence equals true
+```
+
+### Great immigration wave (1880-1924) (1880)
+
+Steamships bring Southern and Eastern European and Asian immigrants.
+
+```catala
+declaration scope NNewimmig:
+  input railroads_national content boolean
+  output mass_migration_2 content boolean
+
+scope NNewimmig:
+  label mass_migration_2_base
+  definition mass_migration_2 equals false
+  label mass_migration_2_when
+  exception mass_migration_2_base
+  definition mass_migration_2 under condition
+    railroads_national
+  consequence equals true
+```
+
+### Electric power grid (1882) (1882)
+
+Central-station electric power.
+
+```catala
+declaration scope NElectric:
+  input oil_economy content boolean
+  input railroads_national content boolean
+  output electrify content boolean
+
+scope NElectric:
+  label electrify_base
+  definition electrify equals false
+  label electrify_when
+  exception electrify_base
+  definition electrify under condition
+    (oil_economy or railroads_national)
+  consequence equals true
+```
+
+### Petrochemicals: plastics and synthetic drugs (1907) (1907)
+
+Plastics and synthetic drugs from coal tar and oil.
+
+```catala
+declaration scope NPetrochem:
+  input oil_economy content boolean
+  output synthesize content boolean
+
+scope NPetrochem:
+  label synthesize_base
+  definition synthesize equals false
+  label synthesize_when
+  exception synthesize_base
+  definition synthesize under condition
+    oil_economy
+  consequence equals true
+```
+
+### Mexican Revolution migration (1910-20) (1910)
+
+Railroads and revolution bring Mexican migration north.
+
+```catala
+declaration scope NMexmigr:
+  input railroads_national content boolean
+  output northward_migration content boolean
+
+scope NMexmigr:
+  label northward_migration_base
+  definition northward_migration equals false
+  label northward_migration_when
+  exception northward_migration_base
+  definition northward_migration under condition
+    railroads_national
+  consequence equals true
+```
+
+### Haber-Bosch synthetic fertilizer (1913) (1913)
+
+Synthetic nitrogen fertilizer.
+
+```catala
+declaration scope NHaber:
+  input petrochemicals content boolean
+  output fix_nitrogen content boolean
+
+scope NHaber:
+  label fix_nitrogen_base
+  definition fix_nitrogen equals false
+  label fix_nitrogen_when
+  exception fix_nitrogen_base
+  definition fix_nitrogen under condition
+    petrochemicals
+  consequence equals true
+```
+
+### Assembly-line automobile (1913) (1913)
+
+Assembly-line cars for the mass market.
+
+```catala
+declaration scope NAssembly:
+  input oil_economy content boolean
+  input electrification content boolean
+  output mass_cars content boolean
+
+scope NAssembly:
+  label mass_cars_base
+  definition mass_cars equals false
+  label mass_cars_when
+  exception mass_cars_base
+  definition mass_cars under condition
+    (oil_economy and electrification)
+  consequence equals true
+```
+
+### Commercial radio (1920) (1920)
+
+Broadcast radio reaches every home.
+
+```catala
+declaration scope NRadio:
+  input electrification content boolean
+  output broadcast content boolean
+
+scope NRadio:
+  label broadcast_base
+  definition broadcast equals false
+  label broadcast_when
+  exception broadcast_base
+  definition broadcast under condition
+    electrification
+  consequence equals true
+```
+
+### DDT and synthetic pesticides (1945) (1945)
+
+Synthetic pesticides from wartime chemistry.
+
+```catala
+declaration scope NDdt:
+  input petrochemicals content boolean
+  input military_industrial_base content boolean
+  output spray_crops content boolean
+
+scope NDdt:
+  label spray_crops_base
+  definition spray_crops equals false
+  label spray_crops_when
+  exception spray_crops_base
+  definition spray_crops under condition
+    (petrochemicals and military_industrial_base)
+  consequence equals true
+```
+
+### Atomic bomb (1945) (1945)
+
+Atomic bomb.
+
+```catala
+declaration scope NAtomic:
+  input war_finance_need content boolean
+  input military_industrial_base content boolean
+  output build_bomb content boolean
+
+scope NAtomic:
+  label build_bomb_base
+  definition build_bomb equals false
+  label build_bomb_when
+  exception build_bomb_base
+  definition build_bomb under condition
+    (war_finance_need and military_industrial_base)
+  consequence equals true
+```
+
+### Transistor (1947) (1947)
+
+Solid-state electronics.
+
+```catala
+declaration scope NTransistor:
+  input military_industrial_base content boolean
+  output solid_state content boolean
+
+scope NTransistor:
+  label solid_state_base
+  definition solid_state equals false
+  label solid_state_when
+  exception solid_state_base
+  definition solid_state under condition
+    military_industrial_base
+  consequence equals true
+```
+
+### Television (1948-55) (1948)
+
+Television in most homes.
+
+```catala
+declaration scope NTv:
+  input broadcast_radio content boolean
+  input electrification content boolean
+  output televise content boolean
+
+scope NTv:
+  label televise_base
+  definition televise equals false
+  label televise_when
+  exception televise_base
+  definition televise under condition
+    (broadcast_radio and electrification)
+  consequence equals true
+```
+
+### Birth-control pill (1960) (1960)
+
+Oral contraceptive.
+
+```catala
+declaration scope NPill:
+  input synthetic_drugs content boolean
+  output contracept content boolean
+
+scope NPill:
+  label contracept_base
+  definition contracept equals false
+  label contracept_when
+  exception contracept_base
+  definition contracept under condition
+    synthetic_drugs
+  consequence equals true
+```
+
+### Silent Spring (1962) (1962)
+
+Pesticides poison wildlife and people.
+
+```catala
+declaration scope NSilentspring:
+  input synthetic_pesticides content boolean
+  output document_harm content boolean
+
+scope NSilentspring:
+  label document_harm_base
+  definition document_harm equals false
+  label document_harm_when
+  exception document_harm_base
+  definition document_harm under condition
+    synthetic_pesticides
+  consequence equals true
+```
+
+### ARPANET (1969) (1969)
+
+Packet-switched military research network.
+
+```catala
+declaration scope NArpanet:
+  input computing_era content boolean
+  input containment_required content boolean
+  output network_computers content boolean
+
+scope NArpanet:
+  label network_computers_base
+  definition network_computers equals false
+  label network_computers_when
+  exception network_computers_base
+  definition network_computers under condition
+    (computing_era and containment_required)
+  consequence equals true
+```
+
+### Glyphosate herbicide (1974) (1974)
+
+Broad-spectrum herbicide.
+
+```catala
+declaration scope NGlyphosate:
+  input petrochemicals content boolean
+  input synthetic_pesticides content boolean
+  output kill_weeds content boolean
+
+scope NGlyphosate:
+  label kill_weeds_base
+  definition kill_weeds equals false
+  label kill_weeds_when
+  exception kill_weeds_base
+  definition kill_weeds under condition
+    (petrochemicals and synthetic_pesticides)
+  consequence equals true
+```
+
+### Personal computer (1981) (1981)
+
+Personal computers.
+
+```catala
+declaration scope NPc:
+  input computing_era content boolean
+  output compute_personally content boolean
+
+scope NPc:
+  label compute_personally_base
+  definition compute_personally equals false
+  label compute_personally_when
+  exception compute_personally_base
+  definition compute_personally under condition
+    computing_era
+  consequence equals true
+```
+
+### Ultra-processed food industry (1980s) (1985)
+
+Ultra-processed food industry.
+
+```catala
+declaration scope NUltraprocessed:
+  input industrial_agriculture content boolean
+  input chemical_in_food_supply content boolean
+  output process_food content boolean
+
+scope NUltraprocessed:
+  label process_food_base
+  definition process_food equals false
+  label process_food_when
+  exception process_food_base
+  definition process_food under condition
+    (industrial_agriculture and chemical_in_food_supply)
+  consequence equals true
+```
+
+### Climate science reaches Congress (1988) (1988)
+
+Global warming is real and human-caused (Hansen testimony).
+
+```catala
+declaration scope NClimateSci:
+  input oil_economy content boolean
+  input computing_era content boolean
+  output warming_documented content boolean
+
+scope NClimateSci:
+  label warming_documented_base
+  definition warming_documented equals false
+  label warming_documented_when
+  exception warming_documented_base
+  definition warming_documented under condition
+    (oil_economy and computing_era)
+  consequence equals true
+```
+
+### World Wide Web (1991) (1991)
+
+The World Wide Web.
+
+```catala
+declaration scope NWww:
+  input networked_computing content boolean
+  input personal_computing content boolean
+  output publish_web content boolean
+
+scope NWww:
+  label publish_web_base
+  definition publish_web equals false
+  label publish_web_when
+  exception publish_web_base
+  definition publish_web under condition
+    (networked_computing and personal_computing)
+  consequence equals true
+```
+
+### OxyContin (1996) (1996)
+
+Long-acting opioid painkiller.
+
+```catala
+declaration scope NOxycontin:
+  input synthetic_drugs content boolean
+  output market_opioids content boolean
+
+scope NOxycontin:
+  label market_opioids_base
+  definition market_opioids equals false
+  label market_opioids_when
+  exception market_opioids_base
+  definition market_opioids under condition
+    synthetic_drugs
+  consequence equals true
+```
+
+### Roundup Ready GM crops (1996) (1996)
+
+Crops engineered to tolerate glyphosate.
+
+```catala
+declaration scope NRrcrops:
+  input glyphosate_in_use content boolean
+  input industrial_agriculture content boolean
+  output engineer_crops content boolean
+
+scope NRrcrops:
+  label engineer_crops_base
+  definition engineer_crops equals false
+  label engineer_crops_when
+  exception engineer_crops_base
+  definition engineer_crops under condition
+    (glyphosate_in_use and industrial_agriculture)
+  consequence equals true
+```
+
+### Social media (2004) (2004)
+
+Social networks.
+
+```catala
+declaration scope NSocialmedia:
+  input internet content boolean
+  output connect_everyone content boolean
+
+scope NSocialmedia:
+  label connect_everyone_base
+  definition connect_everyone equals false
+  label connect_everyone_when
+  exception connect_everyone_base
+  definition connect_everyone under condition
+    internet
+  consequence equals true
+```
+
+### Smartphone (2007) (2007)
+
+Smartphone.
+
+```catala
+declaration scope NIphone:
+  input internet content boolean
+  input social_media content boolean
+  output mobile_computing content boolean
+
+scope NIphone:
+  label mobile_computing_base
+  definition mobile_computing equals false
+  label mobile_computing_when
+  exception mobile_computing_base
+  definition mobile_computing under condition
+    (internet and social_media)
+  consequence equals true
+```
+
+### Bitcoin (2009) (2009)
+
+Money without banks or central banks (the genesis block cites a bank bailout headline).
+
+```catala
+declaration scope NBitcoin:
+  input internet content boolean
+  input bank_bailouts content boolean
+  output money_without_banks content boolean
+
+scope NBitcoin:
+  label money_without_banks_base
+  definition money_without_banks equals false
+  label money_without_banks_when
+  exception money_without_banks_base
+  definition money_without_banks under condition
+    (internet and bank_bailouts)
+  consequence equals true
+```
+
+### Illicit fentanyl wave (2013) (2013)
+
+Illicit synthetic fentanyl floods drug markets.
+
+```catala
+declaration scope NFentanyl:
+  input opioid_crisis content boolean
+  input drug_war content boolean
+  output synthetic_opioid_wave content boolean
+
+scope NFentanyl:
+  label synthetic_opioid_wave_base
+  definition synthetic_opioid_wave equals false
+  label synthetic_opioid_wave_when
+  exception synthetic_opioid_wave_base
+  definition synthetic_opioid_wave under condition
+    (opioid_crisis and drug_war)
+  consequence equals true
+```
+
+### COVID-19 pandemic and mRNA vaccines (2020) (2020)
+
+Pandemic and biomedical response: mRNA vaccines and mandates.
+
+```catala
+declaration scope NCovid:
+  input synthetic_drugs content boolean
+  input internet content boolean
+  output pandemic_response content boolean
+
+scope NCovid:
+  label pandemic_response_base
+  definition pandemic_response equals false
+  label pandemic_response_when
+  exception pandemic_response_base
+  definition pandemic_response under condition
+    (synthetic_drugs and internet)
+  consequence equals true
+```
+
+### GLP-1 obesity drugs (2021) (2021)
+
+GLP-1 drugs for obesity.
+
+```catala
+declaration scope NGlp1:
+  input synthetic_drugs content boolean
+  input chronic_disease_rising content boolean
+  output treat_obesity content boolean
+
+scope NGlp1:
+  label treat_obesity_base
+  definition treat_obesity equals false
+  label treat_obesity_when
+  exception treat_obesity_base
+  definition treat_obesity under condition
+    (synthetic_drugs and chronic_disease_rising)
+  consequence equals true
+```
+
+### Large language models (ChatGPT, 2022) (2022)
+
+Large language models.
+
+```catala
+declaration scope NLlm:
+  input internet content boolean
+  input big_tech_power content boolean
+  input computing_era content boolean
+  output generative_ai content boolean
+
+scope NLlm:
+  label generative_ai_base
+  definition generative_ai equals false
+  label generative_ai_when
+  exception generative_ai_base
+  definition generative_ai under condition
+    (internet and big_tech_power and computing_era)
+  consequence equals true
+```
+
+### Agentic AI automates a large share of routine white-collar tasks (2028) [prediction]
+
+Software agents complete multi-step work, not just answer questions.
+
+```catala
+declaration scope NPTechAgents:
+  input ai_capability_frontier content boolean
+  input energy_demand_surge content boolean
+  input instant_digital_money content boolean
+  output deploy_agents content boolean
+
+scope NPTechAgents:
+  label deploy_agents_base
+  definition deploy_agents equals false
+  label deploy_agents_when
+  exception deploy_agents_base
+  definition deploy_agents under condition
+    (ai_capability_frontier and energy_demand_surge and instant_digital_money)
+  consequence equals true
+```
+
+### General-purpose humanoid robots deployed at scale in warehouses and factories (2030) [prediction]
+
+AI-driven robots do physical labor in human-built spaces.
+
+```catala
+declaration scope NPTechHumanoid:
+  input ai_capability_frontier content boolean
+  input great_power_rivalry_china content boolean
+  input tech_displaces_jobs content boolean
+  output deploy_humanoids content boolean
+
+scope NPTechHumanoid:
+  label deploy_humanoids_base
+  definition deploy_humanoids equals false
+  label deploy_humanoids_when
+  exception deploy_humanoids_base
+  definition deploy_humanoids under condition
+    (ai_capability_frontier and great_power_rivalry_china and tech_displaces_jobs)
+  consequence equals true
+```

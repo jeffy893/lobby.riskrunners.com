@@ -15,7 +15,15 @@ Set `BEDROCK_MODEL_ID` / `AWS_REGION` to change the model. LLM responses are cac
 - `abm.py`: NetLogo Rebellion port
 - `compliance.py`: full 501(h) test and regime map, mirroring `rules/lobbying_limits.catala_en`
 - `hypotheses.py`: named hypotheses (H1: an explicit white-identity advocacy organization institutionalizes)
-- `publish.py`: last step (render + footer + sync)
+- `logic_library.py`: the predicate calculus of every node in four webs (social movements, economic/fiscal decisions, wars, technology), plus predictions
+- `logic.py`: generates `rules/logic_library.catala_en`, simulates the world 1770-2026 through every rule, and derives the links (enables / resolves / defeats)
+- `publish.py`: last step (logic library + render + footer + sync)
+
+## Logic library
+
+Each node has a tenet and a rule in Catala's rule / exception / exception-to-the-exception form. Inputs are facts about the world; outputs are the conclusions the node asserts. Nodes also change facts when they happen, so the simulation can say which node enabled which, which won its demand and became precedent, and which had its premise falsified. Premises marked `?` are contested (for example the petrodollar readings of the Gulf and Iraq wars), and the analysis runs with them on and off.
+
+To change the logic, edit `pipeline/logic_library.py` and run `python3 -m pipeline.publish`. No pipeline rerun is needed.
 
 Human review: set entries in `review/decisions.json` to `accept` or `reject`, then rerun.
 
@@ -36,7 +44,9 @@ Override the MinutePen location with `MINUTEPEN_DIR`.
 
 `rules/lobbying_limits.catala_en` is the source of the 501(h) rules. The test compiles it with `clerk` (opam switch `catala`) and checks the Python mirror on every case. The dashboard checks its JavaScript against the Python results.
 
-    python3 -m unittest tests.test_catala_conformance
+    python3 -m unittest tests.test_catala_conformance tests.test_logic_conformance
+
+The second test compiles every logic-library scope and checks the Python engine on each node's emergence world, the world twenty years earlier, today's world, and with contested premises off.
 
 ## Snapshots
 

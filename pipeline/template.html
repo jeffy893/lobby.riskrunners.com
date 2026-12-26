@@ -54,6 +54,19 @@ ul.tight{margin:4px 0;padding-left:18px}
 code,pre{background:#0c111b;border-radius:5px;padding:1px 5px;font-size:12px}
 pre{padding:10px;overflow:auto;max-height:340px}
 canvas{background:#0c111b;border:1px solid var(--line);border-radius:6px;width:100%}
+a{color:var(--acc)}a:visited{color:#8fc3ff}
+.webscroll{overflow:auto;max-height:1000px;border:1px solid var(--line);border-radius:8px;background:#0c111b}
+.at{display:inline-block;padding:0 5px;margin:1px 0;border-radius:4px;font:11.5px ui-monospace,Menlo,monospace}
+.at.t{background:#173d2b;color:#8ee3b5}.at.f{background:#3a1d1d;color:#f3a3a3}.at.click{cursor:pointer;outline:1px dashed #556}
+.op{color:#93a0ba;font-weight:600;font-size:11px}
+.rule{background:#0f1523;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0}
+.rh{margin-bottom:4px}.rl{font-size:12px;padding:2px 4px;border-left:3px solid transparent}.rl.win{border-left-color:var(--acc);background:#13223a}
+.rk{display:inline-block;min-width:200px;color:var(--mut)}.rv{color:var(--mut)}
+#webs svg.webs{display:block}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.pcard{border-left:4px solid var(--acc)}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:3px 4px;cursor:pointer;font-size:12px;border-radius:4px}
+.list button:hover{background:var(--panel2)}
 .tip{position:fixed;pointer-events:none;background:#000d;border:1px solid var(--line);padding:5px 8px;border-radius:5px;font-size:12px;z-index:9;max-width:320px;display:none}
 </style>
 </head>
@@ -66,6 +79,9 @@ canvas{background:#0c111b;border:1px solid var(--line);border-radius:6px;width:1
 <nav id="nav"></nav>
 <main>
 <section id="overview"></section>
+<section id="webs"></section>
+<section id="engine"></section>
+<section id="preds"></section>
 <section id="forecast"></section>
 <section id="hyp"></section>
 <section id="lin"></section>
@@ -111,14 +127,77 @@ const ERAS = ["Founding & Early Republic", "Sectional & Reconstruction", "Progre
 const REL_COL = { spawned: "#5ab0ff", absorbed: "#4cc38a", split_from: "#f0b34a", institutionalized_as: "#8a97b3", martyred_via: "#e06aa8", counter_mobilized: "#ef6a6a" };
 const PATH_COL = ["#5ab0ff", "#b58bff", "#ef6a6a", "#4cc38a"];
 
+// ---------- logic library helpers (same semantics as pipeline/logic.py and the Catala source) ----------
+const LG = D.logic, LN = {}, ATOM = {};
+LG.nodes.forEach(n => LN[n.id] = n);
+LG.atoms.forEach((a, i) => { ATOM[a.id] = a; a.i = i; });
+const WEB_COL = { social: "#5ab0ff", economic: "#f0b34a", war: "#ef6a6a", tech: "#4cc38a" };
+const WEB_LAB = Object.fromEntries(LG.webs.map(w => [w.id, w.label]));
+const KIND_LAB = { enables: "enables", resolves: "resolves (demand met, became precedent)", defeats: "defeats (premise falsified)" };
+function parseCond(s) {
+  const toks = s.match(/\?|!|&|\||\(|\)|[a-z][a-z0-9_]*/g) || []; let i = 0;
+  const expr = () => { const p = [term()]; while (toks[i] === "|") { i++; p.push(term()); } return p.length > 1 ? ["or", p] : p[0]; };
+  const term = () => { const p = [fac()]; while (toks[i] === "&") { i++; p.push(fac()); } return p.length > 1 ? ["and", p] : p[0]; };
+  const fac = () => { const t = toks[i++]; if (t === "!") return ["not", fac()]; if (t === "(") { const e = expr(); i++; return e; } if (t === "?") return ["atom", toks[i++], true]; return ["atom", t, false]; };
+  return expr();
+}
+function evA(a, env, con) {
+  if (a[0] === "atom") return !!env[a[1]] && (con || !a[2]);
+  if (a[0] === "not") return !evA(a[1], env, con);
+  if (a[0] === "and") return a[1].every(x => evA(x, env, con));
+  return a[1].some(x => evA(x, env, con));
+}
+LG.nodes.forEach(n => n.rules.forEach(r => { r.w = parseCond(r.when); r.u = r.unless ? parseCond(r.unless) : null; r.b = r.but_if ? parseCond(r.but_if) : null; }));
+function evalNode(n, env, con = true) {
+  const local = Object.assign({}, env), out = {}, why = {};
+  for (const r of n.rules) {
+    let v = false, w = "base";
+    if (evA(r.w, local, con)) { v = true; w = "when"; }
+    if (r.u && evA(r.u, local, con)) { v = false; w = "unless"; }
+    if (r.b && evA(r.b, local, con)) { v = true; w = "but_if"; }
+    out[r.concl] = v; why[r.concl] = w; local[r.concl] = v;
+  }
+  return { out, why, fired: Object.values(out).some(Boolean) };
+}
+function worldAt(year) {
+  const y = String(Math.max(LG.start, Math.min(LG.end, Math.floor(year)))), s = LG.snapshots[y], env = {};
+  LG.atoms.forEach(a => env[a.id] = s[a.i] === "1");
+  return env;
+}
+const atomDesc = a => (ATOM[a] && ATOM[a].desc) || a;
+function condView(a, env, con, onFlip) {
+  if (a[0] === "atom") {
+    const v = !!env[a[1]] && (con || !a[2]);
+    return el("span", { class: "at " + (v ? "t" : "f") + (onFlip ? " click" : ""), title: atomDesc(a[1]) + (a[2] ? " (contested premise)" : "") + (onFlip ? ". Click to flip." : ""), onclick: onFlip ? () => onFlip(a[1]) : null }, (a[2] ? "?" : "") + a[1].replace(/_/g, " "));
+  }
+  if (a[0] === "not") return el("span", {}, el("b", { class: "op" }, "not "), condView(a[1], env, con, onFlip));
+  const parts = []; a[1].forEach((x, i) => { if (i) parts.push(el("b", { class: "op" }, a[0] === "and" ? " and " : " or ")); parts.push(condView(x, env, con, onFlip)); });
+  return el("span", {}, "(", ...parts, ")");
+}
+function ruleView(n, env, con = true, onFlip = null) {
+  const res = evalNode(n, env, con), local = Object.assign({}, env);
+  return el("div", { class: "rules" }, n.rules.map(r => {
+    const w = res.why[r.concl], row = (lab, cond, val, key) => el("div", { class: "rl" + (w === key ? " win" : "") },
+      el("span", { class: "rk" }, lab), cond ? condView(cond, local, con, onFlip) : el("span", { class: "mut" }, "(default)"), el("span", { class: "rv" }, " \u2192 " + val));
+    const box = el("div", { class: "rule" }, el("div", { class: "rh" }, el("b", {}, r.concl.replace(/_/g, " ")), " = ", el("b", { class: res.out[r.concl] ? "pill-ok" : "pill-bad" }, String(res.out[r.concl])),
+      el("span", { class: "mut sm" }, "  decided by " + (w === "base" ? "the default" : w === "when" ? "the rule" : w === "unless" ? "the exception" : "the exception to the exception"))),
+      row("default", null, "false", "base"), row("rule: when", r.w, "true", "when"),
+      r.u ? row("exception: unless", r.u, "false", "unless") : null, r.b ? row("exception to the exception: but if", r.b, "true", "but_if") : null);
+    local[r.concl] = res.out[r.concl];
+    return box;
+  }));
+}
+function openNode(id) { show("webs"); setTimeout(() => window.selectWebNode && window.selectWebNode(id), 30); }
+
 // ---------- tabs ----------
-const TABS = [["overview", "Overview"], ["forecast", "Early-Warning Forecasts"], ["hyp", "Hypotheses"], ["lin", "Lineage Graph"], ["shocks", "Shocks & Contagion"], ["sims", "Simulators"], ["compliance", "Compliance Guardrails"], ["methods", "Methods & Validation"]];
+const TABS = [["overview", "Overview"], ["webs", "Four Webs"], ["engine", "Logic Engine"], ["preds", "Predictions"], ["forecast", "Early-Warning Forecasts"], ["hyp", "Hypotheses"], ["lin", "Movement Lineage"], ["shocks", "Shocks & Contagion"], ["sims", "Rebellion Model"], ["compliance", "Compliance Guardrails"], ["methods", "Methods & Validation"]];
 const nav = document.getElementById("nav");
 TABS.forEach(([id, label], i) => nav.append(el("button", { class: i ? "" : "on", "data-t": id, onclick: () => show(id) }, label)));
 function show(id) {
   document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === id));
   nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === id));
   if (id === "lin" && !show.lin) { show.lin = true; buildLineage(); }
+  if (id === "webs" && !show.webs) { show.webs = true; buildWebs(); }
   history.replaceState(null, "", "#" + id);
 }
 document.getElementById("gen").textContent = "Generated " + D.meta.generated + " | LLM: " + D.meta.llm_provider + " (" + D.meta.llm_model + ")";
@@ -142,7 +221,23 @@ document.getElementById("gen").textContent = "Generated " + D.meta.generated + "
       el("td", {}, f.name), el("td", {}, f.lane), el("td", {}, f.states.join(", ")), el("td", {}, pbar(f)),
       el("td", {}, (f.salience_velocity > 0 ? "+" : "") + f.salience_velocity + "%/qtr"), el("td", {}, f.institutional_readiness)))));
   s.append(el("div", { class: "panel" }, el("h3", {}, "Highest institutionalization probability (click a row for drivers, scenarios, counter-hypotheses)"), t));
+  const LM = LG.metrics, scoreOf = n => (n.score || { score: 0 }).score;
+  const topP = LG.nodes.filter(n => n.kind !== "prediction").sort((a, b) => scoreOf(b) - scoreOf(a)).slice(0, 10);
+  const mx = LM.matrix, webs = LG.webs.map(w => w.id);
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Four webs and their logic"),
+    el("div", { class: "grid cards", style: "margin-bottom:10px" },
+      card("Logic library", LM.n_nodes + " nodes", "Catala scopes across 4 webs, plus " + LG.predictions.length + " predictions"),
+      card("Derived links", LM.n_edges, LM.cross_web_edges + " cross between webs"),
+      card("Agreement with curated lineage", pct(LM.lineage.precision), "vs " + pct(LM.lineage.random_precision) + " for random pairs (" + LM.lineage.lift + "x)"),
+      card("Logic retired", LM.n_won + " won / " + LM.n_defeated + " falsified", "won = demand met, became precedent")),
+    el("div", { class: "grid two" },
+      el("div", {}, el("b", { class: "sm" }, "Most pivotal nodes (click to open)"), el("div", { class: "list" }, topP.map((n, i) => el("button", { onclick: () => openNode(n.id) }, el("span", { class: "sw", style: "background:" + WEB_COL[n.web] }), (i + 1) + ". " + n.name, el("span", { class: "mut" }, "  " + scoreOf(n)))))),
+      el("div", {}, el("b", { class: "sm" }, "Which web drives which (count of derived links, row \u2192 column)"),
+        el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "from \\ to"), webs.map(w => el("th", {}, WEB_LAB[w])))),
+          el("tbody", {}, webs.map(a => el("tr", {}, el("td", {}, el("span", { class: "sw", style: "background:" + WEB_COL[a] }), WEB_LAB[a]), webs.map(b => el("td", { style: a === b ? "color:var(--mut)" : "font-weight:600" }, mx[a][b])))))),
+        el("p", { class: "sm mut" }, "Counts reflect how the library was encoded, so they show the structure of the hypotheses, not independent evidence. See Methods.")))));
   s.append(el("div", { class: "panel" }, el("h3", {}, "What this POC demonstrates"), el("ul", { class: "tight" },
+    el("li", {}, "Logic library: every movement, law, economic decision, war and technology carries a Catala rule with exceptions. A simulated world from 1770 to 2026 runs through all of them, and the links between nodes are derived from which facts each one changed and depended on."),
     el("li", {}, "Ontology stage: an Amazon Bedrock model extracts typed lineage edges from source passages; entity resolution and a human review queue gate what enters the graph."),
     el("li", {}, "Statistical core: Weibull survival model (time-to-institutionalization), Hawkes processes per lane (backlash and copycat contagion), bipartite network projection (bridge score)."),
     el("li", {}, "Scenario layer: base/bull/bear with four named pathways; a port of NetLogo's Rebellion model plus a live bounded-confidence opinion model."),
@@ -206,6 +301,8 @@ function selectForecast(id) {
   box.replaceChildren(el("div", { class: "panel" },
     el("h3", {}, f.name, " ", el("span", { class: "tag " + f.lean }, f.lean), el("span", { class: "tag" }, f.lane), f.states.map(s => el("span", { class: "tag" }, s))),
     el("p", { class: "mut" }, f.desc),
+    LN[f.id] ? el("div", { class: "panel", style: "background:#121a2b" }, el("div", { class: "sm" }, el("b", {}, "Core logic: "), LN[f.id].tenet),
+      ruleView(LN[f.id], worldAt(2026)), el("div", { class: "sm mut" }, "Evaluated against the world of 2026. ", el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(f.id); } }, "Open in Four Webs"))) : null,
     el("div", { class: "grid three" },
       el("div", {}, el("h3", {}, "Why this score (feature attribution vs. historical average)"), attrEl,
         el("p", { class: "sm mut" }, "Positive = speeds institutionalization. Shares are of total absolute contribution. Inputs are analyst codings."),
@@ -295,6 +392,7 @@ function buildLineage() {
     const line = (e, dir) => el("li", { class: "sm" }, dir === "out" ? `${e.rel.replace(/_/g, " ")} \u2192 ${byId[e.dst].name}` : `${byId[e.src].name} ${e.rel.replace(/_/g, " ")} \u2192 this`, ` (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`);
     const hk = D.historical_kinds[n.id];
     info.replaceChildren(el("h3", {}, n.name, " ", el("span", { class: "tag" }, n.type), el("span", { class: "tag" }, Math.floor(n.year)), el("span", { class: "tag" }, n.era)),
+      LN[n.id] ? el("p", { class: "sm" }, el("b", {}, "Core logic: "), LN[n.id].tenet, "  ", el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(n.id); } }, "Open in Four Webs")) : null,
       n.type === "movement" ? el("div", { class: "sm" }, "Curated form: ", el("b", {}, kindLabel(D.historical_kinds[n.id] && D.historical_kinds[n.id].curated)), " | LLM classifier: ", el("b", {}, kindLabel(hk && hk.pred)), hk && hk.pred === hk.curated ? el("span", { class: "pill-ok" }, " (agree)") : el("span", { class: "pill-warn" }, " (disagree)")) : null,
       el("div", { class: "grid two" }, el("div", {}, el("b", { class: "sm" }, "Outgoing"), el("ul", { class: "tight" }, out.map(e => line(e, "out")))), el("div", {}, el("b", { class: "sm" }, "Incoming"), el("ul", { class: "tight" }, inn.map(e => line(e, "in"))))));
   }
@@ -339,30 +437,199 @@ function buildLineage() {
       svg.append(sv("text", { x: 4, y: 14 }, "active citizens"), sv("text", { x: W - 40, y: H - 6 }, "ticks"));
       return el("div", {}, svg, el("div", { class: "legend sm", style: "margin-top:6px" }, D.abm.map((a, i) => el("span", {}, el("span", { class: "dot", style: `background:${cols[i]}` }), a.name + " (peak " + a.peak_active + ")"))));
     })()));
-  // bounded-confidence live model
-  const cv = el("canvas", { width: 1000, height: 300 });
-  const eps = el("input", { type: "range", min: .05, max: .6, step: .01, value: .22 }), mu = el("input", { type: "range", min: .05, max: .5, step: .01, value: .3 });
-  const ext = el("input", { type: "range", min: 0, max: .5, step: .01, value: .15 });
-  const lab = el("span", { class: "sm mut" });
-  const upd = () => lab.textContent = `confidence bound \u03B5=${eps.value}, convergence \u03BC=${mu.value}, extreme-start share=${ext.value}`;
-  [eps, mu, ext].forEach(x => x.addEventListener("input", upd)); upd();
-  let ops, frame, raf = 0;
-  function reset() {
-    cancelAnimationFrame(raf); const N = 200; ops = new Float32Array(N); let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    const ne = Math.floor(N * +ext.value);
-    for (let i = 0; i < N; i++) ops[i] = i < ne ? (i % 2 ? .02 + r() * .08 : .9 + r() * .08) : .25 + r() * .5;
-    frame = 0; const c = cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height); step();
+  s.append(el("div", { class: "panel sm mut" }, "The opinion-dynamics model that used to sit here has been replaced by the Logic Engine tab, which runs each node's Catala rules against the world of any year."));
+})();
+
+// ---------- four webs ----------
+function buildWebs() {
+  const s = document.getElementById("webs");
+  const webOn = { social: true, economic: true, war: true, tech: true }, kindOn = { enables: true, resolves: true, defeats: true };
+  let crossOnly = false, contested = true, showPred = true, allLabels = false, selected = null;
+  const W = 2900, BH = 215, TOP = 34, H = TOP + 4 * BH + 34, X0 = 150, X1 = W - 40, ROWS = 9;
+  const x = y => X0 + (y - LG.start) / (2032 - LG.start) * (X1 - X0);
+  const pos = {};
+  LG.webs.forEach((w, wi) => {
+    const last = new Array(ROWS).fill(-1e9);
+    LG.nodes.filter(n => n.web === w.id).sort((a, b) => a.year - b.year).forEach(n => {
+      const xx = x(n.year); let r = last.findIndex(v => v + 118 < xx); if (r < 0) r = last.indexOf(Math.min(...last));
+      last[r] = xx; pos[n.id] = { x: xx, y: TOP + wi * BH + 24 + r * ((BH - 36) / (ROWS - 1)) };
+    });
+  });
+  const edges = () => contested ? LG.edges : LG.edges_off;
+  const score = n => ((contested ? n.score : n.score_off) || { score: 0 }).score;
+  const visible = n => webOn[n.web] && (showPred || n.kind !== "prediction");
+  const ctl = (lab, on, fn, sw) => el("label", { class: "sm", style: "margin-right:12px" }, el("input", Object.assign({ type: "checkbox", onchange: ev => { fn(ev.target.checked); render(); } }, on ? { checked: "checked" } : {})), " ", sw ? el("span", { class: "sw", style: "background:" + sw }) : null, lab);
+  s.append(el("div", { class: "panel" },
+    el("p", { class: "sm", style: "margin-top:0" }, "Four webs on one timeline, in separate bands. Every link is derived from the logic library, not drawn by hand. A link means a node changed a fact that another node's rule depends on: it ", el("b", {}, "enables"), " the other node, ", el("b", {}, "resolves"), " it (its demand was met and it became precedent), or ", el("b", {}, "defeats"), " it (its premise was falsified). Node size is pivotal score (direct links plus half its two-hop reach). Click a node to see its Catala logic and trace it. Use the zoom buttons, and drag or scroll sideways to move through time."),
+    el("div", { class: "ctl" }, el("b", { class: "sm" }, "Webs: "), LG.webs.map(w => ctl(w.label, true, v => webOn[w.id] = v, WEB_COL[w.id]))),
+    el("div", { class: "ctl" }, el("b", { class: "sm" }, "Links: "), ctl("enables", true, v => kindOn.enables = v, "#8a97b3"), ctl("resolves", true, v => kindOn.resolves = v, "#4cc38a"), ctl("defeats", true, v => kindOn.defeats = v, "#ef6a6a"),
+      ctl("cross-web links only", false, v => crossOnly = v), ctl("contested premises (petrodollar readings)", true, v => contested = v), ctl("predictions", true, v => showPred = v), ctl("label every node", false, v => allLabels = v))));
+  const svg = sv("svg", { class: "webs", viewBox: `0 0 ${W} ${H}` });
+  const scroller = el("div", { class: "webscroll" }, svg);
+  let scale = 0.85;
+  const zl = el("span", { class: "sm mut" });
+  const setScale = k => { const cx = (scroller.scrollLeft + scroller.clientWidth / 2) / scale; scale = Math.max(.35, Math.min(2.5, k)); svg.setAttribute("width", W * scale); svg.setAttribute("height", H * scale); scroller.scrollLeft = cx * scale - scroller.clientWidth / 2; zl.textContent = Math.round(scale * 100) + "%"; };
+  const fit = () => setScale(scroller.clientWidth / W);
+  s.append(el("div", { class: "ctl" }, el("button", { class: "b", onclick: () => setScale(scale / 1.25) }, "Zoom out"), el("button", { class: "b", onclick: () => setScale(scale * 1.25) }, "Zoom in"),
+    el("button", { class: "b", onclick: fit }, "Fit whole timeline"), zl, el("span", { class: "sm mut" }, "Scroll sideways to move through time.")));
+  s.append(scroller);
+  const side = el("div", { class: "panel list", style: "max-height:760px;overflow:auto" });
+  const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node."));
+  s.append(el("div", { class: "grid", style: "grid-template-columns:1fr 320px;gap:14px;margin-top:14px" }, info, side));
+  let drag = null;
+  scroller.addEventListener("mousedown", ev => drag = { x: ev.clientX, y: ev.clientY, l: scroller.scrollLeft, t: scroller.scrollTop });
+  addEventListener("mouseup", () => drag = null);
+  scroller.addEventListener("mousemove", ev => { if (!drag) return; scroller.scrollLeft = drag.l - (ev.clientX - drag.x); scroller.scrollTop = drag.t - (ev.clientY - drag.y); });
+  function render() {
+    svg.replaceChildren();
+    LG.webs.forEach((w, wi) => {
+      const y0 = TOP + wi * BH;
+      svg.append(sv("rect", { x: 0, y: y0, width: W, height: BH - 6, fill: webOn[w.id] ? WEB_COL[w.id] + "10" : "#0c111b", stroke: WEB_COL[w.id] + "40" }),
+        sv("text", { x: 10, y: y0 + 22, fill: WEB_COL[w.id], style: "font-size:15px;font-weight:700" }, w.label));
+    });
+    for (let y = 1780; y <= 2030; y += 10) svg.append(sv("line", { x1: x(y), x2: x(y), y1: TOP - 6, y2: H - 28, stroke: y % 50 ? "#151d30" : "#22304a" }), sv("text", { x: x(y), y: H - 10, "text-anchor": "middle", fill: "#667", style: "font-size:12px" }, y));
+    svg.append(sv("line", { x1: x(2026), x2: x(2026), y1: TOP - 6, y2: H - 28, stroke: "#f0b34a", "stroke-dasharray": "6 4" }), sv("text", { x: x(2026) + 4, y: TOP - 10, fill: "#f0b34a" }, "today"));
+    const sel = selected, nbr = new Set(sel ? [sel] : []);
+    const E = edges().filter(e => kindOn[e.kind] && LN[e.src] && LN[e.dst] && visible(LN[e.src]) && visible(LN[e.dst]) && (!crossOnly || LN[e.src].web !== LN[e.dst].web));
+    if (sel) E.forEach(e => { if (e.src === sel) nbr.add(e.dst); if (e.dst === sel) nbr.add(e.src); });
+    E.forEach(e => {
+      const a = pos[e.src], b = pos[e.dst], on = !sel || e.src === sel || e.dst === sel, cross = LN[e.src].web !== LN[e.dst].web;
+      const col = e.kind === "enables" ? WEB_COL[LN[e.src].web] : e.kind === "resolves" ? "#4cc38a" : "#ef6a6a";
+      const mx = (a.x + b.x) / 2, p = sv("path", { d: `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`, fill: "none", stroke: col, "stroke-width": on && sel ? 2.2 : cross ? 1.3 : .9, opacity: sel ? (on ? .95 : .04) : (cross ? .45 : .3), "stroke-dasharray": e.kind === "enables" ? "" : "5 3", style: "cursor:pointer" });
+      p.addEventListener("mousemove", ev => showTip(ev, `${LN[e.src].name} ${e.kind} ${LN[e.dst].name} via ${e.atoms.map(a => a.replace(/_/g, " ")).join(", ")}`)); p.addEventListener("mouseleave", hideTip);
+      svg.append(p);
+    });
+    const top = new Set(LG.nodes.filter(visible).sort((a, b) => score(b) - score(a)).slice(0, 45).map(n => n.id));
+    LG.nodes.filter(visible).forEach(n => {
+      const p = pos[n.id], r = 3.5 + Math.sqrt(score(n)) * 1.5, c = WEB_COL[n.web], dim = sel && !nbr.has(n.id), g = sv("g", { style: "cursor:pointer", opacity: dim ? .25 : 1 });
+      let shp;
+      if (n.kind === "event") shp = sv("path", { d: `M${p.x},${p.y - r} L${p.x + r},${p.y} L${p.x},${p.y + r} L${p.x - r},${p.y} Z`, fill: c });
+      else if (n.kind === "law") shp = sv("rect", { x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r, fill: c });
+      else shp = sv("circle", { cx: p.x, cy: p.y, r, fill: n.kind === "prediction" ? "#0c111b" : c, stroke: n.kind === "prediction" ? c : (n.fired === false ? "#fff" : "none"), "stroke-width": n.kind === "prediction" ? 2 : 1, "stroke-dasharray": n.kind === "prediction" ? "3 2" : "" });
+      if (sel === n.id) g.append(sv("circle", { cx: p.x, cy: p.y, r: r + 4, fill: "none", stroke: "#fff", "stroke-width": 2 }));
+      g.append(shp);
+      if (allLabels || top.has(n.id) || nbr.has(n.id) || n.kind === "prediction") g.append(sv("text", { x: p.x + r + 3, y: p.y + 3.5, fill: "#d5deef", style: "font-size:12.5px;paint-order:stroke;stroke:#0c111b;stroke-width:3px" }, n.name.length > 34 ? n.name.slice(0, 33) + "\u2026" : n.name));
+      g.addEventListener("click", ev => { ev.stopPropagation(); select(n.id); });
+      g.addEventListener("mousemove", ev => showTip(ev, `${n.name} (${Math.floor(n.year)}) - ${n.tenet}`)); g.addEventListener("mouseleave", hideTip);
+      svg.append(g);
+    });
+    svg.setAttribute("width", W * scale); svg.setAttribute("height", H * scale); zl.textContent = Math.round(scale * 100) + "%";
+    side.replaceChildren(el("h3", {}, "Most pivotal nodes"), el("div", { class: "sm mut", style: "margin-bottom:6px" }, "Sorted by derived links. Contested premises: " + (contested ? "on" : "off") + "."),
+      ...LG.nodes.filter(n => visible(n) && n.kind !== "prediction").sort((a, b) => score(b) - score(a)).slice(0, 40).map((n, i) =>
+        el("button", { onclick: () => select(n.id) }, el("span", { class: "sw", style: "background:" + WEB_COL[n.web] }), (i + 1) + ". " + n.name, el("span", { class: "mut" }, " " + score(n)))));
   }
-  function step() {
-    const c = cv.getContext("2d"), N = ops.length;
-    for (let k = 0; k < 700; k++) { const i = (Math.random() * N) | 0, j = (Math.random() * N) | 0; if (i !== j && Math.abs(ops[i] - ops[j]) < +eps.value) { const d = +mu.value * (ops[j] - ops[i]); ops[i] += d; ops[j] -= d; } }
-    const x = frame * 2; c.fillStyle = "#5ab0ffaa"; for (let i = 0; i < N; i++) c.fillRect(x, (1 - ops[i]) * (cv.height - 4) + 2, 2, 2);
-    frame++; if (frame * 2 < cv.width) raf = requestAnimationFrame(step);
+  function select(id) { selected = id; render(); nodeInfo(LN[id]); }
+  window.selectWebNode = id => { if (LN[id]) { select(id); const p = pos[id]; scroller.scrollLeft = p.x * scale - scroller.clientWidth / 2; scroller.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+  function nodeInfo(n) {
+    const env = Object.assign(worldAt(n.year), n.inputs_at_emergence || {});
+    const ins = edges().filter(e => e.dst === n.id), outs = edges().filter(e => e.src === n.id);
+    const link = id => LN[id] ? el("a", { href: "#", onclick: ev => { ev.preventDefault(); select(id); } }, LN[id].name) : id;
+    const eff = Object.entries(n.effects).map(([a, v]) => { const val = Array.isArray(v) ? v[0] : v, dur = Array.isArray(v) ? v[1] : null, at = Array.isArray(v) ? v[2] : null; return el("li", {}, atomDesc(a), ": ", el("b", { class: val ? "pill-ok" : "pill-bad" }, String(val)), at ? " in " + Math.floor(at) : "", dur ? " for " + dur + " yrs" : ""); });
+    info.replaceChildren(el("h3", {}, n.name, " ", el("span", { class: "tag", style: "background:" + WEB_COL[n.web] + "33" }, WEB_LAB[n.web]), el("span", { class: "tag" }, n.kind), el("span", { class: "tag" }, Math.floor(n.year))),
+      el("p", {}, el("b", {}, "Core logic: "), n.tenet),
+      el("div", { class: "grid two" },
+        el("div", {}, el("h3", {}, n.kind === "prediction" ? "Logic against today's world" : "Logic at the moment it appeared"), ruleView(n, n.kind === "prediction" ? worldAt(2026) : env, contested),
+          el("h3", { style: "margin-top:10px" }, "Who supplied its premises"), el("ul", { class: "tight sm" }, Object.entries(n.providers || {}).map(([a, p]) => el("li", {}, atomDesc(a), " \u2190 ", p === "initial" ? "true in 1770" : link(p)))),
+          el("h3", { style: "margin-top:10px" }, "What it changed in the world"), eff.length ? el("ul", { class: "tight sm" }, eff) : el("div", { class: "sm mut" }, "No direct effects (its conclusions become claims others can use)."),
+          n.status.length ? el("div", {}, el("h3", { style: "margin-top:10px" }, "What happened to its logic"), el("ul", { class: "tight sm" }, n.status.map(st => el("li", {}, Math.floor(st.year) + ": ", el("b", { class: st.status.startsWith("won") ? "pill-ok" : st.status === "reactivated" ? "pill-warn" : "pill-bad" }, st.status), " after ", link(st.cause), " changed ", atomDesc(st.atom))))) : null),
+        el("div", {}, el("h3", {}, "Upstream (" + ins.length + ")"), el("ul", { class: "tight sm" }, ins.map(e => el("li", {}, link(e.src), " ", e.kind, " via ", e.atoms.join(", ")))),
+          el("h3", { style: "margin-top:10px" }, "Downstream (" + outs.length + ")"), el("ul", { class: "tight sm" }, outs.map(e => el("li", {}, e.kind, " ", link(e.dst), " via ", e.atoms.join(", ")))),
+          el("h3", { style: "margin-top:10px" }, "Catala scope " + n.scope), el("pre", {}, catalaText(n)))));
   }
-  s.append(el("div", { class: "panel" }, el("h3", {}, "Bounded-confidence opinion model (Deffuant-Weisbuch), live"),
-    el("p", { class: "sm mut" }, "Agents only update when opinions are within \u03B5 of each other. Narrow \u03B5 or extreme starting clusters tend to produce stable, separate camps, the sectarian-fracture pathway. This runs in your browser."),
-    el("div", { class: "ctl" }, "\u03B5 ", eps, " \u03BC ", mu, " extremes ", ext, el("button", { class: "b", onclick: reset }, "Run / reset"), lab), cv));
-  reset();
+  render();
+  scroller.scrollLeft = scroller.scrollWidth;  // open on the recent past
+}
+const catalaText = n => n.catala.replace(/```(catala)?\n?/g, "").trim();
+
+// ---------- logic engine ----------
+(function () {
+  const s = document.getElementById("engine");
+  let year = 1964, contested = true, propagate = false, overrides = {}, picked = "civilrights";
+  const yr = el("input", { type: "range", min: LG.start, max: 2026, step: 1, value: year, style: "width:420px" }), ylab = el("b", {});
+  const pick = el("select", { style: "max-width:420px" }, LG.webs.map(w => el("optgroup", { label: w.label }, LG.nodes.filter(n => n.web === w.id).sort((a, b) => a.year - b.year).map(n => el("option", { value: n.id }, Math.floor(n.year) + "  " + n.name)))));
+  pick.value = picked;
+  const left = el("div"), right = el("div"), facts = el("div");
+  const q = el("input", { type: "text", placeholder: "filter facts", style: "width:220px" });
+  s.append(el("div", { class: "panel" },
+    el("p", { class: "sm", style: "margin-top:0" }, "This is the thought machine. Pick a year to load the world as it stood then: every fact in the library, true or false. Pick a node to see its Catala rule decide. Click any fact chip, or tick a fact below, to weigh a different idea against the logic. Every node re-evaluates instantly. ", el("b", {}, "Propagate"), " feeds each firing node's conclusions back in as facts, round by round, to show chain reactions."),
+    el("div", { class: "ctl" }, "Year ", yr, ylab, el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { contested = ev.target.checked; draw(); } }), " contested premises"),
+      el("label", { class: "sm" }, el("input", { type: "checkbox", onchange: ev => { propagate = ev.target.checked; draw(); } }), " propagate conclusions"),
+      el("button", { class: "b", onclick: () => { overrides = {}; draw(); } }, "Clear overrides")),
+    el("div", { class: "ctl" }, "Node ", pick)));
+  s.append(el("div", { class: "grid two" }, el("div", { class: "panel" }, left), el("div", { class: "panel" }, right)));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "All facts in this world"), el("div", { class: "ctl" }, q, el("span", { class: "sm mut" }, "Ticked = true. Overridden facts are outlined.")), facts));
+  yr.addEventListener("input", () => { year = +yr.value; draw(); });
+  pick.addEventListener("change", () => { picked = pick.value; draw(); });
+  q.addEventListener("input", () => drawFacts());
+  const flip = a => { const base = worldAt(year)[a]; const cur = a in overrides ? overrides[a] : base; if (!cur === base) delete overrides[a]; else overrides[a] = !cur; draw(); };
+  let env = {};
+  function world() {
+    const w = Object.assign(worldAt(year), overrides), rounds = [];
+    if (propagate) for (let k = 0; k < 6; k++) {
+      const added = [];
+      LG.nodes.forEach(n => { const r = evalNode(n, w, contested); if (r.fired) Object.entries(r.out).forEach(([c, v]) => { if (v && !w[c]) { w[c] = true; added.push([n, c]); } }); });
+      if (!added.length) break; rounds.push(added);
+    }
+    return [w, rounds];
+  }
+  function draw() {
+    ylab.textContent = " " + year; let rounds; [env, rounds] = world();
+    const n = LN[picked];
+    left.replaceChildren(el("h3", {}, n.name, " ", el("span", { class: "tag", style: "background:" + WEB_COL[n.web] + "33" }, WEB_LAB[n.web]), el("span", { class: "tag" }, Math.floor(n.year))),
+      el("p", { class: "sm" }, el("b", {}, "Core logic: "), n.tenet), ruleView(n, env, contested, flip),
+      el("p", { class: "sm mut" }, n.year > year + 1 ? "This node had not appeared yet in " + year + ". If its rule is true here, its logic was already present before it emerged." : "This node had appeared by " + year + "."),
+      el("a", { href: "#", class: "sm", onclick: ev => { ev.preventDefault(); openNode(n.id); } }, "Open in Four Webs"));
+    const res = LG.nodes.map(m => [m, evalNode(m, env, contested)]);
+    const active = res.filter(([m, r]) => r.fired && m.year <= year + 1 && m.kind !== "prediction");
+    const off = res.filter(([m, r]) => !r.fired && m.year <= year + 1 && m.kind !== "prediction" && m.fired);
+    const ready = res.filter(([m, r]) => r.fired && m.year > year + 1).sort((a, b) => a[0].year - b[0].year);
+    const item = ([m]) => el("button", { onclick: () => { picked = m.id; pick.value = m.id; draw(); } }, el("span", { class: "sw", style: "background:" + WEB_COL[m.web] }), Math.floor(m.year) + "  " + m.name);
+    right.replaceChildren(el("h3", {}, "The whole system in " + year + (Object.keys(overrides).length ? " (with " + Object.keys(overrides).length + " overrides)" : "")),
+      el("div", { class: "grid cards", style: "margin-bottom:8px" }, LG.webs.map(w => card(w.label, active.filter(([m]) => m.web === w.id).length, "logics firing"))),
+      el("details", { open: "open" }, el("summary", { class: "sm" }, el("b", {}, "Ready to fire: logic already satisfied before the node appears (" + ready.length + ")")), el("div", { class: "list", style: "max-height:220px;overflow:auto" }, ready.slice(0, 60).map(item))),
+      el("details", {}, el("summary", { class: "sm" }, el("b", {}, "Switched off: appeared earlier but its logic no longer holds (" + off.length + ")")), el("div", { class: "list", style: "max-height:220px;overflow:auto" }, off.map(item))),
+      el("details", {}, el("summary", { class: "sm" }, el("b", {}, "Firing now (" + active.length + ")")), el("div", { class: "list", style: "max-height:220px;overflow:auto" }, active.map(item))),
+      el("div", {}, propagate ? [el("h3", { style: "margin-top:10px" }, "Chain reaction"), rounds.length ? rounds.map((rd, i) => el("div", { class: "sm" }, el("b", {}, "Round " + (i + 1) + ": "), rd.slice(0, 12).map(([m, c]) => m.name + " \u2192 " + c.replace(/_/g, " ")).join("; "), rd.length > 12 ? " \u2026" : "")) : el("div", { class: "sm mut" }, "No new conclusions.")] : []));
+    drawFacts();
+  }
+  function drawFacts() {
+    const f = q.value.toLowerCase(), groups = ["initial", "social", "economic", "war", "tech", "claim"];
+    facts.replaceChildren(...groups.map(g => {
+      const list = LG.atoms.filter(a => a.group === g && (!f || a.id.includes(f) || a.desc.toLowerCase().includes(f)));
+      if (!list.length) return null;
+      return el("details", f ? { open: "open" } : {}, el("summary", { class: "sm" }, el("b", {}, (g === "claim" ? "Claims asserted by nodes" : g === "initial" ? "True in 1770" : "Facts set by " + WEB_LAB[g]) + " (" + list.length + ")")),
+        el("div", { style: "columns:3;font-size:12px" }, list.map(a => el("label", { style: "display:block;" + (a.id in overrides ? "outline:1px dashed var(--warn);" : "") },
+          el("input", Object.assign({ type: "checkbox", onchange: () => flip(a.id) }, env[a.id] ? { checked: "checked" } : {})), " ", a.desc))));
+    }));
+  }
+  draw();
+})();
+
+// ---------- predictions ----------
+(function () {
+  const s = document.getElementById("preds"), P = LG.predictions;
+  s.append(el("div", { class: "banner" }, "These are analyst predictions, written in the same logic language as everything else and evaluated against today's world (2026). The probabilities are judgment, not model output. My knowledge has a cutoff, so some of these may already have happened or been ruled out; check against current news."));
+  s.append(el("div", { class: "panel" }, el("table", {}, el("thead", {}, el("tr", {}, ["Web", "Prediction", "Horizon", "Probability (judgment)", "Logic fires today"].map(h => el("th", {}, h)))),
+    el("tbody", {}, P.map(p => el("tr", { class: "row", onclick: () => document.getElementById("pc_" + p.id).scrollIntoView({ behavior: "smooth" }) },
+      el("td", {}, el("span", { class: "sw", style: "background:" + WEB_COL[p.web] }), WEB_LAB[p.web]), el("td", {}, p.name), el("td", { class: "sm" }, p.horizon),
+      el("td", {}, el("div", { style: "display:flex;gap:8px;align-items:center" }, el("div", { class: "bar", style: "width:120px" }, el("div", { class: "ci", style: `left:0;width:${p.p * 100}%;background:${WEB_COL[p.web]}` })), pct(p.p))),
+      el("td", {}, el("b", { class: p.fires_today ? "pill-ok" : "pill-bad" }, p.fires_today ? "yes" : "no"))))))));
+  P.forEach(p => {
+    const n = LN[p.id];
+    s.append(el("div", { class: "panel pcard", id: "pc_" + p.id, style: "border-left-color:" + WEB_COL[p.web] },
+      el("h3", {}, p.name, " ", el("span", { class: "tag", style: "background:" + WEB_COL[p.web] + "33" }, WEB_LAB[p.web]), el("span", { class: "tag" }, p.horizon), el("span", { class: "tag" }, pct(p.p) + " (judgment)")),
+      el("p", { class: "sm" }, el("b", {}, "Core logic: "), p.tenet),
+      el("div", { class: "grid two" },
+        el("div", {}, ruleView(n, worldAt(2026)),
+          el("h3", { style: "margin-top:10px" }, "Premises and who supplied them"),
+          el("table", {}, el("thead", {}, el("tr", {}, ["Fact", "Needs", "Today", "Supplied by"].map(h => el("th", {}, h)))),
+            el("tbody", {}, p.premises.map(x => el("tr", {}, el("td", { class: "sm" }, (x.role !== "when" ? x.role + ": " : "") + atomDesc(x.atom)), el("td", { class: "sm" }, String(x.want)),
+              el("td", {}, el("b", { class: (x.role === "when" ? x.met : !x.met) ? "pill-ok" : "pill-bad" }, String(x.value))),
+              el("td", { class: "sm" }, LN[x.provider] ? el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(x.provider); } }, x.provider_name) : x.provider_name)))))),
+        el("div", {}, el("h3", {}, "Why"), el("p", { class: "sm" }, p.why), el("h3", {}, "What would falsify it"), el("p", { class: "sm" }, p.falsify),
+          p.feeds.length ? el("div", {}, el("h3", {}, "If it happens, it feeds"), el("ul", { class: "tight sm" }, p.feeds.map(f => el("li", {}, el("a", { href: "#", onclick: ev => { ev.preventDefault(); openNode(f.id); } }, f.name), " via " + atomDesc(f.atom))))) : null,
+          el("h3", {}, "Catala scope " + n.scope), el("pre", {}, catalaText(n))))));
+  });
 })();
 
 // ---------- compliance ----------
@@ -381,10 +648,39 @@ function meter(used, limit) {
   s.append(el("div", { class: "banner" }, "Research encoding by a non-lawyer, not legal advice. The 501(h) rules apply only to public charities that filed the 501(h) election. LDA registration thresholds and FEC contribution limits are inflation-adjusted, so they are named here but not hardcoded; pull current values from House/Senate and FEC guidance."));
 
   // one-year check
-  const num = (v, st) => el("input", { type: "number", value: v, min: 0, step: st || 10000, style: "width:150px" });
+  // log-scale dollar slider, $0 to $1B; the wrapper exposes .value and bubbles input events
+  const toUSD = p => p <= 0 ? 0 : Math.round(Number((10 ** (3 + 6 * p / 1000)).toPrecision(3)));
+  const fromUSD = v => v <= 0 ? 0 : Math.max(0, Math.min(1000, 1000 * (Math.log10(v) - 3) / 6));
+  const num = v => {
+    const r = el("input", { type: "range", min: 0, max: 1000, step: 1, value: fromUSD(v), style: "width:170px;vertical-align:middle" });
+    const lab = el("span", { class: "sm", style: "display:inline-block;min-width:110px;margin-left:6px" });
+    const w = el("span", { style: "white-space:nowrap" }, r, lab);
+    const upd = () => lab.textContent = usd(toUSD(+r.value));
+    r.addEventListener("input", upd); upd();
+    Object.defineProperty(w, "value", { get: () => toUSD(+r.value), set: x => { r.value = fromUSD(x); upd(); } });
+    return w;
+  };
+  // why the dollar figures matter, and the cap curve
+  const capSvg = sv("svg", { viewBox: "0 0 640 220", style: "width:100%;max-width:660px;background:#0c111b;border-radius:6px" });
+  function drawCap(marker) {
+    const X = v => 50 + (Math.log10(Math.max(v, 1e4)) - 4) / 5 * 570, Y = v => 190 - v / 1e6 * 160, pts = [];
+    for (let i = 0; i <= 100; i++) { const v = 10 ** (4 + 5 * i / 100); pts.push(X(v) + "," + Y(nontax(v)[0])); }
+    capSvg.replaceChildren(sv("polyline", { points: pts.join(" "), fill: "none", stroke: "#5ab0ff", "stroke-width": 2 }),
+      sv("line", { x1: 50, x2: 620, y1: Y(1e6), y2: Y(1e6), stroke: "#ef6a6a", "stroke-dasharray": "4 4" }),
+      sv("text", { x: 250, y: Y(1e6) - 6, fill: "#ef6a6a" }, "$1M hard ceiling, reached at $17M of program spending"),
+      ...["$10k", "$100k", "$1M", "$10M", "$100M", "$1B"].map((t, i) => sv("text", { x: 50 + i * 114 - 12, y: 210 }, t)),
+      sv("text", { x: 4, y: 26 }, "max legal lobbying"),
+      sv("circle", { cx: X(marker), cy: Y(nontax(marker)[0]), r: 5, fill: "#f0b34a" }));
+  }
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Why the dollar figures matter"),
+    el("p", { class: "sm" }, "A movement's logic becomes binding in two ways. It can win a law or ruling, which shows up as a 'resolves' link in the Four Webs tab. Or it can buy influence over lawmakers. This tab covers the second route."),
+    el("p", { class: "sm" }, "A movement that institutionalizes as a 501(c)(3) charity can spend only a capped amount on lobbying. The cap comes from the 501(h) formula, itself a 1976 law: 20% of the first $500k of program spending, falling to 5%, with a hard $1M ceiling. Even a $1B charity can spend at most $1M a year on lobbying. That ceiling is why large movements split into a charity for research and a 501(c)(4) or PAC for lobbying and elections. It is also why the forecasts' 'likely form' matters: it decides which money rules a movement will live under."),
+    capSvg));
+  drawCap(2e6);
   const ie = num(2000000), id = num(250000, 5000), ig = num(80000, 5000), out1 = el("div");
   function calc1() {
     const r = lobbyLimit(+ie.value, +id.value, +ig.value);
+    drawCap(+ie.value);
     out1.replaceChildren(el("div", { class: "grid cards", style: "margin:10px 0" },
       card("Lobbying nontaxable amount", usd(r.lobbying_nontaxable_amount), "4911(c)(2) sliding scale, $1M cap"),
       card("Grassroots nontaxable amount", usd(r.grassroots_nontaxable_amount), "25% of the lobbying amount"),
@@ -495,6 +791,9 @@ function meter(used, limit) {
     ["Variable temporal resolution", "Not implemented", "Needs real ingestion"],
     ["Feature attribution per forecast", "Implemented", "Linear contribution on the Weibull log-scale"],
     ["Legal guardrails (FEC/LDA)", "Partial", "Full 501(h) test (limits, excise tax, four-year ceiling) in compiled Catala; regime map per likely form; LDA/FEC dollar thresholds not hardcoded; no private-individual data"],
+    ["Catala logic library (predicate calculus per node)", "Implemented", LG.metrics.n_nodes + " Catala scopes in rules/logic_library.catala_en; compiled with clerk and conformance-tested against the Python and JavaScript engines"],
+    ["Four webs (social, economic/fiscal, wars, technology) on one timeline", "Implemented", "Separate bands with toggles; links derived from the logic"],
+    ["Predictions in each web", "Implemented (judgment)", LG.predictions.length + " predictions written as Catala rules and evaluated against 2026"],
     ["Named hypotheses", "Implemented (H1)", "Scored with the survival model; precedents, live sensitivity, competing vehicles, LLM assessment"],
     ["Tier 2/3 data (990s, FEC, LDA, dockets, newspapers)", "Not implemented", "Replace analyst codings with real feature pipelines"],
     ["Brier-calibrated scenarios", "Partial", "Leave-one-out Brier on the survival model; scenario pathway split not calibrated"],
@@ -513,6 +812,15 @@ function meter(used, limit) {
         el("li", {}, `Offshoot classifier: ${pct(k.accuracy_vs_curated)} agreement with curated labels on ${k.historical_scored} historical movements (zero-shot, 4 classes).`),
         el("li", {}, `LLM calls: ${D.meta.llm_stats.calls} live, ${D.meta.llm_stats.cache_hits} cached, ${D.meta.llm_stats.errors} errors.`)),
       el("p", { class: "sm mut" }, "Curated edges are the reference but are themselves analyst-made, so precision and recall here measure agreement, not truth."))));
+  const LM = LG.metrics, LO = LG.metrics_off, L1 = LM.lineage;
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Logic library backtest"),
+    el("ul", { class: "tight sm" },
+      el("li", {}, `Emergence fit: ${LM.n_fired} of ${LM.n_nodes} nodes' rules are true in the simulated world at the moment the node appeared (${pct(LM.emergence_fit)}). This is partly circular, because the same analyst wrote the rules and the world effects.`),
+      el("li", {}, `Timing specificity: for ${pct(LM.timing_specificity)} of ${LM.timing_n} nodes, the rule was NOT yet true twenty years earlier. The rest are encoded too loosely to explain timing.`),
+      el("li", {}, `Lineage agreement: of ${L1.logic_pairs} movement pairs the logic links (directly or through one law or event), ${L1.agree} are also in the separately curated lineage graph: precision ${pct(L1.precision)} vs ${pct(L1.random_precision)} for random pairs (${L1.lift}x), recall ${pct(L1.recall)} of ${L1.curated_pairs} curated pairs.`),
+      el("li", {}, `Contested premises (the petrodollar readings of the Gulf and Iraq wars) change ${Math.abs(LM.n_edges - LO.n_edges)} of ${LM.n_edges} links. In this encoding the dollar thesis enters mainly through uncontested facts (Bretton Woods, the petrodollar deal, dollar-stability priority), not through the contested war premises.`),
+      el("li", {}, "Conformance: tests/test_logic_conformance.py compiles every scope with clerk and checks the Python engine on each node's emergence world, the world twenty years earlier, today's world, and with contested premises off. The dashboard's JavaScript engine uses the same semantics.")),
+    el("p", { class: "sm mut" }, "What would make this a real test: have different people encode the logic and the world facts, or extract them from primary texts with the LLM stage, and then score held-out decades.")));
   s.append(el("div", { class: "panel" }, el("h3", {}, "Known limitations of this POC"), el("ul", { class: "tight sm" },
     el("li", {}, "Small training set (" + v.n + ") chosen from movements that are remembered; survivorship bias inflates institutionalization speed."),
     el("li", {}, "All covariates are coded by hand. The 2026 scores for emerging movements are illustrative judgments, not facts about those groups."),
