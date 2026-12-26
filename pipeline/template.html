@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobby RiskRunners: Ideological Lineage &amp; Institutionalization Forecast (POC)</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d263a;--line:#2b3750;--tx:#e6eaf2;--mut:#93a0ba;--acc:#5ab0ff;--ok:#4cc38a;--warn:#f0b34a;--bad:#ef6a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header .sub{color:var(--mut);font-size:12px}
+.poc{background:#3a2d12;color:var(--warn);border:1px solid #6b5120;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+nav{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto}
+nav button{background:none;border:0;color:var(--mut);padding:11px 14px;cursor:pointer;font-size:13px;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--tx);border-bottom-color:var(--acc)}
+main{padding:18px 22px;max-width:1500px;margin:0 auto}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.card .v{font-size:26px;font-weight:650;margin-top:2px}
+.card .n{color:var(--mut);font-size:11px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:14px}
+.banner{background:#2a2411;border:1px solid #5d4a1a;color:#f2d89a;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+tbody tr.row{cursor:pointer}tbody tr.row:hover{background:var(--panel2)}tbody tr.sel{background:#1f3350}
+.bar{position:relative;height:10px;background:#0c111b;border-radius:5px;min-width:110px}
+.bar .ci{position:absolute;top:2px;height:6px;background:#2f5f90;border-radius:3px}
+.bar .pt{position:absolute;top:-2px;width:3px;height:14px;background:var(--acc);border-radius:2px}
+.tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;background:#25324b;color:#bcd0ee;margin-right:4px}
+.L{background:#1f3a5c}.R{background:#5c2a2a}.B{background:#34415a}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,input[type=text],input[type=number]{background:#0f1523;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px}
+button.b{background:#24508a;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.two,.three{grid-template-columns:1fr}}
+.mut{color:var(--mut)}.sm{font-size:12px}
+.hbar{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:12px}
+.hbar .lab{width:120px;color:var(--mut)}
+.hbar .tr{flex:1;height:12px;background:#0c111b;position:relative;border-radius:3px}
+.hbar .f{position:absolute;top:0;height:100%}
+svg text{fill:var(--tx);font-size:10px}
+#lin svg{background:#0c111b;border:1px solid var(--line);border-radius:8px;width:100%;height:640px;cursor:grab}
+.legend span{margin-right:12px;font-size:12px;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+ul.tight{margin:4px 0;padding-left:18px}
+.pill-ok{color:var(--ok)}.pill-warn{color:var(--warn)}.pill-bad{color:var(--bad)}
+code,pre{background:#0c111b;border-radius:5px;padding:1px 5px;font-size:12px}
+pre{padding:10px;overflow:auto;max-height:340px}
+canvas{background:#0c111b;border:1px solid var(--line);border-radius:6px;width:100%}
+.tip{position:fixed;pointer-events:none;background:#000d;border:1px solid var(--line);padding:5px 8px;border-radius:5px;font-size:12px;z-index:9;max-width:320px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>RiskRunners Lobby Intelligence</h1>
+  <span class="poc">PROOF OF CONCEPT</span>
+  <span class="sub" id="gen"></span>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="overview"></section>
+<section id="forecast"></section>
+<section id="lin"></section>
+<section id="shocks"></section>
+<section id="sims"></section>
+<section id="compliance"></section>
+<section id="methods"></section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const D = /*__DATA__*/null;
+</script>
+<script>
+"use strict";
+// ---------- helpers ----------
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    if (k === "class") e.className = props[k];
+    else if (k === "style") e.style.cssText = props[k];
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  add(e, kids); return e;
+}
+function add(e, kids) {
+  for (const k of kids.flat()) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+}
+function sv(tag, attrs, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  add(e, kids); return e;
+}
+const pct = x => Math.round(x * 100) + "%";
+const tip = document.getElementById("tip");
+function showTip(ev, text) { tip.textContent = text; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 12, innerWidth - 340) + "px"; tip.style.top = (ev.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+function kindLabel(k) { return k ? k.replace(/_/g, " ") : "n/a"; }
+const ERA_COL = ["#c58bff", "#ff9d5c", "#5ab0ff", "#4cc38a", "#f0d04a"];
+const ERAS = ["Founding & Early Republic", "Sectional & Reconstruction", "Progressive, Interwar & Cold War", "Rights, New Left & New Right", "Networked & Post-Institutional"];
+const REL_COL = { spawned: "#5ab0ff", absorbed: "#4cc38a", split_from: "#f0b34a", institutionalized_as: "#8a97b3", martyred_via: "#e06aa8", counter_mobilized: "#ef6a6a" };
+const PATH_COL = ["#5ab0ff", "#b58bff", "#ef6a6a", "#4cc38a"];
+
+// ---------- tabs ----------
+const TABS = [["overview", "Overview"], ["forecast", "Early-Warning Forecasts"], ["lin", "Lineage Graph"], ["shocks", "Shocks & Contagion"], ["sims", "Simulators"], ["compliance", "Compliance Guardrails"], ["methods", "Methods & Validation"]];
+const nav = document.getElementById("nav");
+TABS.forEach(([id, label], i) => nav.append(el("button", { class: i ? "" : "on", "data-t": id, onclick: () => show(id) }, label)));
+function show(id) {
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === id));
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === id));
+  if (id === "lin" && !show.lin) { show.lin = true; buildLineage(); }
+  history.replaceState(null, "", "#" + id);
+}
+document.getElementById("gen").textContent = "Generated " + D.meta.generated + " | LLM: " + D.meta.llm_provider + " (" + D.meta.llm_model + ")";
+
+// ---------- overview ----------
+(function () {
+  const s = document.getElementById("overview");
+  const F = D.forecast.slice().sort((a, b) => b.p24 - a.p24);
+  const v = D.model.validation;
+  s.append(el("div", { class: "banner" }, el("b", {}, "Read before using. "),
+    "This is a one-shot proof of concept on a small curated seed dataset. Covariates for historical and emerging movements are analyst codings, not measurements. Board/funder links are synthetic. Probabilities describe the model's behavior on this seed data. They are not forecasts to price risk with, and they carry survivor bias (only movements notable enough to be remembered are in the training set, so time-to-institutionalization is biased short). Names refer to public movements and issue areas only; no private individuals are modeled."));
+  s.append(el("div", { class: "grid cards", style: "margin-bottom:14px" },
+    card("Lineage graph", D.graph.nodes.length + " nodes", D.graph.edges.length + " typed edges"),
+    card("Emerging movements scored", D.forecast.length, "3 pilot lanes"),
+    card("Top 24-mo institutionalization", pct(F[0].p24), F[0].name),
+    card("Survival model Brier skill", v.brier_skill, "LOO, 5-yr horizon; 0 = no better than base rate"),
+    card("LLM edge recovery", pct(D.ontology_validation.llm_recall_vs_curated), D.ontology_validation.recovered_by_llm + " of " + D.ontology_validation.curated_with_evidence + " sourced curated edges"),
+    card("Edges awaiting human review", D.ontology_validation.pending_review, "see Lineage tab (dashed)")));
+  const t = el("table", {}, el("thead", {}, el("tr", {}, ...["Movement", "Lane", "States", "P(institutionalize, 24 mo)", "Salience velocity", "Readiness"].map(h => el("th", {}, h)))),
+    el("tbody", {}, F.slice(0, 8).map(f => el("tr", { class: "row", onclick: () => { show("forecast"); selectForecast(f.id); } },
+      el("td", {}, f.name), el("td", {}, f.lane), el("td", {}, f.states.join(", ")), el("td", {}, pbar(f)),
+      el("td", {}, (f.salience_velocity > 0 ? "+" : "") + f.salience_velocity + "%/qtr"), el("td", {}, f.institutional_readiness)))));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Highest institutionalization probability (click a row for drivers, scenarios, counter-hypotheses)"), t));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "What this POC demonstrates"), el("ul", { class: "tight" },
+    el("li", {}, "Ontology stage: an Amazon Bedrock model extracts typed lineage edges from source passages; entity resolution and a human review queue gate what enters the graph."),
+    el("li", {}, "Statistical core: Weibull survival model (time-to-institutionalization), Hawkes processes per lane (backlash and copycat contagion), bipartite network projection (bridge score)."),
+    el("li", {}, "Scenario layer: base/bull/bear with four named pathways; a port of NetLogo's Rebellion model plus a live bounded-confidence opinion model."),
+    el("li", {}, "Guardrail: the 501(h) lobbying limit as a rules-as-code calculator (Catala source included, uncompiled)."))));
+})();
+function card(k, v, n) { return el("div", { class: "card" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "n" }, n)); }
+function pbar(f) {
+  return el("div", { style: "display:flex;align-items:center;gap:8px" },
+    el("div", { class: "bar", style: "width:130px" }, el("div", { class: "ci", style: `left:${f.p24_lo * 100}%;width:${Math.max(1, (f.p24_hi - f.p24_lo) * 100)}%` }), el("div", { class: "pt", style: `left:calc(${f.p24 * 100}% - 1px)` })),
+    el("span", {}, pct(f.p24), " ", el("span", { class: "mut sm" }, `(${pct(f.p24_lo)}-${pct(f.p24_hi)})`)));
+}
+function spark(vals, w = 80, h = 22) {
+  const mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * (w - 2) + 1).toFixed(1)},${(h - 2 - (v - mn) / r * (h - 4)).toFixed(1)}`).join(" ");
+  return sv("svg", { width: w, height: h }, sv("polyline", { points: pts, fill: "none", stroke: "#5ab0ff", "stroke-width": 1.6 }));
+}
+
+// ---------- forecasts ----------
+const COLS = [["name", "Movement"], ["lane", "Lane"], ["states", "States"], ["p24", "P(institutionalize, 24 mo) [90% CI]"], ["salience_velocity", "Salience velocity"], ["institutional_readiness", "Readiness"], ["bridge_score", "Cross-party bridge"], ["counter_movement_volatility", "Counter-movement volatility"], ["predicted_form", "Likely form"]];
+let sortKey = "p24", sortDir = -1, selId = null;
+(function () {
+  const s = document.getElementById("forecast");
+  const lanes = [...new Set(D.forecast.map(f => f.lane))];
+  const states = [...new Set(D.forecast.flatMap(f => f.states))].sort();
+  s.append(el("div", { class: "ctl" },
+    el("label", {}, "Lane ", el("select", { id: "fLane", onchange: draw }, el("option", { value: "" }, "All"), lanes.map(l => el("option", { value: l }, l)))),
+    el("label", {}, "State ", el("select", { id: "fState", onchange: draw }, el("option", { value: "" }, "All"), states.map(x => el("option", { value: x }, x)))),
+    el("label", {}, "Lean ", el("select", { id: "fLean", onchange: draw }, el("option", { value: "" }, "All"), ["L", "R", "B"].map(x => el("option", { value: x }, x === "B" ? "Bipartisan" : x === "L" ? "Left-coded" : "Right-coded")))),
+    el("span", { class: "mut sm" }, "Query example: set State = TX and sort by P(24 mo) to see which micro-movements are most likely to institutionalize there.")));
+  s.append(el("div", { class: "panel" }, el("table", {}, el("thead", { id: "fh" }), el("tbody", { id: "fb" }))));
+  s.append(el("div", { id: "fdetail" }));
+  draw();
+})();
+function draw() {
+  const lane = fLane.value, st = fState.value, ln = fLean.value;
+  let rows = D.forecast.filter(f => (!lane || f.lane === lane) && (!st || f.states.includes(st)) && (!ln || f.lean === ln));
+  rows.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; return (typeof x === "string" ? x.localeCompare(y) : (Array.isArray(x) ? 0 : x - y)) * sortDir; });
+  const fh = document.getElementById("fh"); fh.replaceChildren(el("tr", {}, COLS.map(([k, l]) => el("th", { onclick: () => { sortDir = sortKey === k ? -sortDir : -1; sortKey = k; draw(); } }, l + (sortKey === k ? (sortDir < 0 ? " \u25BE" : " \u25B4") : "")))));
+  document.getElementById("fb").replaceChildren(...rows.map(f => el("tr", { class: "row" + (f.id === selId ? " sel" : ""), onclick: () => selectForecast(f.id) },
+    el("td", {}, f.name, " ", el("span", { class: "tag " + f.lean }, f.lean)), el("td", {}, f.lane), el("td", {}, f.states.join(", ")), el("td", {}, pbar(f)),
+    el("td", {}, spark(f.attention_series), " ", (f.salience_velocity > 0 ? "+" : "") + f.salience_velocity + "%"), el("td", {}, f.institutional_readiness),
+    el("td", {}, f.bridge_score), el("td", {}, f.counter_movement_volatility), el("td", { class: "sm" }, kindLabel(f.predicted_form)))));
+  if (!rows.length) document.getElementById("fb").append(el("tr", {}, el("td", { colspan: 9, class: "mut" }, "No movements match.")));
+}
+function selectForecast(id) {
+  selId = id; draw();
+  const f = D.forecast.find(x => x.id === id), box = document.getElementById("fdetail");
+  const featNames = { funding: "Funding", legal_talent: "Legal talent", elite_bridge: "Elite / donor bridge", high_control: "High-control dynamics", shock_exposure: "Shock exposure" };
+  const attr = f.attribution.slice().sort((a, b) => Math.abs(b.share) - Math.abs(a.share));
+  const attrEl = attr.map(a => el("div", { class: "hbar" }, el("div", { class: "lab" }, featNames[a.feature]),
+    el("div", { class: "tr" }, el("div", { style: "position:absolute;left:50%;width:1px;height:100%;background:#556" }),
+      el("div", { class: "f", style: `background:${a.share >= 0 ? "#4cc38a" : "#ef6a6a"};${a.share >= 0 ? "left:50%" : "right:50%"};width:${Math.abs(a.share) * 50}%` })),
+    el("div", { style: "width:46px;text-align:right" }, (a.share >= 0 ? "+" : "") + Math.round(a.share * 100) + "%")));
+  const sc = ["base", "bull", "bear"].map(k => {
+    const s = f.scenarios[k], names = Object.keys(s.pathways);
+    return el("div", { style: "margin-bottom:10px" }, el("div", { class: "sm" }, el("b", {}, k.toUpperCase()), "  P(institutionalize, 24 mo) = " + pct(s.p_institutionalize)),
+      el("div", { style: "display:flex;height:16px;background:#0c111b;border-radius:4px;overflow:hidden;margin-top:3px" },
+        names.map((n, i) => el("div", { style: `width:${s.pathways[n] * 100}%;background:${PATH_COL[i]}`, title: n + ": " + pct(s.pathways[n]) }))));
+  });
+  const legend = Object.keys(f.scenarios.base.pathways).map((n, i) => el("span", {}, el("span", { class: "dot", style: `background:${PATH_COL[i]}` }), n));
+  box.replaceChildren(el("div", { class: "panel" },
+    el("h3", {}, f.name, " ", el("span", { class: "tag " + f.lean }, f.lean), el("span", { class: "tag" }, f.lane), f.states.map(s => el("span", { class: "tag" }, s))),
+    el("p", { class: "mut" }, f.desc),
+    el("div", { class: "grid three" },
+      el("div", {}, el("h3", {}, "Why this score (feature attribution vs. historical average)"), attrEl,
+        el("p", { class: "sm mut" }, "Positive = speeds institutionalization. Shares are of total absolute contribution. Inputs are analyst codings."),
+        el("h3", { style: "margin-top:12px" }, "Coded inputs"), el("div", { class: "sm" }, Object.entries(f.features).map(([k, v]) => el("div", {}, k.replace(/_/g, " ") + ": " + v))),
+        el("h3", { style: "margin-top:12px" }, "Provenance"), el("div", { class: "sm mut" }, "Inputs: analyst-coded (pilot). Model: Weibull AFT fitted on " + D.model.validation.n + " historical movements. Attention series: synthetic placeholder pending real ingestion.")),
+      el("div", {}, el("h3", {}, "Scenario pathways"), sc, el("div", { class: "legend sm" }, legend),
+        el("p", { class: "sm mut" }, "Bull/bear shift funding by \u00B10.15 and shock exposure by \u00B10.2. Pathway split is a transparent heuristic, not fitted."),
+        el("h3", { style: "margin-top:12px" }, "Network (synthetic)"), el("div", { class: "sm" }, "Bridge score " + f.bridge_score + "; shared actor-cluster links " + f.network.shared_actor_links + "; closest movements: " + f.network.top_neighbors.map(n => (D.forecast.find(x => x.id === n) || { name: n }).name).join("; "))),
+      el("div", {}, el("h3", {}, "Counter-hypotheses (LLM-generated, unverified)"), el("ul", { class: "tight" }, f.counter_hypotheses.map(c => el("li", {}, c))),
+        el("h3", { style: "margin-top:12px" }, "Precedent analogues (nearest historical movements by coded features)"),
+        el("table", {}, el("tbody", {}, f.precedents.map(p => el("tr", {}, el("td", { class: "sm" }, p.name), el("td", { class: "sm mut" }, p.vehicle), el("td", { class: "sm" }, p.years_to_outcome + " yrs")))))))));
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---------- lineage ----------
+function buildLineage() {
+  const s = document.getElementById("lin");
+  const eraOn = {}, relOn = {}; ERAS.forEach(e => eraOn[e] = true); Object.keys(REL_COL).forEach(r => relOn[r] = true);
+  let showInst = true, showPending = true;
+  const W = 1800, H = 760, X0 = 60, X1 = W - 60;
+  const nodes = D.graph.nodes.map(n => Object.assign({}, n)); const byId = {}; nodes.forEach(n => byId[n.id] = n);
+  // x by year with mild compression of the quiet 1900-1960 span
+  const yr = y => { return y; };
+  const xmin = 1780, xmax = 2030; nodes.forEach(n => n.x = X0 + (yr(n.year) - xmin) / (xmax - xmin) * (X1 - X0));
+  // y by 1-D relaxation
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  nodes.forEach(n => n.y = 60 + rnd() * (H - 120));
+  const links = D.graph.edges.filter(e => byId[e.src] && byId[e.dst]);
+  for (let it = 0; it < 400; it++) {
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dx = Math.abs(a.x - b.x);
+      if (dx < 70) { const dy = a.y - b.y, d = Math.abs(dy) + .1, f = (70 - dx) / 70 * 26 / d; const m = Math.sign(dy || (rnd() - .5)) * Math.min(f, 5); a.y += m; b.y -= m; }
+    }
+    links.forEach(e => { const a = byId[e.src], b = byId[e.dst], dy = (b.y - a.y) * 0.012; a.y += dy; b.y -= dy; });
+    nodes.forEach(n => n.y = Math.max(40, Math.min(H - 40, n.y)));
+  }
+  s.append(el("div", { class: "panel" }, el("div", { class: "ctl" },
+    el("b", {}, "Eras:"), ERAS.map((e, i) => el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { eraOn[e] = ev.target.checked; render(); } }), " ", el("span", { class: "dot", style: `background:${ERA_COL[i]}` }), e)),
+    el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { showInst = ev.target.checked; render(); } }), " institutions"),
+    el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { showPending = ev.target.checked; render(); } }), " pending-review edges")),
+    el("div", { class: "ctl" }, el("b", {}, "Edge types:"), Object.keys(REL_COL).map(r => el("label", { class: "sm" }, el("input", { type: "checkbox", checked: "checked", onchange: ev => { relOn[r] = ev.target.checked; render(); } }), " ", el("span", { style: `color:${REL_COL[r]}` }, "\u2501 "), r.replace(/_/g, " ")))),
+    el("div", { class: "sm mut" }, "Circles = movements, squares = institutions, diamonds = shock events. Horizontal axis is time. Click a node for provenance. Scroll to zoom, drag to pan. Dashed edges are LLM-proposed and await human review.")));
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}` });
+  s.append(el("div", { class: "panel", style: "padding:6px" }, svg));
+  const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node or edge."));
+  s.append(info);
+  let vb = { x: 0, y: 0, w: W, h: H };
+  const setVB = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); const r = svg.getBoundingClientRect(), f = ev.deltaY > 0 ? 1.15 : 1 / 1.15; const mx = vb.x + (ev.clientX - r.left) / r.width * vb.w, my = vb.y + (ev.clientY - r.top) / r.height * vb.h; vb = { x: mx - (mx - vb.x) * f, y: my - (my - vb.y) * f, w: vb.w * f, h: vb.h * f }; setVB(); }, { passive: false });
+  let drag = null; svg.addEventListener("mousedown", ev => { drag = { x: ev.clientX, y: ev.clientY, vb: { ...vb } }; });
+  addEventListener("mouseup", () => drag = null);
+  addEventListener("mousemove", ev => { if (!drag) return; const r = svg.getBoundingClientRect(); vb.x = drag.vb.x - (ev.clientX - drag.x) / r.width * vb.w; vb.y = drag.vb.y - (ev.clientY - drag.y) / r.height * vb.h; setVB(); });
+  let selected = null;
+  function visNode(n) { return eraOn[n.era] && (showInst || n.type !== "institution"); }
+  function render() {
+    svg.replaceChildren();
+    const defs = sv("defs"); Object.entries(REL_COL).forEach(([r, c]) => defs.append(sv("marker", { id: "m_" + r, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, sv("path", { d: "M0,0 L10,5 L0,10 z", fill: c }))));
+    svg.append(defs);
+    for (let y = 1800; y <= 2020; y += 20) { const x = X0 + (y - xmin) / (xmax - xmin) * (X1 - X0); svg.append(sv("line", { x1: x, x2: x, y1: 10, y2: H - 10, stroke: "#18223a" }), sv("text", { x, y: H - 2, "text-anchor": "middle", fill: "#556" }, y)); }
+    D.graph.edges.forEach(e => {
+      const a = byId[e.src], b = byId[e.dst]; if (!a || !b || !relOn[e.rel] || !visNode(a) || !visNode(b)) return;
+      if (e.status === "pending_review" && !showPending) return;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Math.abs(a.x - b.x) * 0.08;
+      const p = sv("path", { d: `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`, fill: "none", stroke: REL_COL[e.rel], "stroke-width": 0.8 + e.confidence * 1.6, opacity: .75, "marker-end": `url(#m_${e.rel})`, "stroke-dasharray": e.status === "pending_review" ? "5 4" : "", style: "cursor:pointer" });
+      p.addEventListener("mousemove", ev => showTip(ev, `${a.name} ${e.rel.replace(/_/g, " ")} ${b.name} (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`)); p.addEventListener("mouseleave", hideTip);
+      p.addEventListener("click", ev => { ev.stopPropagation(); showEdge(e, a, b); });
+      svg.append(p);
+    });
+    nodes.forEach(n => {
+      if (!visNode(n)) return;
+      const ei = ERAS.indexOf(n.era), col = ERA_COL[ei], g = sv("g", { style: "cursor:pointer" });
+      let shape;
+      if (n.type === "movement") shape = sv("circle", { cx: n.x, cy: n.y, r: 6, fill: col, stroke: selected === n.id ? "#fff" : "none", "stroke-width": 2 });
+      else if (n.type === "institution") shape = sv("rect", { x: n.x - 4, y: n.y - 4, width: 8, height: 8, fill: "none", stroke: col, "stroke-width": selected === n.id ? 3 : 1.5 });
+      else shape = sv("path", { d: `M${n.x},${n.y - 7} L${n.x + 7},${n.y} L${n.x},${n.y + 7} L${n.x - 7},${n.y} Z`, fill: "#e06aa8" });
+      g.append(shape);
+      if (n.type !== "institution" || selected === n.id) g.append(sv("text", { x: n.x + 9, y: n.y + 3, fill: "#c9d3e8", style: "paint-order:stroke;stroke:#0c111b;stroke-width:3px" }, n.name.length > 30 ? n.name.slice(0, 29) + "\u2026" : n.name));
+      g.addEventListener("click", ev => { ev.stopPropagation(); selected = n.id; render(); showNode(n); });
+      g.addEventListener("mousemove", ev => showTip(ev, n.name + " (" + (n.year | 0) + ")")); g.addEventListener("mouseleave", hideTip);
+      svg.append(g);
+    });
+  }
+  function showNode(n) {
+    const out = D.graph.edges.filter(e => e.src === n.id), inn = D.graph.edges.filter(e => e.dst === n.id);
+    const line = (e, dir) => el("li", { class: "sm" }, dir === "out" ? `${e.rel.replace(/_/g, " ")} \u2192 ${byId[e.dst].name}` : `${byId[e.src].name} ${e.rel.replace(/_/g, " ")} \u2192 this`, ` (${pct(e.confidence)}, ${e.status.replace(/_/g, " ")})`);
+    const hk = D.historical_kinds[n.id];
+    info.replaceChildren(el("h3", {}, n.name, " ", el("span", { class: "tag" }, n.type), el("span", { class: "tag" }, Math.floor(n.year)), el("span", { class: "tag" }, n.era)),
+      n.type === "movement" ? el("div", { class: "sm" }, "Curated form: ", el("b", {}, kindLabel(D.historical_kinds[n.id] && D.historical_kinds[n.id].curated)), " | LLM classifier: ", el("b", {}, kindLabel(hk && hk.pred)), hk && hk.pred === hk.curated ? el("span", { class: "pill-ok" }, " (agree)") : el("span", { class: "pill-warn" }, " (disagree)")) : null,
+      el("div", { class: "grid two" }, el("div", {}, el("b", { class: "sm" }, "Outgoing"), el("ul", { class: "tight" }, out.map(e => line(e, "out")))), el("div", {}, el("b", { class: "sm" }, "Incoming"), el("ul", { class: "tight" }, inn.map(e => line(e, "in"))))));
+  }
+  function showEdge(e, a, b) {
+    const ps = e.evidence.map(id => D.passages.find(p => p.id === id)).filter(Boolean);
+    info.replaceChildren(el("h3", {}, a.name, " ", el("span", { style: `color:${REL_COL[e.rel]}` }, e.rel.replace(/_/g, " ")), " ", b.name),
+      el("div", { class: "sm" }, "Confidence " + pct(e.confidence) + (e.llm_confidence != null ? " (LLM " + pct(e.llm_confidence) + ")" : "") + " | status: ", el("b", {}, e.status.replace(/_/g, " ")), " | sources: " + e.sources.join(", ")),
+      ps.length ? ps.map(p => el("div", { class: "panel", style: "margin:8px 0;background:#121a2b" }, el("div", { class: "sm" }, p.text), el("div", { class: "sm mut" }, "Primary artifact to link: " + p.artifact))) : el("div", { class: "sm pill-warn" }, "No source passage attached. Analyst judgment only; needs a primary artifact before use."));
+  }
+  render();
+}
+
+// ---------- shocks ----------
+(function () {
+  const s = document.getElementById("shocks");
+  s.append(el("div", { class: "banner" }, "Hawkes fits use 8-10 dated events per lane. Parameters are unstable at this sample size and shown to demonstrate the method. Branching ratio is read as counter-movement volatility: the share of events that are triggered by earlier events."));
+  const rows = Object.entries(D.hawkes);
+  s.append(el("div", { class: "panel" }, el("table", {}, el("thead", {}, el("tr", {}, ["Lane", "Events", "Branching ratio (volatility)", "Half-life of excitation", "Institutional share of events", "Expected events, next 2 yrs"].map(h => el("th", {}, h)))),
+    el("tbody", {}, rows.map(([l, r]) => el("tr", {}, el("td", {}, l), el("td", {}, r.n_events), el("td", {}, r.branching.toFixed(2)), el("td", {}, r.half_life_years.toFixed(2) + " yrs"), el("td", {}, pct(r.institutional_share)), el("td", {}, r.expected_events_next_2y.toFixed(1))))))));
+  rows.forEach(([lane, r]) => {
+    const W = 1000, H = 190, pad = 30, x0 = r.curve_x[0], x1 = r.curve_x[r.curve_x.length - 1], my = Math.max(...r.curve_y) * 1.15;
+    const X = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), Y = y => H - 28 - y / my * (H - 50);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;background:#0c111b;border-radius:6px" });
+    svg.append(sv("polyline", { points: r.curve_x.map((x, i) => X(x) + "," + Y(r.curve_y[i])).join(" "), fill: "none", stroke: "#5ab0ff", "stroke-width": 1.8 }));
+    for (let y = Math.ceil(x0 / 2) * 2; y <= x1; y += 2) svg.append(sv("text", { x: X(y), y: H - 6, "text-anchor": "middle", fill: "#667" }, y));
+    r.events.forEach(e => { const c = sv("circle", { cx: X(e.t), cy: H - 22, r: 5, fill: e.institutional ? "#4cc38a" : "none", stroke: e.institutional ? "#4cc38a" : "#f0b34a", "stroke-width": 2, style: "cursor:help" }); c.addEventListener("mousemove", ev => showTip(ev, e.label)); c.addEventListener("mouseleave", hideTip); svg.append(c); });
+    s.append(el("div", { class: "panel" }, el("h3", {}, lane + ": fitted event intensity"), svg, el("div", { class: "sm mut" }, "Filled green = institutional outcome (law, rule, ruling, agreement). Hollow amber = shock or mobilization. Hover for event names.")));
+  });
+})();
+
+// ---------- simulators ----------
+(function () {
+  const s = document.getElementById("sims");
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Rebellion model (Python port of the NetLogo Social Science model, after Epstein)"),
+    el("p", { class: "sm mut" }, "Citizens with grievance (hardship \u00D7 (1 \u2212 legitimacy)) and risk aversion decide whether to go active; cops arrest active citizens in view. Mean of " + D.abm[0].seeds + " seeded runs per scenario. Use as a stylized model of repression/legitimacy dynamics, not as a prediction."),
+    (() => {
+      const W = 1000, H = 260, pad = 36, T = D.abm[0].active.length, mx = Math.max(...D.abm.flatMap(a => a.active)) * 1.1 || 1;
+      const X = t => pad + t / (T - 1) * (W - pad - 10), Y = v => H - 24 - v / mx * (H - 40);
+      const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;background:#0c111b;border-radius:6px" });
+      const cols = ["#4cc38a", "#f0b34a", "#ef6a6a", "#5ab0ff"];
+      D.abm.forEach((a, i) => svg.append(sv("polyline", { points: a.active.map((v, t) => X(t) + "," + Y(v)).join(" "), fill: "none", stroke: cols[i], "stroke-width": 1.8 })));
+      svg.append(sv("text", { x: 4, y: 14 }, "active citizens"), sv("text", { x: W - 40, y: H - 6 }, "ticks"));
+      return el("div", {}, svg, el("div", { class: "legend sm", style: "margin-top:6px" }, D.abm.map((a, i) => el("span", {}, el("span", { class: "dot", style: `background:${cols[i]}` }), a.name + " (peak " + a.peak_active + ")"))));
+    })()));
+  // bounded-confidence live model
+  const cv = el("canvas", { width: 1000, height: 300 });
+  const eps = el("input", { type: "range", min: .05, max: .6, step: .01, value: .22 }), mu = el("input", { type: "range", min: .05, max: .5, step: .01, value: .3 });
+  const ext = el("input", { type: "range", min: 0, max: .5, step: .01, value: .15 });
+  const lab = el("span", { class: "sm mut" });
+  const upd = () => lab.textContent = `confidence bound \u03B5=${eps.value}, convergence \u03BC=${mu.value}, extreme-start share=${ext.value}`;
+  [eps, mu, ext].forEach(x => x.addEventListener("input", upd)); upd();
+  let ops, frame, raf = 0;
+  function reset() {
+    cancelAnimationFrame(raf); const N = 200; ops = new Float32Array(N); let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const ne = Math.floor(N * +ext.value);
+    for (let i = 0; i < N; i++) ops[i] = i < ne ? (i % 2 ? .02 + r() * .08 : .9 + r() * .08) : .25 + r() * .5;
+    frame = 0; const c = cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height); step();
+  }
+  function step() {
+    const c = cv.getContext("2d"), N = ops.length;
+    for (let k = 0; k < 700; k++) { const i = (Math.random() * N) | 0, j = (Math.random() * N) | 0; if (i !== j && Math.abs(ops[i] - ops[j]) < +eps.value) { const d = +mu.value * (ops[j] - ops[i]); ops[i] += d; ops[j] -= d; } }
+    const x = frame * 2; c.fillStyle = "#5ab0ffaa"; for (let i = 0; i < N; i++) c.fillRect(x, (1 - ops[i]) * (cv.height - 4) + 2, 2, 2);
+    frame++; if (frame * 2 < cv.width) raf = requestAnimationFrame(step);
+  }
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Bounded-confidence opinion model (Deffuant-Weisbuch), live"),
+    el("p", { class: "sm mut" }, "Agents only update when opinions are within \u03B5 of each other. Narrow \u03B5 or extreme starting clusters tend to produce stable, separate camps, the sectarian-fracture pathway. This runs in your browser."),
+    el("div", { class: "ctl" }, "\u03B5 ", eps, " \u03BC ", mu, " extremes ", ext, el("button", { class: "b", onclick: reset }, "Run / reset"), lab), cv));
+  reset();
+})();
+
+// ---------- compliance ----------
+(function () {
+  const s = document.getElementById("compliance");
+  function lim(e) { e = Math.max(0, e); let left = e, tot = 0; for (const [sz, r] of [[5e5, .2], [5e5, .15], [5e5, .1], [Infinity, .05]]) { const t = Math.min(left, sz); tot += t * r; left -= t; if (left <= 0) break; } tot = Math.min(tot, 1e6); return { lobbying: tot, grassroots: tot * .25 }; }
+  const money = v => "$" + Math.round(v).toLocaleString();
+  const inp = el("input", { type: "number", value: 2000000, min: 0, step: 10000 }), out = el("div", { class: "card", style: "max-width:420px" });
+  const calc = () => { const r = lim(+inp.value); out.replaceChildren(el("div", { class: "k" }, "Nontaxable lobbying limit"), el("div", { class: "v" }, money(r.lobbying)), el("div", { class: "n" }, "of which grassroots: " + money(r.grassroots))); };
+  inp.addEventListener("input", calc); calc();
+  const agree = D.compliance.cases.every(c => Math.abs(lim(c.exempt).lobbying - c.lobbying) < 0.01 && Math.abs(lim(c.exempt).grassroots - c.grassroots) < 0.01);
+  s.append(el("div", { class: "banner" }, "Illustrative guardrail, not legal advice. Applies to public charities that made the 501(h) election. Statutory thresholds must be verified by counsel. FEC and LDA registration rules are NOT implemented in this POC."));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "501(h) lobbying expenditure limit (26 U.S.C. 4911(c)(2))"), el("div", { class: "ctl" }, "Exempt-purpose expenditures: ", inp), out,
+    el("p", { class: "sm" }, "Python \u2194 JavaScript implementations agree on all test cases: ", el("b", { class: agree ? "pill-ok" : "pill-bad" }, agree ? "yes" : "NO")),
+    el("table", {}, el("thead", {}, el("tr", {}, ["Exempt expenditures", "Lobbying limit", "Grassroots limit"].map(h => el("th", {}, h)))), el("tbody", {}, D.compliance.cases.map(c => el("tr", {}, el("td", {}, money(c.exempt)), el("td", {}, money(c.lobbying)), el("td", {}, money(c.grassroots))))))));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Rules-as-code source (Catala, uncompiled draft): " + D.compliance.catala_source), el("pre", {}, D.catala)));
+})();
+
+// ---------- methods ----------
+(function () {
+  const s = document.getElementById("methods"), v = D.model.validation, o = D.ontology_validation, k = D.offshoot_validation;
+  const req = [
+    ["Ideological lineage graph with typed edges", "Implemented (seed-scale)", D.graph.nodes.length + " nodes, " + D.graph.edges.length + " edges, 6 edge types"],
+    ["Institutional conversion tracker", "Implemented (seed-scale)", "Each movement links to its institutional vehicle; forecast scores likelihood of conversion"],
+    ["Shock & catalyst layer, half-life vs institutionalization rate", "Partial", "Hawkes half-life and institutional share per lane; shocks hand-dated"],
+    ["Salience Velocity vs Institutional Readiness", "Implemented, synthetic inputs", "Attention series are placeholders; readiness is mean of analyst-coded funding, legal, state-house and elite scores"],
+    ["Lobbyist queries by state / lane", "Implemented", "Filters on the forecast tab"],
+    ["Source-grounded provenance, CIs, counter-hypotheses", "Partial", "Passage-level evidence on edges, bootstrap 90% CIs, LLM counter-hypotheses; many edges lack primary-source links"],
+    ["Variable temporal resolution", "Not implemented", "Needs real ingestion"],
+    ["Feature attribution per forecast", "Implemented", "Linear contribution on the Weibull log-scale"],
+    ["Legal guardrails (FEC/LDA)", "Stub", "501(h) calculator only; no private-individual data in the POC"],
+    ["Tier 2/3 data (990s, FEC, LDA, dockets, newspapers)", "Not implemented", "Replace analyst codings with real feature pipelines"],
+    ["Brier-calibrated scenarios", "Partial", "Leave-one-out Brier on the survival model; scenario pathway split not calibrated"],
+    ["NetLogo agent-based models / Catala", "Implemented (one model each)", "Rebellion port, bounded-confidence model, Catala draft"]];
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Requirements coverage"), el("table", {}, el("thead", {}, el("tr", {}, ["Requirement", "Status", "Note"].map(h => el("th", {}, h)))),
+    el("tbody", {}, req.map(r => el("tr", {}, el("td", {}, r[0]), el("td", { class: r[1].startsWith("Implemented") ? "pill-ok" : r[1] === "Not implemented" ? "pill-bad" : "pill-warn" }, r[1]), el("td", { class: "sm mut" }, r[2])))))));
+  s.append(el("div", { class: "grid two" },
+    el("div", { class: "panel" }, el("h3", {}, "Survival model validation"),
+      el("p", { class: "sm" }, `Weibull AFT, n=${v.n} historical movements (${v.events} institutionalized, ${v.censored} censored dead ends or ongoing). Shape k=${D.model.weibull_shape}. Leave-one-out Brier at ${v.horizon_years}-year horizon: ${v.brier} vs ${v.brier_climatology} for a constant base rate (skill ${v.brier_skill}).`),
+      el("table", {}, el("thead", {}, el("tr", {}, ["Predicted bin", "n", "Mean predicted", "Observed"].map(h => el("th", {}, h)))), el("tbody", {}, v.reliability.map(r => el("tr", {}, el("td", {}, r.bin), el("td", {}, r.n), el("td", {}, r.mean_pred), el("td", {}, r.observed)))))),
+    el("div", { class: "panel" }, el("h3", {}, "LLM stage validation (Amazon Bedrock: " + D.meta.llm_model + ")"),
+      el("ul", { class: "tight sm" },
+        el("li", {}, `Relation extraction: recovered ${o.recovered_by_llm} of ${o.curated_with_evidence} curated edges that have source passages (recall ${o.llm_recall_vs_curated}); precision against curated ${o.llm_precision_vs_curated}.`),
+        el("li", {}, `${o.pending_review} LLM-proposed edges not in the curated set are held as pending_review; decisions go in review/decisions.json and are applied on the next run.`),
+        el("li", {}, `${o.unresolved_or_invalid} extractions were dropped by entity resolution (unknown entity, invalid relation).`),
+        el("li", {}, `Offshoot classifier: ${pct(k.accuracy_vs_curated)} agreement with curated labels on ${k.historical_scored} historical movements (zero-shot, 4 classes).`),
+        el("li", {}, `LLM calls: ${D.meta.llm_stats.calls} live, ${D.meta.llm_stats.cache_hits} cached, ${D.meta.llm_stats.errors} errors.`)),
+      el("p", { class: "sm mut" }, "Curated edges are the reference but are themselves analyst-made, so precision and recall here measure agreement, not truth."))));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Known limitations of this POC"), el("ul", { class: "tight sm" },
+    el("li", {}, "Small training set (" + v.n + ") chosen from movements that are remembered; survivorship bias inflates institutionalization speed."),
+    el("li", {}, "All covariates are coded by hand. The 2026 scores for emerging movements are illustrative judgments, not facts about those groups."),
+    el("li", {}, "Network data are synthetic; attention series are synthetic; Hawkes fits are on 8-10 events."),
+    el("li", {}, "Pathway probabilities are a heuristic split of the survival probability."),
+    el("li", {}, "Counter-hypotheses are generated by an LLM and have not been fact-checked."))));
+})();
+
+(function () {
+  const [tab, arg] = (location.hash || "#overview").slice(1).split(":");
+  show(tab in Object.fromEntries(TABS) ? tab : "overview");
+  if (tab === "forecast" && arg && D.forecast.some(f => f.id === arg)) selectForecast(arg);
+})();
+</script>
+</body>
+</html>

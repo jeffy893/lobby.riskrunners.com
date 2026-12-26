@@ -1,0 +1,42 @@
+# Lobbying expenditure limits for a 501(h)-electing public charity (illustrative)
+
+> Status: UNCOMPILED DRAFT. Intended as the rules-as-code source for guardrail checks
+> in the dashboard. Verify against 26 U.S.C. 4911(c)(2) with counsel before relying on it.
+
+## Article 1: Nontaxable lobbying amount
+
+```catala
+declaration scope LobbyLimit:
+  input exempt_purpose_expenditures content money
+  internal tier1 content money
+  internal tier2 content money
+  internal tier3 content money
+  internal tier4 content money
+  output lobbying_nontaxable_amount content money
+  output grassroots_nontaxable_amount content money
+
+scope LobbyLimit:
+  definition tier1 equals
+    if exempt_purpose_expenditures >= $500,000 then $500,000
+    else exempt_purpose_expenditures
+  definition tier2 equals
+    if exempt_purpose_expenditures >= $1,000,000 then $500,000
+    else if exempt_purpose_expenditures > $500,000
+      then exempt_purpose_expenditures - $500,000
+    else $0
+  definition tier3 equals
+    if exempt_purpose_expenditures >= $1,500,000 then $500,000
+    else if exempt_purpose_expenditures > $1,000,000
+      then exempt_purpose_expenditures - $1,000,000
+    else $0
+  definition tier4 equals
+    if exempt_purpose_expenditures > $1,500,000
+    then exempt_purpose_expenditures - $1,500,000
+    else $0
+  definition lobbying_nontaxable_amount equals
+    if tier1 * 20% + tier2 * 15% + tier3 * 10% + tier4 * 5% > $1,000,000
+    then $1,000,000
+    else tier1 * 20% + tier2 * 15% + tier3 * 10% + tier4 * 5%
+  definition grassroots_nontaxable_amount equals
+    lobbying_nontaxable_amount * 25%
+```

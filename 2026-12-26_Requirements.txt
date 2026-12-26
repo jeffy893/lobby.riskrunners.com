@@ -1,0 +1,72 @@
+Building a predictive analytics tool for American ideological movements—from the Federalist/Anti-Federalist debates through the Civil War, Civil Rights, and modern polarization—is a fascinating **lineage-and-forecasting problem**, not just a sentiment dashboard. For a **lobbyist**, the real value isn't "what people are angry about today," it's **institutional crystallization**: which fringe ideas turn into NGOs, think tanks, litigation strategies, donor coalitions, regulatory demands, and 18–36 month legislative pressure.
+
+Below is a practical requirements-gathering spec you can use as a PRD (Product Requirements Document) draft, starting with the historical lineage you asked about.
+
+---
+
+## 1. Historical Backbone: What You're Actually Modeling
+
+To model "what turned into what," your schema needs **directed lineage edges** (schism, merger, co-optation, institutionalization, martyrdom/mythologization), not just a timeline.
+
+* **Founding Era (1780s–1800s):** *Federalist Papers* (centralized state, commercial republic, judicial review) vs. *Anti-Federalists* (agrarian localism, bill-of-rights skepticism of federal power) $\rightarrow$ early party factions $\rightarrow$ Jeffersonian Republicans / Jacksonian populism vs. Whigs.
+* **Sectional & Reconstruction Era (1850s–1890s):** Abolitionism & Free Soil vs. "States' Rights" / Lost Cause $\rightarrow$ post-war fraternal/civic societies, Jim Crow legal architecture, early labor/agrarian insurgencies.
+* **Progressive, Interwar & Cold War Eras (1900s–1960s):** Populism/Progressivism, New Deal coalitions, isolationism/America First, anti-communism, fundamentalist/charismatic revivals $\rightarrow$ permanent agencies, unions, think tanks, mass-media ministries.
+* **Rights, New Left & New Right (1960s–2000s):** Civil Rights & Black Power, anti-war/counterculture (including communes/cults as high-intensity offshoots), Goldwater/Reagan conservatism, evangelical mobilization $\rightarrow$ **501(c)(3)/(c)(4) ecosystems**, strategic litigation shops, PACs, talk radio.
+* **Networked & Post-Institutional Era (2010s–Present):** Tea Party, Occupy, #MeToo, BLM, populist nationalism, wellness/ conspiratorial syncretisms $\rightarrow$ decentralized advocacy networks, Substack/podcast ecosystems, state-level model legislation.
+
+---
+
+## 2. Product Requirements (PRD Draft)
+
+### Functional Requirements
+
+1. **Ideological Lineage Graph (Core Differentiator):** Track movements as nodes with typed edges (`spawned`, `absorbed`, `split_from`, `institutionalized_as`, `martyred_via`, `counter_mobilized`).
+2. **Institutional Conversion Tracker:** Map raw movements to tangible lobbying levers—NGOs, 501(c)(4)s, think tanks, lawfare groups, university centers, ballot-measure committees, and agency rulemaking comments.
+3. **Shock & Catalyst Layer:** Tag inflection points (elections, Supreme Court rulings, recessions, pandemics, assassinations/martyrdoms, cult/scandal blowback) and measure *half-life* vs. *institutionalization rate*.
+4. **Lobbyist Early-Warning & Coalition Simulator:**
+* Score **Salience Velocity** (attention growth) separately from **Institutional Readiness** (funding, legal talent, state-house presence).
+* Answer lobbyist queries like: *"Which micro-movements in states X/Y have the highest probability of becoming a federal bill or ESG/compliance demand in 24 months?"*
+
+
+5. **Source-Grounded Provenance & Bias Controls:** Every edge and forecast must link to primary artifacts and display confidence intervals + counter-hypotheses (lobbyists get burned by hallucinated certainty).
+
+### Non-Functional Requirements
+
+* **Variable Resolution (Temporal Density):** Sparse/archival resolution for 1787–1945; high-frequency (weekly/daily) ingestion from 1960s–present; near-real-time for current cycles.
+* **Explainability & Auditability:** Feature attribution for every forecast (e.g., "60% of predicted NGO formation weight comes from IRS filing velocity + donor overlap").
+* **Legal & Compliance Guardrails:** Strict adherence to FEC/LDA (Lobbying Disclosure Act) rules, defamation boundaries, no doxxing/surveillance of private individuals, clear distinction between public advocacy/extremism research and actionable threat intelligence.
+
+---
+
+## 3. How Much Information Do You Actually Need?
+
+You **do not** need "every word ever written in America" for v1. You need **stratified coverage** plus **dense institutional records**:
+
+* **Tier 1 — Spine & Calibration (1787–Present):** ~5,000–25,000 curated canonical documents/events (Federalist/Anti-Federalist essays, party platforms, landmark rulings, major protests, schisms) to anchor the ontology.
+* **Tier 2 — Institutional Ground Truth (Heavy post-1950s):** IRS Exempt Organizations filings (990s), FEC/state campaign finance, lobbying disclosures (LDA), court dockets, think-tank funding, congressional hearings.
+* **Tier 3 — Discourse & Diffusion (Dense post-1990s, sampled earlier):** Historical newspapers/periodicals, congressional record, cable/radio transcripts, archives, social/forum/podcast metadata.
+* **Minimum Viable Corpus for a Pilot:** Pick **2–3 vertical lanes** (e.g., *Energy/Climate*, *Tech/AI Governance*, *Healthcare/Bioethics*) over 30–70 years rather than all of American history at once.
+
+---
+
+## 4. Modeling Architecture: How to Predict What Turns Into What
+
+A single LLM prompt won't do reliable forecasting. Use a **three-stage hybrid pipeline**:
+
+1. **Ontology & Entity Resolution (LLM + Human-in-the-Loop):** Extract movement claims, key actors, schisms, and organizational handoffs into a versioned knowledge graph. Include a **Mutation/Offshoot Classifier** to separate *institutionalized NGOs*, *electoral factions*, *single-issue litigation*, and *high-control/cultic dead-ends* (which often burn bright and fracture rather than lobby effectively).
+2. **Temporal Graph & Survival Models (Statistical / ML Core):**
+*  Hawkes / Point Processes: Model contagion and counter-mobilization (action $\rightarrow$ backlash $\rightarrow$ copycat framing).
+* **Survival / Hazard Models:** Predict *time-to-institutionalization* (e.g., probability a protest meme incorporates as a 501(c)(3) or files an amicus brief within 24 months).
+* **Bipartite Network Projection:** Track overlapping boards, funders, lawyers, and staffers—historically one of the strongest predictors of durable political power.
+
+
+3. **Scenario Forecasting (Constrained Ensembles):** Output **base/bull/bear pathways** (e.g., *Co-opted by incumbents*, *Litigation-led*, *Fractures into sectarianism*, *Federalizes via states*), calibrated with Brier scores so lobbyists can price risk.
+
+---
+
+## 5. Commercializing for Lobbyists (Buyer Fit)
+
+Lobbyists rarely buy "history buffs' graphs"; they buy **client defense, coalition mapping, and bill/rule foresight**:
+
+* **Sellable wedge:** *Pre-Coalition Intelligence*—identifying which emerging activist frames will force a client into defensive PR, FTC/EPA/SEC comment letters, or state-level preemption battles 12–36 months out.
+* **Key KPIs in the UI:** *Institutionalization Probability*, *Cross-Party/Donor Bridge Score*, *Counter-Movement Volatility*, and *Precedent Analogues* (e.g., "tracks closest to how X evolved after Y").

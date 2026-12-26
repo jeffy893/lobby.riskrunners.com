@@ -1,0 +1,28 @@
+Copyright (c) 2026 Jefferson Richards. All rights reserved.
+
+PROPRIETARY AND CONFIDENTIAL
+
+This repository and its contents, including source code, data, models,
+documentation, generated outputs and images (the "Software"), are the
+exclusive property of the copyright holder and are made available only to
+persons the copyright holder has expressly authorized in writing.
+
+No license or other right is granted, by implication, estoppel or otherwise,
+except as stated in a separate written agreement signed by the copyright
+holder. Without that written permission, you may not use, copy, modify,
+merge, publish, distribute, sublicense, sell, host, disclose, ormerge, publish, distribute, sublicense, sell, host, disclose, ormerge, publish, distribute, sublicense, sell, host, disclose, ormerge, publish, distribute, sublicense, sell, host, disclose, ormerge, publish, distribute, sublicense, sell, host, disclose, ormerge, publish, dist, Wmerge, publish, distribute, subliESmerge, pubED, INCLUDING BUT NOTmerge, publish, dARRmerge, publish, distribute, sublicense, sell, host, discloE Amerge, publish, distributeEVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER COPYRIGHT ICOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER COPYRIGHT HOLnder their own
+licenses. The Rebellion model implementation is an indlicenses. The Rebellion model implementation is an indlicenses. The Rebe samelicenses. The Rebellion model implementation is an indlicenses. The Rebotlicenses. The Rebellion model implementation is an indlicenses. The Rerom the seed data and are illustrative.
+
+**Overview** — headline KPIs, caveats and the top-ranked movements.
+![Overview](docs/screenshots/01-overview.png)
+
+**Early-warning forecast** — filterable by lane, state and lean; a selected movement shows feature attribution, base/bull/bear pathways, counter-hypotheses and precedent analogues.
+![Forecast detail](docs/screenshots/02-forecast-detail.png)
+
+**Lineage graph** — typed edges over time; dashed edges are LLM-proposed and await human review.
+![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graphnde![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![Lineage graphnde![Lineage graph](docs/screenshots![Lineage graph](docs/screenen do![Lineage graph](docs/screenshots![Lineage graph](docs/screenshots![n ![Lineage graph](docs/screenshots![Lineoverride the location with `MINUTEPEN_DIR`).
+
+## License
+
+Proprietary, all rights reserved. See `LICENSE`.
