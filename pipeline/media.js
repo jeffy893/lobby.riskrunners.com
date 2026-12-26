@@ -6,15 +6,15 @@
 (function () {
   'use strict';
   var M = {
-    "video": "Lobby_RiskRunners_Video.mp4",
-    "videoTitle": "Lobby Intelligence: the four webs, explained",
-    "audio": "Lobby_RiskRunners_Podcast.m4a",
-    "audioSeconds": 0,
-    "audioLength": "",
-    "audioTitle": "Lobby Intelligence: the podcast",
-    "slides": "Lobby_RiskRunners_Slides.pdf",
-    "slideCount": 0,
-    "slidesTitle": "Lobby Intelligence: slide deck"
+    "video": "Lobby_Intelligence__The_Risk_Runners.mp4",
+    "videoTitle": "Lobby Intelligence: The Risk Runners",
+    "audio": "The_Algorithm_That_Predicts_Geopolitical_Chaos.m4a",
+    "audioSeconds": 945,
+    "audioLength": "15:45",
+    "audioTitle": "The Algorithm That Predicts Geopolitical Chaos",
+    "slides": "RiskRunners_Lobby_Intelligence.pdf",
+    "slideCount": 12,
+    "slidesTitle": "Risk Runners Lobby Intelligence: slide deck"
   };
   var have = { video: false, audio: false, slides: false, pdf: false };
   var KEY = 'rr-media-seen';
@@ -340,7 +340,8 @@
     if (t) show(t);
   });
   panel.querySelector('.rr-x').addEventListener('click', function () { if (isFull()) exitFull(); else set(false, true); });
-  tab.addEventListener('click', function () { set(true, true); });
+  var userOpened = false;
+  tab.addEventListener('click', function () { userOpened = true; set(true, true); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (isFull()) exitFull();
@@ -372,7 +373,7 @@
   show('video');
   // First entry in a visit with media available: open, then collapse on its own unless the visitor is using it.
   Promise.all(checks).then(function () {
-    if (!(have.video || have.audio || have.slides)) return;
+    if (!(have.video || have.audio || have.slides) || userOpened) return;
     var seen = false;
     try { seen = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1'); } catch (e) {}
     if (seen) return;
