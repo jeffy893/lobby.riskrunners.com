@@ -76,6 +76,37 @@ code,pre{background:#0c111b;border-radius:5px;padding:1px 5px;font-size:12px}
 pre{padding:10px;overflow:auto;max-height:340px}
 canvas{background:#0c111b;border:1px solid var(--line);border-radius:6px;width:100%}
 a{color:var(--acc)}a:visited{color:#8fc3ff}
+/* ---------- mobile: wide tables scroll sideways with the first column frozen (same pattern as health.riskrunners.com) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tscroll table{margin:0;min-width:520px}
+.tscroll th:first-child,.tscroll td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line),4px 0 6px -4px rgba(0,0,0,.6)}
+.tscroll th:first-child{z-index:2}
+.tscroll tr.row:hover td:first-child{background:var(--panel2)}
+.tscroll tr.sel td:first-child{background:#1f3350}
+.panel .panel .tscroll td:first-child,.panel .panel .tscroll th:first-child{background:#121a2b}
+.grid>*{min-width:0}
+select{max-width:100%}
+pre{max-width:100%}
+.rule{overflow-x:auto}
+@media(max-width:640px){
+  body{font-size:13.5px}
+  .ctl{flex-wrap:wrap}
+  .ctl input[type=range]{max-width:100%}
+  header{padding:10px 12px}header h1{font-size:16px}header .sub{font-size:11px}
+  main{padding:12px 10px}
+  .panel{padding:10px}
+  .banner{font-size:12px;padding:8px 10px}
+  nav button{padding:10px 10px;font-size:12.5px}
+  .cards{grid-template-columns:1fr 1fr}.card .v{font-size:20px}
+  .tscroll th:first-child,.tscroll td:first-child{max-width:38vw;min-width:96px;overflow-wrap:anywhere}
+  table{font-size:12px}th,td{padding:6px 7px}
+  input,select,textarea{font-size:16px}
+  .rk{display:block;min-width:0}
+  .webs-grid{grid-template-columns:1fr!important}
+  .facts-cols{columns:1!important}
+  .footer-links{flex-direction:column;align-items:stretch;gap:10px}
+}
 .webscroll{overflow:auto;max-height:1000px;border:1px solid var(--line);border-radius:8px;background:#0c111b}
 .at{display:inline-block;padding:0 5px;margin:1px 0;border-radius:4px;font:11.5px ui-monospace,Menlo,monospace}
 .at.t{background:#173d2b;color:#8ee3b5}.at.f{background:#3a1d1d;color:#f3a3a3}.at.click{cursor:pointer;outline:1px dashed #556}
@@ -917,7 +948,7 @@ function buildWebs() {
   s.append(scroller);
   const side = el("div", { class: "panel list", style: "max-height:760px;overflow:auto" });
   const info = el("div", { class: "panel" }, el("span", { class: "mut" }, "Select a node."));
-  s.append(el("div", { class: "grid", style: "grid-template-columns:1fr 320px;gap:14px;margin-top:14px" }, info, side));
+  s.append(el("div", { class: "grid webs-grid", style: "grid-template-columns:1fr 320px;gap:14px;margin-top:14px" }, info, side));
   let drag = null;
   scroller.addEventListener("mousedown", ev => drag = { x: ev.clientX, y: ev.clientY, l: scroller.scrollLeft, t: scroller.scrollTop });
   addEventListener("mouseup", () => drag = null);
@@ -988,7 +1019,7 @@ const catalaText = n => n.catala.replace(/```(catala)?\n?/g, "").trim();
   const s = document.getElementById("engine");
   let year = 1964, contested = true, propagate = false, overrides = {}, picked = "civilrights";
   const yr = el("input", { type: "range", min: LG.start, max: 2026, step: 1, value: year, style: "width:420px" }), ylab = el("b", {});
-  const pick = el("select", { style: "max-width:420px" }, LG.webs.map(w => el("optgroup", { label: w.label }, LG.nodes.filter(n => n.web === w.id).sort((a, b) => a.year - b.year).map(n => el("option", { value: n.id }, Math.floor(n.year) + "  " + n.name)))));
+  const pick = el("select", { style: "max-width:min(420px,100%);width:100%" }, LG.webs.map(w => el("optgroup", { label: w.label }, LG.nodes.filter(n => n.web === w.id).sort((a, b) => a.year - b.year).map(n => el("option", { value: n.id }, Math.floor(n.year) + "  " + n.name)))));
   pick.value = picked;
   const left = el("div"), right = el("div"), facts = el("div");
   const q = el("input", { type: "text", placeholder: "filter facts", style: "width:220px" });
@@ -1040,7 +1071,7 @@ const catalaText = n => n.catala.replace(/```(catala)?\n?/g, "").trim();
       const list = LG.atoms.filter(a => a.group === g && (!f || a.id.includes(f) || a.desc.toLowerCase().includes(f)));
       if (!list.length) return null;
       return el("details", f ? { open: "open" } : {}, el("summary", { class: "sm" }, el("b", {}, (g === "claim" ? "Claims asserted by nodes" : g === "initial" ? "True in 1770" : "Facts set by " + WEB_LAB[g]) + " (" + list.length + ")")),
-        el("div", { style: "columns:3;font-size:12px" }, list.map(a => el("label", { style: "display:block;" + (a.id in overrides ? "outline:1px dashed var(--warn);" : "") },
+        el("div", { class: "facts-cols", style: "columns:3;font-size:12px" }, list.map(a => el("label", { style: "display:block;" + (a.id in overrides ? "outline:1px dashed var(--warn);" : "") },
           el("input", Object.assign({ type: "checkbox", onchange: () => flip(a.id) }, env[a.id] ? { checked: "checked" } : {})), " ", a.desc))));
     }));
   }
@@ -1275,6 +1306,14 @@ function meter(used, limit) {
   const [tab, arg] = (location.hash || "#overview").slice(1).split(":");
   show(tab in Object.fromEntries(TABS) ? tab : "overview");
   if (tab === "forecast" && arg && D.forecast.some(f => f.id === arg)) selectForecast(arg);
+  // mobile: wrap every table in a horizontally scrollable box (first column frozen by CSS), now and as views redraw
+  const wrapTables = root => root.querySelectorAll("table").forEach(t => {
+    if (t.parentElement && t.parentElement.classList.contains("tscroll")) return;
+    const d = document.createElement("div"); d.className = "tscroll"; t.parentNode.insertBefore(d, t); d.appendChild(t);
+  });
+  const mainEl = document.querySelector("main");
+  wrapTables(mainEl);
+  new MutationObserver(() => wrapTables(mainEl)).observe(mainEl, { childList: true, subtree: true });
   // a #tab link would otherwise scroll to the section and hide the header and tabs
   if (!arg) addEventListener("load", () => scrollTo(0, 0));
 })();
