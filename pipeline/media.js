@@ -363,26 +363,30 @@
     var u = 'media/slides/' + (n < 9 ? '0' : '') + (n + 1) + '.jpg';
     return probe(u).then(function (ok) { return ok && n < 99 ? countSlides(n + 1) : n; });
   }
+  // All checks run in parallel and never delay the panel. With a known slide count only slide 1 is checked.
   var checks = [
     probe(enc(M.video)).then(function (ok) { have.video = ok; if (ok) reveal('video'); }),
     probe(enc(M.audio)).then(function (ok) { have.audio = ok; if (ok) reveal('audio'); }),
-    countSlides(0).then(function (n) { M.slideCount = n; have.slides = n > 0; if (n) reveal('slides'); }),
+    (M.slideCount ? probe(src(0)).then(function (ok) { return ok ? M.slideCount : 0; }) : countSlides(0))
+      .then(function (n) { M.slideCount = n; have.slides = n > 0; if (n) reveal('slides'); }),
     probe(enc(M.slides)).then(function (ok) { have.pdf = ok; panel.querySelector('.rr-pdf').hidden = !ok; })
   ];
-  set(false, false);
   show('video');
-  // First entry in a visit with media available: open, then collapse on its own unless the visitor is using it.
-  Promise.all(checks).then(function () {
-    if (!(have.video || have.audio || have.slides) || userOpened) return;
-    var seen = false;
-    try { seen = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    if (seen) return;
-    show(have.video ? 'video' : have.audio ? 'audio' : 'slides');
-    set(true, false);
+  // Entering the site: open at once for 3 seconds, then collapse to the "Media" tab unless the visitor is
+  // engaging with it (pointer or keyboard focus inside the panel, or something playing). Once per visit,
+  // like arbiter.riskrunners.com: reloading in the same browser tab starts collapsed.
+  var seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  set(!seen, false);
+  if (!seen) {
     var used = false;
     var touch = function () { used = true; clearTimeout(idle); };
     panel.addEventListener('pointerdown', touch);
     panel.addEventListener('focusin', touch);
     idle = setTimeout(function () { if (!used && !playing()) set(false, false); }, 3000);
+  }
+  // nothing to show at all: do not leave an empty panel open
+  Promise.all(checks).then(function () {
+    if (!(have.video || have.audio || have.slides) && !userOpened && panel.getAttribute('data-open') === 'true') set(false, false);
   });
 })();
