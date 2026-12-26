@@ -95,6 +95,21 @@ H = [
      "Post-Snowden consumer-data privacy advocacy that used a California ballot initiative threat."),
     ("antiesg", "Anti-ESG backlash", 2021, 2021.5, 2021.5, "Texas SB 13 / state model bills", "electoral_faction", .7, .6, .8, 0, .6,
      "State-level pushback against investment and corporate policies tied to environmental and social criteria."),
+    # --- Ethnic and identity advocacy precedents (added for hypothesis H1) ---
+    ("jewdef", "Jewish communal defense organizing", 1903, 1906, 1906, "American Jewish Committee (1906) / ADL (1913)", "institutionalized_ngo", .6, .6, .8, 0, .7,
+     "Organizing by Jewish communal leaders after anti-Jewish violence abroad and discrimination at home."),
+    ("mexam", "Mexican-American civic organizing", 1921, 1929, 1929, "LULAC", "institutionalized_ngo", .3, .4, .4, 0, .4,
+     "Mexican-American mutual-aid and civic groups in Texas organizing against segregation and exclusion."),
+    ("chicano", "Chicano movement", 1965, 1968, 1968, "MALDEF", "single_issue_litigation", .7, .8, .6, .05, .6,
+     "Mexican-American student, farmworker and civil rights activism, followed by foundation-funded litigation."),
+    ("jacl", "Nisei civic organizing", 1923, 1929, 1929, "Japanese American Citizens League", "institutionalized_ngo", .3, .3, .4, 0, .4,
+     "Second-generation Japanese-American civic groups on the West Coast."),
+    ("massres", "Massive Resistance (segregationist)", 1954.4, 1954.6, 1954.6, "Citizens' Councils", "electoral_faction", .6, .5, .85, .1, .95,
+     "Southern white segregationist reaction to Brown v. Board of Education, sponsored by local business and political elites."),
+    ("whiterts", "White-rights organizing (1980s-90s)", 1980, None, 2026, "", "institutionalized_ngo", .15, .1, .05, .3, .3,
+     "Groups styled as white civil-rights organizations, founded by figures from segregationist and Klan circles. They stayed marginal and gained no mainstream access."),
+    ("colorblind", "Anti-affirmative-action legal movement", 1978, 1989, 1989, "Center for Individual Rights", "single_issue_litigation", .6, .9, .7, 0, .5,
+     "Litigation challenging race-conscious admissions and hiring, framed as colorblind equal protection."),
 ]
 
 SHOCKS = [
@@ -138,6 +153,12 @@ EDGES = [
     ("blm", "martyred_via", "floyd2020", .8, ["p21"]),
     ("netneut", "spawned", "repair", .4, ["p22"]),
     ("netneut", "spawned", "privacy", .5, ["p22"]),
+    ("massres", "counter_mobilized", "naacp", .85, ["p23"]),
+    ("lostcause", "spawned", "massres", .5, ["p23"]),
+    ("massres", "spawned", "whiterts", .5, ["p24"]),
+    ("colorblind", "counter_mobilized", "civilrights", .55, ["p24"]),
+    ("chicano", "split_from", "mexam", .5, ["p25"]),
+    ("civilrights", "spawned", "chicano", .55, ["p25"]),
 ]
 
 # Short source-grounding passages (analyst paraphrases; each cites a primary artifact to link in a real build)
@@ -164,6 +185,10 @@ PASSAGES = [
     ("p20", "Rachel Carson's Silent Spring (1962) helped spark the Modern environmental movement, producing Earth Day and the EPA in 1970 and NRDC. Environmentalism later spawned the Climate youth activism of Sunrise (2017) and the Green New Deal resolution in 2019. The Anti-ESG backlash counter-mobilized against that agenda.", "Silent Spring 1962; H.Res.109 (2019)"),
     ("p21", "The Tea Party (2009) drew on the Libertarian movement of Ron Paul. Occupy Wall Street (2011) counter-mobilized against the Tea Party's politics and helped spawn Black Lives Matter (2013). The 2020 murder of George Floyd became a martyrdom event for Black Lives Matter.", "Occupy declaration 2011; BLM Global Network Foundation"),
     ("p22", "The Net neutrality coalition won the 2015 FCC Open Internet Order. Digital-rights networks around Net neutrality helped spawn early Right to repair advocacy and the Digital privacy movement, which led to the California Consumer Privacy Act of 2018.", "FCC Open Internet Order 2015; CCPA 2018"),
+    ("p23", "After Brown v. Board of Education (1954), Massive Resistance (segregationist) organized the Citizens' Councils in July 1954 to counter the NAACP. Its rhetoric drew on the Lost Cause.", "Citizens' Council founding, Indianola MS 1954"),
+    ("p24", "White-rights organizing (1980s-90s) produced groups that styled themselves as white civil-rights organizations and grew out of Massive Resistance networks, but they stayed marginal. Separately, the Anti-affirmative-action legal movement counter-mobilized against Civil Rights Movement remedies such as affirmative action. It created the Center for Individual Rights in 1989, and later litigation vehicles won Students for Fair Admissions v. Harvard (2023).", "SFFA v. Harvard, 600 U.S. 181 (2023)"),
+    ("p25", "Mexican-American civic organizing created LULAC in 1929. The Chicano movement of the late 1960s, inspired by the Civil Rights Movement, split from LULAC's assimilationist approach and created MALDEF in 1968.", "LULAC constitution 1929; MALDEF incorporation 1968"),
+    ("p26", "Jewish communal defense organizing created the American Jewish Committee in 1906 and the Anti-Defamation League in 1913. Nisei civic organizing created the Japanese American Citizens League in 1929.", "AJC charter 1906; JACL founding 1929"),
 ]
 
 # Emerging micro-movements (pilot lanes). All covariates are ILLUSTRATIVE analyst codings, not measurements.
@@ -203,6 +228,12 @@ E = [
      "Legal and legislative efforts over the status of embryos and fertility treatment."),
     ("e_wellness", "Wellness-conspiratorial syncretist communities", "Healthcare/Bioethics", ["CA", "TX"], "B", .2, .1, .1, .1, .8, .4, .7,
      "Online communities mixing alternative health, spirituality and conspiracy narratives around charismatic figures."),
+    ("e_whiteid", "Explicit white-identity advocacy organization (H1)", "Civil Rights/Identity", ["US"], "R", .25, .3, .2, .15, .3, .7, .4,
+     "A new national organization explicitly advocating for white Americans as a group, modeled on the NAACP, ADL or LULAC."),
+    ("e_antidei", "Anti-DEI / colorblind civil-rights litigation", "Civil Rights/Identity", ["US"], "R", .7, .9, .7, .7, 0, .8, .5,
+     "Litigation and agency complaints challenging race-conscious programs on behalf of majority-group plaintiffs, framed as colorblind equal protection."),
+    ("e_euroeth", "European-heritage ethnic coalition advocacy", "Civil Rights/Identity", ["NY", "PA", "IL"], "B", .3, .3, .4, .4, 0, .3, .1,
+     "Italian-, Irish- and Polish-American heritage groups coordinating on anti-defamation and representation issues."),
 ]
 
 # Dated events per lane for Hawkes fitting. (decimal year, label, institutional?)  institutional = law/rule/ruling/agreement
@@ -224,4 +255,10 @@ LANE_EVENTS = {
         (2020.20, "COVID-19 emergency declared (Mar 2020)", 0), (2020.84, "Oregon Measure 109 (Nov 2020)", 1),
         (2021.69, "Federal vaccine mandates announced (Sep 2021)", 1), (2022.48, "Dobbs v. Jackson (Jun 2022)", 1),
         (2022.85, "Colorado Prop 122 (Nov 2022)", 1), (2023.85, "Ohio Issue 1 (Nov 2023)", 1)],
+    "Civil Rights/Identity": [
+        (2013.48, "Shelby County v. Holder (Jun 2013)", 1), (2014.61, "Ferguson protests (Aug 2014)", 0),
+        (2017.61, "Charlottesville rally (Aug 2017)", 0), (2020.40, "George Floyd protests (May 2020)", 0),
+        (2021.45, "State bills restricting race-related curricula (2021)", 1), (2023.49, "SFFA v. Harvard (Jun 2023)", 1),
+        (2025.06, "Executive order ending federal DEI programs (Jan 2025)", 1),
+        (2025.43, "Ames v. Ohio Dept. of Youth Services (Jun 2025)", 1)],
 }

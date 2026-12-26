@@ -67,12 +67,14 @@ canvas{background:#0c111b;border:1px solid var(--line);border-radius:6px;width:1
 <main>
 <section id="overview"></section>
 <section id="forecast"></section>
+<section id="hyp"></section>
 <section id="lin"></section>
 <section id="shocks"></section>
 <section id="sims"></section>
 <section id="compliance"></section>
 <section id="methods"></section>
 </main>
+<!--__FOOTER__-->
 <div class="tip" id="tip"></div>
 <script>
 const D = /*__DATA__*/null;
@@ -110,7 +112,7 @@ const REL_COL = { spawned: "#5ab0ff", absorbed: "#4cc38a", split_from: "#f0b34a"
 const PATH_COL = ["#5ab0ff", "#b58bff", "#ef6a6a", "#4cc38a"];
 
 // ---------- tabs ----------
-const TABS = [["overview", "Overview"], ["forecast", "Early-Warning Forecasts"], ["lin", "Lineage Graph"], ["shocks", "Shocks & Contagion"], ["sims", "Simulators"], ["compliance", "Compliance Guardrails"], ["methods", "Methods & Validation"]];
+const TABS = [["overview", "Overview"], ["forecast", "Early-Warning Forecasts"], ["hyp", "Hypotheses"], ["lin", "Lineage Graph"], ["shocks", "Shocks & Contagion"], ["sims", "Simulators"], ["compliance", "Compliance Guardrails"], ["methods", "Methods & Validation"]];
 const nav = document.getElementById("nav");
 TABS.forEach(([id, label], i) => nav.append(el("button", { class: i ? "" : "on", "data-t": id, onclick: () => show(id) }, label)));
 function show(id) {
@@ -130,7 +132,7 @@ document.getElementById("gen").textContent = "Generated " + D.meta.generated + "
     "This is a one-shot proof of concept on a small curated seed dataset. Covariates for historical and emerging movements are analyst codings, not measurements. Board/funder links are synthetic. Probabilities describe the model's behavior on this seed data. They are not forecasts to price risk with, and they carry survivor bias (only movements notable enough to be remembered are in the training set, so time-to-institutionalization is biased short). Names refer to public movements and issue areas only; no private individuals are modeled."));
   s.append(el("div", { class: "grid cards", style: "margin-bottom:14px" },
     card("Lineage graph", D.graph.nodes.length + " nodes", D.graph.edges.length + " typed edges"),
-    card("Emerging movements scored", D.forecast.length, "3 pilot lanes"),
+    card("Emerging movements scored", D.forecast.length, new Set(D.forecast.map(f => f.lane)).size + " pilot lanes"),
     card("Top 24-mo institutionalization", pct(F[0].p24), F[0].name),
     card("Survival model Brier skill", v.brier_skill, "LOO, 5-yr horizon; 0 = no better than base rate"),
     card("LLM edge recovery", pct(D.ontology_validation.llm_recall_vs_curated), D.ontology_validation.recovered_by_llm + " of " + D.ontology_validation.curated_with_evidence + " sourced curated edges"),
@@ -144,7 +146,7 @@ document.getElementById("gen").textContent = "Generated " + D.meta.generated + "
     el("li", {}, "Ontology stage: an Amazon Bedrock model extracts typed lineage edges from source passages; entity resolution and a human review queue gate what enters the graph."),
     el("li", {}, "Statistical core: Weibull survival model (time-to-institutionalization), Hawkes processes per lane (backlash and copycat contagion), bipartite network projection (bridge score)."),
     el("li", {}, "Scenario layer: base/bull/bear with four named pathways; a port of NetLogo's Rebellion model plus a live bounded-confidence opinion model."),
-    el("li", {}, "Guardrail: the 501(h) lobbying limit as a rules-as-code calculator (Catala source included, uncompiled)."))));
+    el("li", {}, "Guardrail: the 501(h) lobbying limit as a rules-as-code calculator (full 501(h) test; Catala source compiled and conformance-tested), plus a regime map for each forecast."))));
 })();
 function card(k, v, n) { return el("div", { class: "card" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "n" }, n)); }
 function pbar(f) {
@@ -211,7 +213,9 @@ function selectForecast(id) {
         el("h3", { style: "margin-top:12px" }, "Provenance"), el("div", { class: "sm mut" }, "Inputs: analyst-coded (pilot). Model: Weibull AFT fitted on " + D.model.validation.n + " historical movements. Attention series: synthetic placeholder pending real ingestion.")),
       el("div", {}, el("h3", {}, "Scenario pathways"), sc, el("div", { class: "legend sm" }, legend),
         el("p", { class: "sm mut" }, "Bull/bear shift funding by \u00B10.15 and shock exposure by \u00B10.2. Pathway split is a transparent heuristic, not fitted."),
-        el("h3", { style: "margin-top:12px" }, "Network (synthetic)"), el("div", { class: "sm" }, "Bridge score " + f.bridge_score + "; shared actor-cluster links " + f.network.shared_actor_links + "; closest movements: " + f.network.top_neighbors.map(n => (D.forecast.find(x => x.id === n) || { name: n }).name).join("; "))),
+        el("h3", { style: "margin-top:12px" }, "Network (synthetic)"), el("div", { class: "sm" }, "Bridge score " + f.bridge_score + "; shared actor-cluster links " + f.network.shared_actor_links + "; closest movements: " + f.network.top_neighbors.map(n => (D.forecast.find(x => x.id === n) || { name: n }).name).join("; ")),
+        el("h3", { style: "margin-top:12px" }, "Compliance exposure if it institutionalizes as: " + kindLabel(f.predicted_form)),
+        el("ul", { class: "tight sm" }, (D.compliance.regimes[f.predicted_form] || []).map(r => el("li", {}, el("b", {}, r[0]), ": " + r[1])))),
       el("div", {}, el("h3", {}, "Counter-hypotheses (LLM-generated, unverified)"), el("ul", { class: "tight" }, f.counter_hypotheses.map(c => el("li", {}, c))),
         el("h3", { style: "margin-top:12px" }, "Precedent analogues (nearest historical movements by coded features)"),
         el("table", {}, el("tbody", {}, f.precedents.map(p => el("tr", {}, el("td", { class: "sm" }, p.name), el("td", { class: "sm mut" }, p.vehicle), el("td", { class: "sm" }, p.years_to_outcome + " yrs")))))))));
@@ -362,19 +366,120 @@ function buildLineage() {
 })();
 
 // ---------- compliance ----------
+// JS mirror of pipeline/compliance.py (itself checked against rules/lobbying_limits.catala_en)
+const r2 = x => Math.round((x + 1e-9) * 100) / 100;
+function nontax(e) { e = Math.max(0, e); let left = e, tot = 0; for (const [sz, r] of [[5e5, .2], [5e5, .15], [5e5, .1], [Infinity, .05]]) { const t = Math.min(left, sz); tot += t * r; left -= t; if (left <= 0) break; } const lob = r2(Math.min(tot, 1e6)); return [lob, r2(lob * .25)]; }
+function lobbyLimit(e, d, g) { const [ln, gn] = nontax(e), tot = r2(d + g), lx = r2(Math.max(0, tot - ln)), gx = r2(Math.max(0, g - gn)), ex = Math.max(lx, gx); return { total_lobbying: tot, lobbying_nontaxable_amount: ln, grassroots_nontaxable_amount: gn, lobbying_excess: lx, grassroots_excess: gx, excess_lobbying_expenditures: ex, excise_tax: r2(ex * .25) }; }
+function ceilingTest(tl, tln, tg, tgn) { const lc = r2(tln * 1.5), gc = r2(tgn * 1.5); return { lobbying_ceiling: lc, grassroots_ceiling: gc, lobbying_ceiling_exceeded: tl > lc, grassroots_ceiling_exceeded: tg > gc, exemption_at_risk: tl > lc || tg > gc }; }
+const usd = v => "$" + Math.round(v).toLocaleString();
+function meter(used, limit) {
+  const f = limit > 0 ? used / limit : (used > 0 ? 2 : 0), col = f > 1 ? "var(--bad)" : f > .8 ? "var(--warn)" : "var(--ok)";
+  return el("div", { style: "display:flex;align-items:center;gap:8px" }, el("div", { class: "bar", style: "width:220px" }, el("div", { class: "ci", style: `left:0;width:${Math.min(100, f * 100)}%;background:${col}` })), el("span", { class: "sm" }, Math.round(f * 100) + "% of limit"));
+}
 (function () {
   const s = document.getElementById("compliance");
-  function lim(e) { e = Math.max(0, e); let left = e, tot = 0; for (const [sz, r] of [[5e5, .2], [5e5, .15], [5e5, .1], [Infinity, .05]]) { const t = Math.min(left, sz); tot += t * r; left -= t; if (left <= 0) break; } tot = Math.min(tot, 1e6); return { lobbying: tot, grassroots: tot * .25 }; }
-  const money = v => "$" + Math.round(v).toLocaleString();
-  const inp = el("input", { type: "number", value: 2000000, min: 0, step: 10000 }), out = el("div", { class: "card", style: "max-width:420px" });
-  const calc = () => { const r = lim(+inp.value); out.replaceChildren(el("div", { class: "k" }, "Nontaxable lobbying limit"), el("div", { class: "v" }, money(r.lobbying)), el("div", { class: "n" }, "of which grassroots: " + money(r.grassroots))); };
-  inp.addEventListener("input", calc); calc();
-  const agree = D.compliance.cases.every(c => Math.abs(lim(c.exempt).lobbying - c.lobbying) < 0.01 && Math.abs(lim(c.exempt).grassroots - c.grassroots) < 0.01);
-  s.append(el("div", { class: "banner" }, "Illustrative guardrail, not legal advice. Applies to public charities that made the 501(h) election. Statutory thresholds must be verified by counsel. FEC and LDA registration rules are NOT implemented in this POC."));
-  s.append(el("div", { class: "panel" }, el("h3", {}, "501(h) lobbying expenditure limit (26 U.S.C. 4911(c)(2))"), el("div", { class: "ctl" }, "Exempt-purpose expenditures: ", inp), out,
-    el("p", { class: "sm" }, "Python \u2194 JavaScript implementations agree on all test cases: ", el("b", { class: agree ? "pill-ok" : "pill-bad" }, agree ? "yes" : "NO")),
-    el("table", {}, el("thead", {}, el("tr", {}, ["Exempt expenditures", "Lobbying limit", "Grassroots limit"].map(h => el("th", {}, h)))), el("tbody", {}, D.compliance.cases.map(c => el("tr", {}, el("td", {}, money(c.exempt)), el("td", {}, money(c.lobbying)), el("td", {}, money(c.grassroots))))))));
-  s.append(el("div", { class: "panel" }, el("h3", {}, "Rules-as-code source (Catala, uncompiled draft): " + D.compliance.catala_source), el("pre", {}, D.catala)));
+  s.append(el("div", { class: "banner" }, "Research encoding by a non-lawyer, not legal advice. The 501(h) rules apply only to public charities that filed the 501(h) election. LDA registration thresholds and FEC contribution limits are inflation-adjusted, so they are named here but not hardcoded; pull current values from House/Senate and FEC guidance."));
+
+  // one-year check
+  const num = (v, st) => el("input", { type: "number", value: v, min: 0, step: st || 10000, style: "width:150px" });
+  const ie = num(2000000), id = num(250000, 5000), ig = num(80000, 5000), out1 = el("div");
+  function calc1() {
+    const r = lobbyLimit(+ie.value, +id.value, +ig.value);
+    out1.replaceChildren(el("div", { class: "grid cards", style: "margin:10px 0" },
+      card("Lobbying nontaxable amount", usd(r.lobbying_nontaxable_amount), "4911(c)(2) sliding scale, $1M cap"),
+      card("Grassroots nontaxable amount", usd(r.grassroots_nontaxable_amount), "25% of the lobbying amount"),
+      card("Excess lobbying expenditures", usd(r.excess_lobbying_expenditures), "greater of the two excesses"),
+      card("Excise tax (25%)", usd(r.excise_tax), r.excise_tax > 0 ? "owed for this year" : "none owed")),
+      el("table", {}, el("tbody", {},
+        el("tr", {}, el("td", {}, "Total lobbying (direct + grassroots) " + usd(r.total_lobbying)), el("td", {}, meter(r.total_lobbying, r.lobbying_nontaxable_amount))),
+        el("tr", {}, el("td", {}, "Grassroots lobbying " + usd(+ig.value)), el("td", {}, meter(+ig.value, r.grassroots_nontaxable_amount))))));
+  }
+  [ie, id, ig].forEach(x => x.addEventListener("input", calc1)); calc1();
+  s.append(el("div", { class: "panel" }, el("h3", {}, "One-year 501(h) check: limits, headroom and excise tax (4911(a)-(c))"),
+    el("div", { class: "ctl" }, "Exempt-purpose expenditures ", ie, " Direct lobbying ", id, " Grassroots lobbying ", ig), out1));
+
+  // four-year ceiling test
+  const yrs = [[1800000, 260000, 60000], [1900000, 300000, 70000], [2000000, 340000, 90000], [2000000, 250000, 80000]];
+  const cells = yrs.map(y => y.map((v, j) => num(v, j ? 5000 : 10000)));
+  const out4 = el("div");
+  function calc4() {
+    const rows = cells.map(c => lobbyLimit(+c[0].value, +c[1].value, +c[2].value));
+    const sum = f => rows.reduce((a, r) => a + r[f], 0), tg = cells.reduce((a, c) => a + +c[2].value, 0);
+    const ct = ceilingTest(sum("total_lobbying"), sum("lobbying_nontaxable_amount"), tg, sum("grassroots_nontaxable_amount"));
+    out4.replaceChildren(el("table", {}, el("thead", {}, el("tr", {}, ["", "Four-year total", "150% ceiling", "Status"].map(h => el("th", {}, h)))), el("tbody", {},
+      el("tr", {}, el("td", {}, "Total lobbying"), el("td", {}, usd(sum("total_lobbying"))), el("td", {}, usd(ct.lobbying_ceiling)), el("td", {}, el("b", { class: ct.lobbying_ceiling_exceeded ? "pill-bad" : "pill-ok" }, ct.lobbying_ceiling_exceeded ? "exceeded" : "within"))),
+      el("tr", {}, el("td", {}, "Grassroots lobbying"), el("td", {}, usd(tg)), el("td", {}, usd(ct.grassroots_ceiling)), el("td", {}, el("b", { class: ct.grassroots_ceiling_exceeded ? "pill-bad" : "pill-ok" }, ct.grassroots_ceiling_exceeded ? "exceeded" : "within"))))),
+      el("p", {}, "Result: ", el("b", { class: ct.exemption_at_risk ? "pill-bad" : "pill-ok" }, ct.exemption_at_risk ? "exemption at risk under 501(h)(1)" : "within the 150% ceilings"),
+        el("span", { class: "sm mut" }, "  Excise tax across the four years: " + usd(rows.reduce((a, r) => a + r.excise_tax, 0)))));
+  }
+  cells.flat().forEach(x => x.addEventListener("input", calc4)); calc4();
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Four-year ceiling test (501(h)(1)-(2))"),
+    el("table", {}, el("thead", {}, el("tr", {}, ["Base-period year", "Exempt-purpose expenditures", "Direct lobbying", "Grassroots lobbying"].map(h => el("th", {}, h)))),
+      el("tbody", {}, cells.map((c, i) => el("tr", {}, el("td", {}, i === 3 ? "Current year" : "Year \u2212" + (3 - i)), c.map(x => el("td", {}, x)))))), out4));
+
+  // regime map tied to forecasts
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Regimes by likely institutional form (from the offshoot classifier)"),
+    el("p", { class: "sm mut" }, "If a forecast movement institutionalizes in its predicted form, these are the federal regimes it falls under. State lobbying and ballot-committee rules in the listed states are not modeled. Click a row to open the forecast."),
+    el("table", {}, el("thead", {}, el("tr", {}, ["Movement", "P(24 mo)", "Likely form", "Regimes"].map(h => el("th", {}, h)))),
+      el("tbody", {}, D.forecast.slice().sort((a, b) => b.p24 - a.p24).map(f => el("tr", { class: "row", onclick: () => { show("forecast"); selectForecast(f.id); } },
+        el("td", {}, f.name), el("td", {}, pct(f.p24)), el("td", { class: "sm" }, kindLabel(f.predicted_form)),
+        el("td", { class: "sm" }, (D.compliance.regimes[f.predicted_form] || []).map(r => r[0]).join("; ") || "n/a")))))));
+
+  // conformance
+  const agree = D.compliance.cases.every(c => { const j = lobbyLimit(c.exempt, c.direct, c.grassroots); return ["lobbying_nontaxable_amount", "grassroots_nontaxable_amount", "excess_lobbying_expenditures", "excise_tax"].every(k => Math.abs(j[k] - c[k]) < .01); })
+    && D.compliance.ceiling_cases.every(c => ceilingTest(...c.inputs).exemption_at_risk === c.exemption_at_risk);
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Conformance"),
+    el("ul", { class: "tight sm" }, el("li", {}, "Catala \u2194 Python: checked by tests/test_catala_conformance.py, which compiles the Catala source with clerk and compares every case."),
+      el("li", {}, "Python \u2194 this page's JavaScript: ", el("b", { class: agree ? "pill-ok" : "pill-bad" }, agree ? "agree on all cases" : "DISAGREE"))),
+    el("table", {}, el("thead", {}, el("tr", {}, ["Exempt", "Direct", "Grassroots", "Lobbying limit", "Grassroots limit", "Excess", "Excise tax"].map(h => el("th", {}, h)))),
+      el("tbody", {}, D.compliance.cases.map(c => el("tr", {}, [c.exempt, c.direct, c.grassroots, c.lobbying_nontaxable_amount, c.grassroots_nontaxable_amount, c.excess_lobbying_expenditures, c.excise_tax].map(v => el("td", {}, usd(v)))))))));
+  s.append(el("div", { class: "panel" }, el("h3", {}, "Rules-as-code source (Catala, compiled with clerk): " + D.compliance.catala_source), el("pre", {}, D.catala)));
+})();
+
+// ---------- hypotheses ----------
+(function () {
+  const s = document.getElementById("hyp"), th = D.model.theta, K = Math.exp(th[th.length - 1]);
+  const P = x => { let z = th[0]; x.forEach((v, i) => z += th[1 + i] * v); return 1 - Math.exp(-Math.pow(2 / Math.exp(z), K)); };
+  s.append(el("div", { class: "banner" }, "Hypotheses are scored with the same survival model as every forecast, on analyst-coded covariates. This analysis covers public organizations and movements only. It does not profile individuals and is not advice on building or opposing any group."));
+  D.hypotheses.forEach(h => {
+    s.append(el("div", { class: "panel" }, el("h3", {}, h.id + ": " + h.statement)));
+    s.append(el("div", { class: "panel" }, el("h3", {}, "Competing vehicles for the same demand: P(institutionalize, 24 mo)"),
+      el("table", {}, el("tbody", {}, h.vehicles.map(v => el("tr", { class: "row", onclick: () => { show("forecast"); selectForecast(v.id); } }, el("td", {}, v.label), el("td", {}, pbar({ p24: v.p24, p24_lo: v.lo, p24_hi: v.hi })))))),
+      el("p", { class: "sm mut" }, "Click a row for its drivers, scenarios and counter-hypotheses.")));
+    // live sensitivity
+    const names = ["Funding", "Legal talent", "Elite / donor bridge", "High-control dynamics", "Shock exposure"];
+    const sl = h.base_features.map(v => el("input", { type: "range", min: 0, max: 1, step: .05, value: v }));
+    const outP = el("div", { class: "v" }), W = 620, H = 200, pad = 34;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;max-width:640px;background:#0c111b;border-radius:6px" });
+    function upd() {
+      const x = sl.map(e => +e.value); outP.textContent = pct(P(x));
+      const pts = []; for (let i = 0; i <= 20; i++) { const xx = x.slice(); xx[2] = i / 20; pts.push([i / 20, P(xx)]); }
+      const my = Math.max(.05, ...pts.map(p => p[1])) * 1.1, X = v => pad + v * (W - pad - 10), Y = v => H - 24 - v / my * (H - 40);
+      svg.replaceChildren(sv("polyline", { points: pts.map(p => X(p[0]) + "," + Y(p[1])).join(" "), fill: "none", stroke: "#5ab0ff", "stroke-width": 2 }),
+        sv("circle", { cx: X(x[2]), cy: Y(P(x)), r: 5, fill: "#f0b34a" }),
+        sv("text", { x: pad, y: 14 }, "P(24 mo) as elite / donor bridge varies, other inputs held at the sliders"),
+        sv("text", { x: pad, y: H - 6 }, "elite bridge 0"), sv("text", { x: W - 60, y: H - 6 }, "1.0"), sv("text", { x: 4, y: Y(my / 1.1) + 4 }, pct(my / 1.1)));
+    }
+    sl.forEach(e => e.addEventListener("input", upd));
+    s.append(el("div", { class: "panel" }, el("h3", {}, "What would have to change: live sensitivity for the hypothesis as stated"),
+      el("div", { class: "grid two" },
+        el("div", {}, names.map((n, i) => el("div", { class: "hbar" }, el("div", { class: "lab" }, n), sl[i])),
+          el("div", { class: "card", style: "margin-top:10px;max-width:260px" }, el("div", { class: "k" }, "P(institutionalize, 24 mo)"), outP, el("div", { class: "n" }, "Weibull model, recomputed in the browser")),
+          el("button", { class: "b", style: "margin-top:8px", onclick: () => { sl.forEach((e, i) => e.value = h.base_features[i]); upd(); } }, "Reset to coded values")),
+        svg)));
+    upd();
+    s.append(el("div", { class: "panel" }, el("h3", {}, "Precedents: ethnic and identity advocacy organizations"),
+      el("table", {}, el("thead", {}, el("tr", {}, ["Movement", "Group served", "Start", "Vehicle", "Years to vehicle", "Elite bridge", "Outcome"].map(x => el("th", {}, x)))),
+        el("tbody", {}, h.precedents.map(p => el("tr", {}, el("td", {}, p.name), el("td", { class: "sm" }, p.group), el("td", {}, Math.floor(p.start)), el("td", { class: "sm" }, p.vehicle),
+          el("td", {}, p.institutionalized ? p.years : el("span", { class: "pill-warn" }, "none (" + p.years + " yrs observed)")), el("td", {}, p.elite_bridge), el("td", { class: "sm mut" }, p.note))))),
+      el("p", { class: "sm mut" }, "Years to vehicle and elite bridge are analyst codings. The pattern to notice is that explicit white-identity organizing institutionalized only with elite sponsorship (1950s) and stayed marginal without it.")));
+    s.append(el("div", { class: "grid two" },
+      el("div", { class: "panel" }, el("h3", {}, "LLM assessment (Amazon Bedrock, unverified)"),
+        el("b", { class: "sm" }, "For"), el("ul", { class: "tight sm" }, h.llm.for.map(x => el("li", {}, x))),
+        el("b", { class: "sm" }, "Against"), el("ul", { class: "tight sm" }, h.llm.against.map(x => el("li", {}, x))),
+        el("p", { class: "sm" }, el("b", {}, "Most likely alternative: "), h.llm.most_likely_alternative)),
+      el("div", { class: "panel" }, el("h3", {}, "Signals to watch"), el("ul", { class: "tight sm" }, h.signals.map(x => el("li", {}, x))))));
+  });
 })();
 
 // ---------- methods ----------
@@ -389,10 +494,11 @@ function buildLineage() {
     ["Source-grounded provenance, CIs, counter-hypotheses", "Partial", "Passage-level evidence on edges, bootstrap 90% CIs, LLM counter-hypotheses; many edges lack primary-source links"],
     ["Variable temporal resolution", "Not implemented", "Needs real ingestion"],
     ["Feature attribution per forecast", "Implemented", "Linear contribution on the Weibull log-scale"],
-    ["Legal guardrails (FEC/LDA)", "Stub", "501(h) calculator only; no private-individual data in the POC"],
+    ["Legal guardrails (FEC/LDA)", "Partial", "Full 501(h) test (limits, excise tax, four-year ceiling) in compiled Catala; regime map per likely form; LDA/FEC dollar thresholds not hardcoded; no private-individual data"],
+    ["Named hypotheses", "Implemented (H1)", "Scored with the survival model; precedents, live sensitivity, competing vehicles, LLM assessment"],
     ["Tier 2/3 data (990s, FEC, LDA, dockets, newspapers)", "Not implemented", "Replace analyst codings with real feature pipelines"],
     ["Brier-calibrated scenarios", "Partial", "Leave-one-out Brier on the survival model; scenario pathway split not calibrated"],
-    ["NetLogo agent-based models / Catala", "Implemented (one model each)", "Rebellion port, bounded-confidence model, Catala draft"]];
+    ["NetLogo agent-based models / Catala", "Implemented", "Rebellion port, bounded-confidence model; Catala source compiled with clerk and conformance-tested against the Python mirror"]];
   s.append(el("div", { class: "panel" }, el("h3", {}, "Requirements coverage"), el("table", {}, el("thead", {}, el("tr", {}, ["Requirement", "Status", "Note"].map(h => el("th", {}, h)))),
     el("tbody", {}, req.map(r => el("tr", {}, el("td", {}, r[0]), el("td", { class: r[1].startsWith("Implemented") ? "pill-ok" : r[1] === "Not implemented" ? "pill-bad" : "pill-warn" }, r[1]), el("td", { class: "sm mut" }, r[2])))))));
   s.append(el("div", { class: "grid two" },

@@ -1,42 +1,118 @@
-# Lobbying expenditure limits for a 501(h)-electing public charity (illustrative)
+# Lobbying limits for a public charity that elected 501(h)
 
-> Status: UNCOMPILED DRAFT. Intended as the rules-as-code source for guardrail checks
-> in the dashboard. Verify against 26 U.S.C. 4911(c)(2) with counsel before relying on it.
+This file is the rules-as-code source for the Compliance Guardrails tab.
+`pipeline/compliance.py` mirrors it, and `tests/test_catala_conformance.py`
+checks the mirror against this file with `clerk run`.
 
-## Article 1: Nontaxable lobbying amount
+This is a research encoding by a non-lawyer. It is not legal advice, and it
+has not been reviewed by an attorney. Status: DRAFT.
+
+## 26 U.S.C. 4911(c)(1): lobbying expenditures
+
+Lobbying expenditures are the sum of direct lobbying and grassroots lobbying.
+
+## 26 U.S.C. 4911(c)(2): lobbying nontaxable amount
+
+20% of the first $500,000 of exempt-purpose expenditures, 15% of the next
+$500,000, 10% of the next $500,000 and 5% of the rest, capped at $1,000,000.
+
+## 26 U.S.C. 4911(c)(4): grassroots nontaxable amount
+
+25% of the lobbying nontaxable amount.
 
 ```catala
 declaration scope LobbyLimit:
   input exempt_purpose_expenditures content money
+  input direct_lobbying content money
+  input grassroots_lobbying content money
   internal tier1 content money
   internal tier2 content money
   internal tier3 content money
   internal tier4 content money
+  internal scale content money
+  output total_lobbying content money
   output lobbying_nontaxable_amount content money
   output grassroots_nontaxable_amount content money
+  output lobbying_excess content money
+  output grassroots_excess content money
+  output excess_lobbying_expenditures content money
+  output excise_tax content money
 
 scope LobbyLimit:
+  definition total_lobbying equals direct_lobbying + grassroots_lobbying
   definition tier1 equals
     if exempt_purpose_expenditures >= $500,000 then $500,000
     else exempt_purpose_expenditures
   definition tier2 equals
     if exempt_purpose_expenditures >= $1,000,000 then $500,000
     else if exempt_purpose_expenditures > $500,000
-      then exempt_purpose_expenditures - $500,000
+    then exempt_purpose_expenditures - $500,000
     else $0
   definition tier3 equals
     if exempt_purpose_expenditures >= $1,500,000 then $500,000
     else if exempt_purpose_expenditures > $1,000,000
-      then exempt_purpose_expenditures - $1,000,000
+    then exempt_purpose_expenditures - $1,000,000
     else $0
   definition tier4 equals
     if exempt_purpose_expenditures > $1,500,000
     then exempt_purpose_expenditures - $1,500,000
     else $0
+  definition scale equals
+    tier1 * 20% + tier2 * 15% + tier3 * 10% + tier4 * 5%
   definition lobbying_nontaxable_amount equals
-    if tier1 * 20% + tier2 * 15% + tier3 * 10% + tier4 * 5% > $1,000,000
-    then $1,000,000
-    else tier1 * 20% + tier2 * 15% + tier3 * 10% + tier4 * 5%
+    if scale > $1,000,000 then $1,000,000 else scale
   definition grassroots_nontaxable_amount equals
     lobbying_nontaxable_amount * 25%
+```
+
+## 26 U.S.C. 4911(a)-(b): tax on excess lobbying expenditures
+
+The excess is the greater of total lobbying over the lobbying nontaxable
+amount, or grassroots lobbying over the grassroots nontaxable amount. The tax
+is 25% of the excess.
+
+```catala
+scope LobbyLimit:
+  definition lobbying_excess equals
+    if total_lobbying > lobbying_nontaxable_amount
+    then total_lobbying - lobbying_nontaxable_amount
+    else $0
+  definition grassroots_excess equals
+    if grassroots_lobbying > grassroots_nontaxable_amount
+    then grassroots_lobbying - grassroots_nontaxable_amount
+    else $0
+  definition excess_lobbying_expenditures equals
+    if lobbying_excess > grassroots_excess
+    then lobbying_excess
+    else grassroots_excess
+  definition excise_tax equals excess_lobbying_expenditures * 25%
+```
+
+## 26 U.S.C. 501(h)(1)-(2): ceiling test over the base period
+
+An electing charity risks losing exemption if, over the four-year base
+period, lobbying expenditures exceed 150% of the lobbying nontaxable amounts,
+or grassroots expenditures exceed 150% of the grassroots nontaxable amounts.
+The inputs are the four-year totals.
+
+```catala
+declaration scope CeilingTest:
+  input total_lobbying content money
+  input total_lobbying_nontaxable content money
+  input total_grassroots content money
+  input total_grassroots_nontaxable content money
+  output lobbying_ceiling content money
+  output grassroots_ceiling content money
+  output lobbying_ceiling_exceeded content boolean
+  output grassroots_ceiling_exceeded content boolean
+  output exemption_at_risk content boolean
+
+scope CeilingTest:
+  definition lobbying_ceiling equals total_lobbying_nontaxable * 150%
+  definition grassroots_ceiling equals total_grassroots_nontaxable * 150%
+  definition lobbying_ceiling_exceeded equals total_lobbying > lobbying_ceiling
+  definition grassroots_ceiling_exceeded equals
+    total_grassroots > grassroots_ceiling
+  definition exemption_at_risk equals
+    lobbying_ceiling_exceeded or grassroots_ceiling_exceeded
 ```

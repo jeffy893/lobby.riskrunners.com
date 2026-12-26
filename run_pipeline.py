@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from pipeline import config, llm, ontology, survival, hawkes, network, scenarios, abm, compliance, build_report, sync
+from pipeline import config, llm, ontology, survival, hawkes, network, scenarios, abm, compliance, publish, hypotheses
 from pipeline import seed_data as sd
 
 
@@ -114,6 +114,9 @@ def main():
         log("  %s: peak active %.1f" % (s["name"], s["peak_active"]))
 
     comp = compliance.run()
+    log("Hypothesis H1 (white-identity advocacy organization)")
+    hyp = hypotheses.run(sv["theta"], forecast)
+    log("  P24: " + ", ".join("%s=%.2f" % (v["id"], v["p24"]) for v in hyp["vehicles"]))
 
     results = {
         "meta": {"generated": time.strftime("%Y-%m-%d %H:%M"), "llm_model": config.MODEL_ID, "llm_provider": "Amazon Bedrock",
@@ -123,17 +126,15 @@ def main():
         "historical_kinds": {m[0]: {"curated": m[6], "pred": kinds.get(m[0], {}).get("pred")} for m in sd.H},
         "passages": [{"id": p[0], "text": p[1], "artifact": p[2]} for p in sd.PASSAGES],
         "forecast": forecast,
-        "model": {"features": survival.FEATS, "beta": [round(float(b), 3) for b in sv["beta"]], "weibull_shape": round(sv["shape"], 2),
+        "model": {"features": survival.FEATS, "theta": [float(v) for v in sv["theta"]], "beta": [round(float(b), 3) for b in sv["beta"]], "weibull_shape": round(sv["shape"], 2),
                   "validation": sv["validation"]},
-        "hawkes": hk, "abm": sims, "compliance": comp,
+        "hawkes": hk, "abm": sims, "compliance": comp, "hypotheses": [hyp],
         "historical": [{"id": m[0], "name": m[1], "start": m[2], "event": m[3], "end": m[4], "vehicle": m[5], "kind": m[6]}
                        for m in sd.H],
     }
     json.dump(results, open(os.path.join(config.OUT, "results.json"), "w"), indent=1)
-    path = build_report.build(results)
-    log("Wrote %s (%.0f KB)" % (path, os.path.getsize(path) / 1024))
-    log("Syncing to MinutePen docs")
-    sync.sync()
+    log("Last step: publish (render + footer + sync); rerun alone with: python3 -m pipeline.publish")
+    publish.publish(results)
 
 
 if __name__ == "__main__":

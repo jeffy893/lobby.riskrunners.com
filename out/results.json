@@ -1,14 +1,14 @@
 {
  "meta": {
-  "generated": "2026-12-26 07:22",
+  "generated": "2026-12-26 07:49",
   "llm_model": "us.amazon.nova-lite-v1:0",
   "llm_provider": "Amazon Bedrock",
   "llm_stats": {
-   "calls": 0,
-   "cache_hits": 99,
+   "calls": 52,
+   "cache_hits": 65,
    "errors": 0
   },
-  "n_forecast": 17,
+  "n_forecast": 20,
   "poc": true
  },
  "graph": {
@@ -662,6 +662,110 @@
     "era": "Networked & Post-Institutional"
    },
    {
+    "id": "jewdef",
+    "name": "Jewish communal defense organizing",
+    "type": "movement",
+    "year": 1903,
+    "kind": "institutionalized_ngo",
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "v_jewdef",
+    "name": "American Jewish Committee (1906) / ADL (1913)",
+    "type": "institution",
+    "year": 1906,
+    "kind": null,
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "mexam",
+    "name": "Mexican-American civic organizing",
+    "type": "movement",
+    "year": 1921,
+    "kind": "institutionalized_ngo",
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "v_mexam",
+    "name": "LULAC",
+    "type": "institution",
+    "year": 1929,
+    "kind": null,
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "chicano",
+    "name": "Chicano movement",
+    "type": "movement",
+    "year": 1965,
+    "kind": "single_issue_litigation",
+    "era": "Rights, New Left & New Right"
+   },
+   {
+    "id": "v_chicano",
+    "name": "MALDEF",
+    "type": "institution",
+    "year": 1968,
+    "kind": null,
+    "era": "Rights, New Left & New Right"
+   },
+   {
+    "id": "jacl",
+    "name": "Nisei civic organizing",
+    "type": "movement",
+    "year": 1923,
+    "kind": "institutionalized_ngo",
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "v_jacl",
+    "name": "Japanese American Citizens League",
+    "type": "institution",
+    "year": 1929,
+    "kind": null,
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "massres",
+    "name": "Massive Resistance (segregationist)",
+    "type": "movement",
+    "year": 1954.4,
+    "kind": "electoral_faction",
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "v_massres",
+    "name": "Citizens' Councils",
+    "type": "institution",
+    "year": 1954.6,
+    "kind": null,
+    "era": "Progressive, Interwar & Cold War"
+   },
+   {
+    "id": "whiterts",
+    "name": "White-rights organizing (1980s-90s)",
+    "type": "movement",
+    "year": 1980,
+    "kind": "institutionalized_ngo",
+    "era": "Rights, New Left & New Right"
+   },
+   {
+    "id": "colorblind",
+    "name": "Anti-affirmative-action legal movement",
+    "type": "movement",
+    "year": 1978,
+    "kind": "single_issue_litigation",
+    "era": "Rights, New Left & New Right"
+   },
+   {
+    "id": "v_colorblind",
+    "name": "Center for Individual Rights",
+    "type": "institution",
+    "year": 1989,
+    "kind": null,
+    "era": "Rights, New Left & New Right"
+   },
+   {
     "id": "johnbrown",
     "name": "John Brown's raid (1859)",
     "type": "shock",
@@ -710,12 +814,10 @@
      "p1",
      "p2"
     ],
-    "status": "llm_confirmed",
+    "status": "curated",
     "sources": [
-     "analyst",
-     "llm"
-    ],
-    "llm_confidence": 0.85
+     "analyst"
+    ]
    },
    {
     "src": "antifed",
@@ -736,10 +838,12 @@
     "evidence": [
      "p3"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.9
    },
    {
     "src": "aboli",
@@ -762,10 +866,12 @@
     "evidence": [
      "p5"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.9
    },
    {
     "src": "freesoil",
@@ -788,10 +894,12 @@
     "evidence": [
      "p6"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.85
    },
    {
     "src": "progress",
@@ -866,10 +974,12 @@
     "evidence": [
      "p14"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "blackpower",
@@ -936,7 +1046,7 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.85
+    "llm_confidence": 0.9
    },
    {
     "src": "goldwater",
@@ -946,10 +1056,12 @@
     "evidence": [
      "p18"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "fundam",
@@ -959,12 +1071,10 @@
     "evidence": [
      "p13"
     ],
-    "status": "llm_confirmed",
+    "status": "curated",
     "sources": [
-     "analyst",
-     "llm"
-    ],
-    "llm_confidence": 0.9
+     "analyst"
+    ]
    },
    {
     "src": "moralmaj",
@@ -974,10 +1084,12 @@
     "evidence": [
      "p19"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "moralmaj",
@@ -987,10 +1099,12 @@
     "evidence": [
      "p19"
     ],
-    "status": "curated",
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "commune",
@@ -1005,7 +1119,7 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.85
+    "llm_confidence": 0.9
    },
    {
     "src": "canna",
@@ -1020,7 +1134,7 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.85
+    "llm_confidence": 0.9
    },
    {
     "src": "environ",
@@ -1101,12 +1215,10 @@
     "evidence": [
      "p21"
     ],
-    "status": "llm_confirmed",
+    "status": "curated",
     "sources": [
-     "analyst",
-     "llm"
-    ],
-    "llm_confidence": 0.9
+     "analyst"
+    ]
    },
    {
     "src": "netneut",
@@ -1137,6 +1249,86 @@
      "llm"
     ],
     "llm_confidence": 0.9
+   },
+   {
+    "src": "massres",
+    "rel": "counter_mobilized",
+    "dst": "naacp",
+    "confidence": 0.85,
+    "evidence": [
+     "p23"
+    ],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "lostcause",
+    "rel": "spawned",
+    "dst": "massres",
+    "confidence": 0.5,
+    "evidence": [
+     "p23"
+    ],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "massres",
+    "rel": "spawned",
+    "dst": "whiterts",
+    "confidence": 0.5,
+    "evidence": [
+     "p24"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.8
+   },
+   {
+    "src": "colorblind",
+    "rel": "counter_mobilized",
+    "dst": "civilrights",
+    "confidence": 0.55,
+    "evidence": [
+     "p24"
+    ],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "chicano",
+    "rel": "split_from",
+    "dst": "mexam",
+    "confidence": 0.5,
+    "evidence": [
+     "p25"
+    ],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "civilrights",
+    "rel": "spawned",
+    "dst": "chicano",
+    "confidence": 0.55,
+    "evidence": [
+     "p25"
+    ],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
    },
    {
     "src": "fed",
@@ -1217,11 +1409,15 @@
     "rel": "institutionalized_as",
     "dst": "v_freesoil",
     "confidence": 0.9,
-    "evidence": [],
-    "status": "curated",
+    "evidence": [
+     "p7"
+    ],
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.9
    },
    {
     "src": "suffrage",
@@ -1251,7 +1447,7 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.95
+    "llm_confidence": 0.9
    },
    {
     "src": "grange",
@@ -1280,11 +1476,15 @@
     "rel": "institutionalized_as",
     "dst": "v_asl",
     "confidence": 0.9,
-    "evidence": [],
-    "status": "curated",
+    "evidence": [
+     "p3"
+    ],
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "progress",
@@ -1328,15 +1528,11 @@
     "rel": "institutionalized_as",
     "dst": "v_fundam",
     "confidence": 0.9,
-    "evidence": [
-     "p13"
-    ],
-    "status": "llm_confirmed",
+    "evidence": [],
+    "status": "curated",
     "sources": [
-     "analyst",
-     "llm"
-    ],
-    "llm_confidence": 0.95
+     "analyst"
+    ]
    },
    {
     "src": "amfirst",
@@ -1351,7 +1547,7 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.95
+    "llm_confidence": 0.9
    },
    {
     "src": "civilrights",
@@ -1429,15 +1625,26 @@
      "analyst",
      "llm"
     ],
-    "llm_confidence": 0.9
+    "llm_confidence": 0.95
    },
    {
     "src": "moralmaj",
     "rel": "institutionalized_as",
     "dst": "v_moralmaj",
     "confidence": 0.9,
+    "evidence": [],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "prolife",
+    "rel": "institutionalized_as",
+    "dst": "v_prolife",
+    "confidence": 0.9,
     "evidence": [
-     "p13"
+     "p19"
     ],
     "status": "llm_confirmed",
     "sources": [
@@ -1445,17 +1652,6 @@
      "llm"
     ],
     "llm_confidence": 0.95
-   },
-   {
-    "src": "prolife",
-    "rel": "institutionalized_as",
-    "dst": "v_prolife",
-    "confidence": 0.9,
-    "evidence": [],
-    "status": "curated",
-    "sources": [
-     "analyst"
-    ]
    },
    {
     "src": "environ",
@@ -1484,11 +1680,15 @@
     "rel": "institutionalized_as",
     "dst": "v_gayrts",
     "confidence": 0.9,
-    "evidence": [],
-    "status": "curated",
+    "evidence": [
+     "p19"
+    ],
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
    },
    {
     "src": "canna",
@@ -1506,11 +1706,15 @@
     "rel": "institutionalized_as",
     "dst": "v_psyched",
     "confidence": 0.9,
-    "evidence": [],
-    "status": "curated",
+    "evidence": [
+     "p17"
+    ],
+    "status": "llm_confirmed",
     "sources": [
-     "analyst"
-    ]
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.9
    },
    {
     "src": "teaparty",
@@ -1609,12 +1813,98 @@
     ]
    },
    {
-    "src": "aboli",
-    "rel": "counter_mobilized",
-    "dst": "lostcause",
+    "src": "jewdef",
+    "rel": "institutionalized_as",
+    "dst": "v_jewdef",
     "confidence": 0.9,
     "evidence": [
-     "p6"
+     "p26"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
+   },
+   {
+    "src": "mexam",
+    "rel": "institutionalized_as",
+    "dst": "v_mexam",
+    "confidence": 0.9,
+    "evidence": [
+     "p25"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
+   },
+   {
+    "src": "chicano",
+    "rel": "institutionalized_as",
+    "dst": "v_chicano",
+    "confidence": 0.9,
+    "evidence": [
+     "p25"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
+   },
+   {
+    "src": "jacl",
+    "rel": "institutionalized_as",
+    "dst": "v_jacl",
+    "confidence": 0.9,
+    "evidence": [
+     "p26"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.95
+   },
+   {
+    "src": "massres",
+    "rel": "institutionalized_as",
+    "dst": "v_massres",
+    "confidence": 0.9,
+    "evidence": [
+     "p23"
+    ],
+    "status": "llm_confirmed",
+    "sources": [
+     "analyst",
+     "llm"
+    ],
+    "llm_confidence": 0.9
+   },
+   {
+    "src": "colorblind",
+    "rel": "institutionalized_as",
+    "dst": "v_colorblind",
+    "confidence": 0.9,
+    "evidence": [],
+    "status": "curated",
+    "sources": [
+     "analyst"
+    ]
+   },
+   {
+    "src": "antifed",
+    "rel": "split_from",
+    "dst": "fed",
+    "confidence": 0.85,
+    "evidence": [
+     "p1"
     ],
     "status": "pending_review",
     "sources": [
@@ -1626,6 +1916,19 @@
     "rel": "spawned",
     "dst": "freesoil",
     "confidence": 0.9,
+    "evidence": [
+     "p7"
+    ],
+    "status": "pending_review",
+    "sources": [
+     "llm"
+    ]
+   },
+   {
+    "src": "freesoil",
+    "rel": "absorbed",
+    "dst": "progress",
+    "confidence": 0.85,
     "evidence": [
      "p7"
     ],
@@ -1651,7 +1954,7 @@
     "src": "amfirst",
     "rel": "spawned",
     "dst": "goldwater",
-    "confidence": 0.85,
+    "confidence": 0.8,
     "evidence": [
      "p12"
     ],
@@ -1664,7 +1967,7 @@
     "src": "civilrights",
     "rel": "split_from",
     "dst": "blackpower",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "evidence": [
      "p14"
     ],
@@ -1677,7 +1980,7 @@
     "src": "goldwater",
     "rel": "spawned",
     "dst": "libert",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "evidence": [
      "p18"
     ],
@@ -1687,12 +1990,64 @@
     ]
    },
    {
+    "src": "moralmaj",
+    "rel": "absorbed",
+    "dst": "gayrts",
+    "confidence": 0.95,
+    "evidence": [
+     "p19"
+    ],
+    "status": "pending_review",
+    "sources": [
+     "llm"
+    ]
+   },
+   {
+    "src": "environ",
+    "rel": "counter_mobilized",
+    "dst": "antiesg",
+    "confidence": 0.8,
+    "evidence": [
+     "p20"
+    ],
+    "status": "pending_review",
+    "sources": [
+     "llm"
+    ]
+   },
+   {
     "src": "teaparty",
     "rel": "spawned",
-    "dst": "occupy",
+    "dst": "libert",
     "confidence": 0.9,
     "evidence": [
      "p21"
+    ],
+    "status": "pending_review",
+    "sources": [
+     "llm"
+    ]
+   },
+   {
+    "src": "whiterts",
+    "rel": "spawned",
+    "dst": "colorblind",
+    "confidence": 0.9,
+    "evidence": [
+     "p24"
+    ],
+    "status": "pending_review",
+    "sources": [
+     "llm"
+    ]
+   },
+   {
+    "src": "civilrights",
+    "rel": "counter_mobilized",
+    "dst": "colorblind",
+    "confidence": 0.85,
+    "evidence": [
+     "p24"
     ],
     "status": "pending_review",
     "sources": [
@@ -1702,18 +2057,18 @@
   ]
  },
  "ontology_validation": {
-  "llm_edges_extracted": 31,
-  "curated_edges": 71,
-  "curated_with_evidence": 32,
-  "recovered_by_llm": 11,
-  "llm_precision_vs_curated": 0.35,
-  "llm_recall_vs_curated": 0.34,
-  "pending_review": 7,
-  "unresolved_or_invalid": 38
+  "llm_edges_extracted": 49,
+  "curated_edges": 83,
+  "curated_with_evidence": 38,
+  "recovered_by_llm": 16,
+  "llm_precision_vs_curated": 0.34,
+  "llm_recall_vs_curated": 0.42,
+  "pending_review": 12,
+  "unresolved_or_invalid": 29
  },
  "offshoot_validation": {
-  "historical_scored": 43,
-  "accuracy_vs_curated": 0.63
+  "historical_scored": 50,
+  "accuracy_vs_curated": 0.62
  },
  "historical_kinds": {
   "fed": {
@@ -1887,6 +2242,34 @@
   "antiesg": {
    "curated": "electoral_faction",
    "pred": "electoral_faction"
+  },
+  "jewdef": {
+   "curated": "institutionalized_ngo",
+   "pred": "institutionalized_ngo"
+  },
+  "mexam": {
+   "curated": "institutionalized_ngo",
+   "pred": "institutionalized_ngo"
+  },
+  "chicano": {
+   "curated": "single_issue_litigation",
+   "pred": "institutionalized_ngo"
+  },
+  "jacl": {
+   "curated": "institutionalized_ngo",
+   "pred": "institutionalized_ngo"
+  },
+  "massres": {
+   "curated": "electoral_faction",
+   "pred": "institutionalized_ngo"
+  },
+  "whiterts": {
+   "curated": "institutionalized_ngo",
+   "pred": "high_control_deadend"
+  },
+  "colorblind": {
+   "curated": "single_issue_litigation",
+   "pred": "single_issue_litigation"
   }
  },
  "passages": [
@@ -1999,6 +2382,26 @@
    "id": "p22",
    "text": "The Net neutrality coalition won the 2015 FCC Open Internet Order. Digital-rights networks around Net neutrality helped spawn early Right to repair advocacy and the Digital privacy movement, which led to the California Consumer Privacy Act of 2018.",
    "artifact": "FCC Open Internet Order 2015; CCPA 2018"
+  },
+  {
+   "id": "p23",
+   "text": "After Brown v. Board of Education (1954), Massive Resistance (segregationist) organized the Citizens' Councils in July 1954 to counter the NAACP. Its rhetoric drew on the Lost Cause.",
+   "artifact": "Citizens' Council founding, Indianola MS 1954"
+  },
+  {
+   "id": "p24",
+   "text": "White-rights organizing (1980s-90s) produced groups that styled themselves as white civil-rights organizations and grew out of Massive Resistance networks, but they stayed marginal. Separately, the Anti-affirmative-action legal movement counter-mobilized against Civil Rights Movement remedies such as affirmative action. It created the Center for Individual Rights in 1989, and later litigation vehicles won Students for Fair Admissions v. Harvard (2023).",
+   "artifact": "SFFA v. Harvard, 600 U.S. 181 (2023)"
+  },
+  {
+   "id": "p25",
+   "text": "Mexican-American civic organizing created LULAC in 1929. The Chicano movement of the late 1960s, inspired by the Civil Rights Movement, split from LULAC's assimilationist approach and created MALDEF in 1968.",
+   "artifact": "LULAC constitution 1929; MALDEF incorporation 1968"
+  },
+  {
+   "id": "p26",
+   "text": "Jewish communal defense organizing created the American Jewish Committee in 1906 and the Anti-Defamation League in 1913. Nisei civic organizing created the Japanese American Citizens League in 1929.",
+   "artifact": "AJC charter 1906; JACL founding 1929"
   }
  ],
  "forecast": [
@@ -2033,74 +2436,74 @@
    ],
    "salience_velocity": 9.2,
    "institutional_readiness": 55,
-   "p24": 0.17,
-   "p24_lo": 0.097,
-   "p24_hi": 0.234,
+   "p24": 0.18,
+   "p24_lo": 0.116,
+   "p24_hi": 0.248,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.033,
-     "raw": 0.013
+     "share": 0.046,
+     "raw": 0.019
     },
     {
      "feature": "legal_talent",
-     "share": 0.649,
-     "raw": 0.255
+     "share": 0.613,
+     "raw": 0.251
     },
     {
      "feature": "elite_bridge",
-     "share": -0.02,
-     "raw": -0.008
+     "share": -0.074,
+     "raw": -0.031
     },
     {
      "feature": "high_control",
-     "share": 0.261,
+     "share": 0.248,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.037,
-     "raw": -0.014
+     "share": -0.018,
+     "raw": -0.007
     }
    ],
-   "bridge_score": 0.0,
+   "bridge_score": 0.33,
    "network": {
-    "bridge_score": 0.0,
-    "shared_actor_links": 4,
-    "degree_centrality": 0.19,
+    "bridge_score": 0.33,
+    "shared_actor_links": 6,
+    "degree_centrality": 0.26,
     "top_neighbors": [
      "e_repro",
-     "e_commsolar",
-     "e_algaudit"
+     "e_antidei",
+     "e_commsolar"
     ]
    },
    "counter_movement_volatility": 0.13,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.17,
+     "p_institutionalize": 0.18,
      "pathways": {
-      "Co-opted by incumbents": 0.019,
-      "Litigation-led": 0.066,
-      "Fractures into sectarianism": 0.026,
-      "Federalizes via states": 0.059
+      "Co-opted by incumbents": 0.02,
+      "Litigation-led": 0.07,
+      "Fractures into sectarianism": 0.027,
+      "Federalizes via states": 0.063
      }
     },
     "bull": {
-     "p_institutionalize": 0.208,
+     "p_institutionalize": 0.23,
      "pathways": {
-      "Co-opted by incumbents": 0.024,
-      "Litigation-led": 0.083,
-      "Fractures into sectarianism": 0.027,
-      "Federalizes via states": 0.075
+      "Co-opted by incumbents": 0.026,
+      "Litigation-led": 0.091,
+      "Fractures into sectarianism": 0.03,
+      "Federalizes via states": 0.082
      }
     },
     "bear": {
-     "p_institutionalize": 0.138,
+     "p_institutionalize": 0.14,
      "pathways": {
       "Co-opted by incumbents": 0.015,
-      "Litigation-led": 0.052,
-      "Fractures into sectarianism": 0.024,
-      "Federalizes via states": 0.047
+      "Litigation-led": 0.053,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.048
      }
     }
    },
@@ -2110,24 +2513,24 @@
      "name": "Niagara Movement / NAACP founding",
      "vehicle": "NAACP",
      "years_to_outcome": 4.0,
-     "distance": 0.92
+     "distance": 0.88
     },
     {
      "name": "Consumer advocacy",
      "vehicle": "Public Citizen",
      "years_to_outcome": 6.0,
-     "distance": 1.0
+     "distance": 0.96
     },
     {
-     "name": "Digital privacy",
-     "vehicle": "California Consumer Privacy Act",
-     "years_to_outcome": 5.0,
-     "distance": 1.1
+     "name": "Net neutrality",
+     "vehicle": "FCC Open Internet Order",
+     "years_to_outcome": 9.0,
+     "distance": 1.05
     }
    ],
    "counter_hypotheses": [
-    "The forecasted movement may be delayed by significant opposition from fossil-fuel industry lobbyists, leading to a longer timeline for institution formation.",
-    "Public sentiment and political will may shift towards alternative climate solutions, reducing the focus and urgency on climate superfund cost-recovery laws."
+    "The forecasted movement may be delayed due to significant opposition from fossil-fuel industry lobbyists, which could prolong the legislative process beyond 24 months.",
+    "Economic downturns or shifts in public priorities could reduce the political will and funding necessary to establish such institutions within the predicted timeframe."
    ]
   },
   {
@@ -2161,41 +2564,41 @@
    ],
    "salience_velocity": 2.0,
    "institutional_readiness": 30,
-   "p24": 0.096,
-   "p24_lo": 0.04,
-   "p24_hi": 0.145,
+   "p24": 0.09,
+   "p24_lo": 0.044,
+   "p24_hi": 0.133,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.08,
-     "raw": -0.039
+     "share": -0.106,
+     "raw": -0.064
     },
     {
      "feature": "legal_talent",
-     "share": 0.174,
-     "raw": 0.084
+     "share": 0.123,
+     "raw": 0.074
     },
     {
      "feature": "elite_bridge",
-     "share": -0.05,
-     "raw": -0.024
+     "share": -0.149,
+     "raw": -0.089
     },
     {
      "feature": "high_control",
-     "share": 0.118,
-     "raw": 0.057
+     "share": 0.09,
+     "raw": 0.054
     },
     {
      "feature": "shock_exposure",
-     "share": -0.577,
-     "raw": -0.279
+     "share": -0.533,
+     "raw": -0.32
     }
    ],
-   "bridge_score": 0.83,
+   "bridge_score": 0.86,
    "network": {
-    "bridge_score": 0.83,
-    "shared_actor_links": 12,
-    "degree_centrality": 0.56,
+    "bridge_score": 0.86,
+    "shared_actor_links": 14,
+    "degree_centrality": 0.53,
     "top_neighbors": [
      "e_pbm",
      "e_kids",
@@ -2205,16 +2608,16 @@
    "counter_movement_volatility": 0.13,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.096,
+     "p_institutionalize": 0.09,
      "pathways": {
-      "Co-opted by incumbents": 0.01,
-      "Litigation-led": 0.032,
-      "Fractures into sectarianism": 0.031,
-      "Federalizes via states": 0.022
+      "Co-opted by incumbents": 0.009,
+      "Litigation-led": 0.03,
+      "Fractures into sectarianism": 0.029,
+      "Federalizes via states": 0.021
      }
     },
     "bull": {
-     "p_institutionalize": 0.118,
+     "p_institutionalize": 0.116,
      "pathways": {
       "Co-opted by incumbents": 0.013,
       "Litigation-led": 0.042,
@@ -2223,39 +2626,39 @@
      }
     },
     "bear": {
-     "p_institutionalize": 0.077,
+     "p_institutionalize": 0.069,
      "pathways": {
       "Co-opted by incumbents": 0.007,
-      "Litigation-led": 0.025,
-      "Fractures into sectarianism": 0.028,
-      "Federalizes via states": 0.017
+      "Litigation-led": 0.022,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.015
      }
     }
    },
    "predicted_form": "institutionalized_ngo",
    "precedents": [
     {
+     "name": "Mexican-American civic organizing",
+     "vehicle": "LULAC",
+     "years_to_outcome": 8.0,
+     "distance": 1.34
+    },
+    {
+     "name": "Nisei civic organizing",
+     "vehicle": "Japanese American Citizens League",
+     "years_to_outcome": 6.0,
+     "distance": 1.54
+    },
+    {
      "name": "Right to repair (early)",
      "vehicle": "The Repair Association",
      "years_to_outcome": 3.0,
-     "distance": 1.74
-    },
-    {
-     "name": "Cannabis legalization",
-     "vehicle": "California Proposition 215",
-     "years_to_outcome": 26.0,
-     "distance": 1.79
-    },
-    {
-     "name": "Psychedelic decriminalization",
-     "vehicle": "Denver decriminalization measure",
-     "years_to_outcome": 33.0,
-     "distance": 1.95
+     "distance": 1.67
     }
    ],
    "counter_hypotheses": [
-    "The local governments in the states of OH, FL, and PA may face significant political resistance that prevents the successful formation of any Rights of Nature ordinances.",
-    "Economic factors and competing priorities may lead to a lack of resources and focus, hindering the establishment of durable institutions for Rights of Nature ordinances within the forecasted timeframe."
+    "The local governments in the states of OH, FL, and PA may face significant political resistance from industries that would be adversely affected by Rights of Nature ordinances, leading to a lower likelihood of these laws being enacted.",
+    "The focus on national and international climate policies may divert attention and resources away from local Rights of Nature initiatives, reducing the momentum and support needed to establish such ordinances within the forecasted timeframe."
    ]
   },
   {
@@ -2289,95 +2692,95 @@
    ],
    "salience_velocity": 8.1,
    "institutional_readiness": 40,
-   "p24": 0.09,
-   "p24_lo": 0.036,
-   "p24_hi": 0.141,
+   "p24": 0.088,
+   "p24_lo": 0.043,
+   "p24_hi": 0.13,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.058,
-     "raw": -0.022
+     "share": -0.077,
+     "raw": -0.036
     },
     {
      "feature": "legal_talent",
-     "share": -0.232,
-     "raw": -0.086
+     "share": -0.221,
+     "raw": -0.104
     },
     {
      "feature": "elite_bridge",
-     "share": -0.043,
-     "raw": -0.016
+     "share": -0.128,
+     "raw": -0.06
     },
     {
      "feature": "high_control",
-     "share": 0.153,
-     "raw": 0.057
+     "share": 0.115,
+     "raw": 0.054
     },
     {
      "feature": "shock_exposure",
-     "share": -0.513,
-     "raw": -0.191
+     "share": -0.46,
+     "raw": -0.216
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
     "shared_actor_links": 2,
-    "degree_centrality": 0.12,
+    "degree_centrality": 0.11,
     "top_neighbors": [
-     "e_aisafety",
-     "e_pbm"
+     "e_pbm",
+     "e_aisafety"
     ]
    },
    "counter_movement_volatility": 0.13,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.09,
+     "p_institutionalize": 0.088,
      "pathways": {
       "Co-opted by incumbents": 0.009,
       "Litigation-led": 0.016,
       "Fractures into sectarianism": 0.021,
-      "Federalizes via states": 0.044
+      "Federalizes via states": 0.043
      }
     },
     "bull": {
-     "p_institutionalize": 0.112,
+     "p_institutionalize": 0.114,
      "pathways": {
       "Co-opted by incumbents": 0.012,
-      "Litigation-led": 0.02,
+      "Litigation-led": 0.021,
       "Fractures into sectarianism": 0.023,
-      "Federalizes via states": 0.057
+      "Federalizes via states": 0.058
      }
     },
     "bear": {
-     "p_institutionalize": 0.072,
+     "p_institutionalize": 0.068,
      "pathways": {
       "Co-opted by incumbents": 0.007,
-      "Litigation-led": 0.012,
-      "Fractures into sectarianism": 0.019,
-      "Federalizes via states": 0.034
+      "Litigation-led": 0.011,
+      "Fractures into sectarianism": 0.018,
+      "Federalizes via states": 0.032
      }
     }
    },
    "predicted_form": "institutionalized_ngo",
    "precedents": [
     {
+     "name": "Nisei civic organizing",
+     "vehicle": "Japanese American Citizens League",
+     "years_to_outcome": 6.0,
+     "distance": 0.52
+    },
+    {
+     "name": "Mexican-American civic organizing",
+     "vehicle": "LULAC",
+     "years_to_outcome": 8.0,
+     "distance": 0.68
+    },
+    {
      "name": "Psychedelic decriminalization",
      "vehicle": "Denver decriminalization measure",
      "years_to_outcome": 33.0,
-     "distance": 0.83
-    },
-    {
-     "name": "Anti-Masonic movement",
-     "vehicle": "Anti-Masonic Party",
-     "years_to_outcome": 2.0,
-     "distance": 0.92
-    },
-    {
-     "name": "Right to repair (early)",
-     "vehicle": "The Repair Association",
-     "years_to_outcome": 3.0,
-     "distance": 0.92
+     "distance": 0.81
     }
    ],
    "counter_hypotheses": [
@@ -2416,74 +2819,74 @@
    ],
    "salience_velocity": 4.2,
    "institutional_readiness": 57,
-   "p24": 0.112,
-   "p24_lo": 0.042,
-   "p24_hi": 0.17,
+   "p24": 0.121,
+   "p24_lo": 0.064,
+   "p24_hi": 0.178,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.09,
-     "raw": 0.03
+     "share": 0.114,
+     "raw": 0.047
     },
     {
      "feature": "legal_talent",
-     "share": -0.003,
-     "raw": -0.001
+     "share": -0.037,
+     "raw": -0.015
     },
     {
      "feature": "elite_bridge",
-     "share": 0.025,
-     "raw": 0.008
+     "share": 0.069,
+     "raw": 0.028
     },
     {
      "feature": "high_control",
-     "share": 0.308,
+     "share": 0.25,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.574,
-     "raw": -0.191
+     "share": -0.53,
+     "raw": -0.216
     }
    ],
-   "bridge_score": 0.38,
+   "bridge_score": 0.55,
    "network": {
-    "bridge_score": 0.38,
-    "shared_actor_links": 8,
-    "degree_centrality": 0.38,
+    "bridge_score": 0.55,
+    "shared_actor_links": 11,
+    "degree_centrality": 0.42,
     "top_neighbors": [
      "e_repro",
-     "e_superfund",
-     "e_nature"
+     "e_euroeth",
+     "e_superfund"
     ]
    },
    "counter_movement_volatility": 0.13,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.112,
+     "p_institutionalize": 0.121,
      "pathways": {
-      "Co-opted by incumbents": 0.02,
-      "Litigation-led": 0.024,
-      "Fractures into sectarianism": 0.016,
-      "Federalizes via states": 0.053
+      "Co-opted by incumbents": 0.021,
+      "Litigation-led": 0.026,
+      "Fractures into sectarianism": 0.017,
+      "Federalizes via states": 0.057
      }
     },
     "bull": {
-     "p_institutionalize": 0.139,
+     "p_institutionalize": 0.157,
      "pathways": {
-      "Co-opted by incumbents": 0.025,
-      "Litigation-led": 0.03,
-      "Fractures into sectarianism": 0.017,
-      "Federalizes via states": 0.067
+      "Co-opted by incumbents": 0.028,
+      "Litigation-led": 0.034,
+      "Fractures into sectarianism": 0.019,
+      "Federalizes via states": 0.075
      }
     },
     "bear": {
-     "p_institutionalize": 0.09,
+     "p_institutionalize": 0.094,
      "pathways": {
       "Co-opted by incumbents": 0.016,
       "Litigation-led": 0.019,
       "Fractures into sectarianism": 0.015,
-      "Federalizes via states": 0.041
+      "Federalizes via states": 0.043
      }
     }
    },
@@ -2493,24 +2896,24 @@
      "name": "Libertarian movement",
      "vehicle": "Cato Institute",
      "years_to_outcome": 6.0,
-     "distance": 0.64
+     "distance": 0.62
     },
     {
      "name": "Temperance movement",
      "vehicle": "American Temperance Society",
      "years_to_outcome": 18.0,
-     "distance": 1.2
+     "distance": 1.17
     },
     {
-     "name": "Abolitionism",
-     "vehicle": "American Anti-Slavery Society",
-     "years_to_outcome": 3.0,
-     "distance": 1.43
+     "name": "Progressive movement",
+     "vehicle": "Progressive Party",
+     "years_to_outcome": 22.0,
+     "distance": 1.38
     }
    ],
    "counter_hypotheses": [
-    "The forecasted movement may face significant political opposition that delays or prevents the formation of any durable institutions within the 24-month period.",
-    "Economic factors or other pressing state priorities could divert attention and resources away from the community solar and energy equity initiatives, reducing the likelihood of forming a durable institution in the given timeframe."
+    "The forecasted movement may be delayed due to competing policy priorities at the state level, such as economic recovery efforts post-pandemic, which could overshadow energy equity initiatives.",
+    "The political landscape in the key states may shift in a way that reduces support for progressive energy policies, potentially due to changes in state leadership or public opinion."
    ]
   },
   {
@@ -2544,65 +2947,65 @@
    ],
    "salience_velocity": 13.7,
    "institutional_readiness": 42,
-   "p24": 0.126,
-   "p24_lo": 0.064,
-   "p24_hi": 0.18,
+   "p24": 0.13,
+   "p24_lo": 0.075,
+   "p24_hi": 0.178,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.147,
-     "raw": -0.022
+     "share": -0.189,
+     "raw": -0.036
     },
     {
      "feature": "legal_talent",
-     "share": -0.007,
-     "raw": -0.001
+     "share": -0.079,
+     "raw": -0.015
     },
     {
      "feature": "elite_bridge",
-     "share": -0.054,
-     "raw": -0.008
+     "share": -0.16,
+     "raw": -0.031
     },
     {
      "feature": "high_control",
-     "share": 0.695,
+     "share": 0.534,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.098,
-     "raw": -0.014
+     "share": -0.038,
+     "raw": -0.007
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 6,
-    "degree_centrality": 0.31,
+    "shared_actor_links": 7,
+    "degree_centrality": 0.32,
     "top_neighbors": [
      "e_creators",
-     "e_pbm",
-     "e_medfreedom"
+     "e_antidei",
+     "e_ivf"
     ]
    },
    "counter_movement_volatility": 0.13,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.126,
+     "p_institutionalize": 0.13,
      "pathways": {
-      "Co-opted by incumbents": 0.016,
-      "Litigation-led": 0.029,
-      "Fractures into sectarianism": 0.028,
-      "Federalizes via states": 0.052
+      "Co-opted by incumbents": 0.017,
+      "Litigation-led": 0.03,
+      "Fractures into sectarianism": 0.029,
+      "Federalizes via states": 0.053
      }
     },
     "bull": {
-     "p_institutionalize": 0.155,
+     "p_institutionalize": 0.167,
      "pathways": {
-      "Co-opted by incumbents": 0.021,
-      "Litigation-led": 0.038,
-      "Fractures into sectarianism": 0.03,
-      "Federalizes via states": 0.066
+      "Co-opted by incumbents": 0.023,
+      "Litigation-led": 0.041,
+      "Fractures into sectarianism": 0.033,
+      "Federalizes via states": 0.071
      }
     },
     "bear": {
@@ -2611,7 +3014,7 @@
       "Co-opted by incumbents": 0.013,
       "Litigation-led": 0.023,
       "Fractures into sectarianism": 0.026,
-      "Federalizes via states": 0.04
+      "Federalizes via states": 0.039
      }
     }
    },
@@ -2621,19 +3024,19 @@
      "name": "Right to repair (early)",
      "vehicle": "The Repair Association",
      "years_to_outcome": 3.0,
-     "distance": 0.6
+     "distance": 0.57
     },
     {
      "name": "Late-19th-century labor movement",
      "vehicle": "American Federation of Labor",
      "years_to_outcome": 17.0,
-     "distance": 0.79
+     "distance": 0.75
     },
     {
      "name": "Pro-life movement",
      "vehicle": "National Right to Life Committee",
      "years_to_outcome": 1.0,
-     "distance": 0.91
+     "distance": 0.89
     }
    ],
    "counter_hypotheses": [
@@ -2671,74 +3074,74 @@
    ],
    "salience_velocity": 12.3,
    "institutional_readiness": 70,
-   "p24": 0.2,
-   "p24_lo": 0.105,
-   "p24_hi": 0.294,
+   "p24": 0.237,
+   "p24_lo": 0.141,
+   "p24_hi": 0.333,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.127,
-     "raw": 0.065
+     "share": 0.164,
+     "raw": 0.102
     },
     {
      "feature": "legal_talent",
-     "share": 0.5,
-     "raw": 0.255
+     "share": 0.407,
+     "raw": 0.251
     },
     {
      "feature": "elite_bridge",
-     "share": 0.032,
-     "raw": 0.016
+     "share": 0.093,
+     "raw": 0.058
     },
     {
      "feature": "high_control",
-     "share": 0.023,
-     "raw": 0.012
+     "share": 0.009,
+     "raw": 0.006
     },
     {
      "feature": "shock_exposure",
-     "share": 0.318,
-     "raw": 0.162
+     "share": 0.326,
+     "raw": 0.201
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 11,
-    "degree_centrality": 0.56,
+    "shared_actor_links": 13,
+    "degree_centrality": 0.53,
     "top_neighbors": [
      "e_nature",
      "e_pbm",
-     "e_siting"
+     "e_euroeth"
     ]
    },
    "counter_movement_volatility": 0.18,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.2,
+     "p_institutionalize": 0.237,
      "pathways": {
-      "Co-opted by incumbents": 0.038,
-      "Litigation-led": 0.072,
-      "Fractures into sectarianism": 0.024,
-      "Federalizes via states": 0.065
+      "Co-opted by incumbents": 0.045,
+      "Litigation-led": 0.086,
+      "Fractures into sectarianism": 0.029,
+      "Federalizes via states": 0.078
      }
     },
     "bull": {
-     "p_institutionalize": 0.244,
+     "p_institutionalize": 0.299,
      "pathways": {
-      "Co-opted by incumbents": 0.047,
-      "Litigation-led": 0.09,
-      "Fractures into sectarianism": 0.025,
-      "Federalizes via states": 0.081
+      "Co-opted by incumbents": 0.058,
+      "Litigation-led": 0.11,
+      "Fractures into sectarianism": 0.031,
+      "Federalizes via states": 0.1
      }
     },
     "bear": {
-     "p_institutionalize": 0.163,
+     "p_institutionalize": 0.186,
      "pathways": {
-      "Co-opted by incumbents": 0.03,
-      "Litigation-led": 0.058,
-      "Fractures into sectarianism": 0.023,
-      "Federalizes via states": 0.052
+      "Co-opted by incumbents": 0.035,
+      "Litigation-led": 0.066,
+      "Fractures into sectarianism": 0.026,
+      "Federalizes via states": 0.059
      }
     }
    },
@@ -2748,24 +3151,24 @@
      "name": "Prohibition (Anti-Saloon League)",
      "vehicle": "18th Amendment",
      "years_to_outcome": 26.0,
-     "distance": 1.1
+     "distance": 1.05
+    },
+    {
+     "name": "Chicano movement",
+     "vehicle": "MALDEF",
+     "years_to_outcome": 3.0,
+     "distance": 1.47
     },
     {
      "name": "Anti-ESG backlash",
      "vehicle": "Texas SB 13 / state model bills",
      "years_to_outcome": 0.5,
-     "distance": 1.58
-    },
-    {
-     "name": "#MeToo",
-     "vehicle": "Time's Up Legal Defense Fund",
-     "years_to_outcome": 1.0,
-     "distance": 1.63
+     "distance": 1.52
     }
    ],
    "counter_hypotheses": [
-    "The political landscape may shift in a way that reduces the likelihood of bipartisan support necessary for the establishment of a durable institution, particularly if there are significant changes in state leadership or public opinion.",
-    "Tech companies may proactively develop and adopt their own safety standards and reporting mechanisms, reducing the need for external regulation and the formation of a new institution."
+    "The political landscape may shift in a way that reduces the likelihood of bipartisan support necessary for the formation of durable institutions, particularly if there is a significant change in the composition of state legislatures.",
+    "Tech companies and AI developers may proactively establish their own self-regulatory frameworks and industry standards, preempting the need for state-enacted regulations and reducing the impetus for the formation of external institutions."
    ]
   },
   {
@@ -2799,41 +3202,41 @@
    ],
    "salience_velocity": 5.6,
    "institutional_readiness": 57,
-   "p24": 0.156,
-   "p24_lo": 0.083,
-   "p24_hi": 0.217,
+   "p24": 0.167,
+   "p24_lo": 0.102,
+   "p24_hi": 0.226,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.027,
-     "raw": 0.013
+     "share": 0.039,
+     "raw": 0.019
     },
     {
      "feature": "legal_talent",
-     "share": 0.539,
-     "raw": 0.255
+     "share": 0.518,
+     "raw": 0.251
     },
     {
      "feature": "elite_bridge",
-     "share": 0.0,
-     "raw": 0.0
+     "share": -0.002,
+     "raw": -0.001
     },
     {
      "feature": "high_control",
-     "share": 0.217,
+     "share": 0.21,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.217,
-     "raw": -0.103
+     "share": -0.23,
+     "raw": -0.112
     }
    ],
    "bridge_score": 0.0,
    "network": {
     "bridge_score": 0.0,
     "shared_actor_links": 2,
-    "degree_centrality": 0.12,
+    "degree_centrality": 0.11,
     "top_neighbors": [
      "e_superfund",
      "e_repro"
@@ -2842,30 +3245,30 @@
    "counter_movement_volatility": 0.18,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.156,
+     "p_institutionalize": 0.167,
      "pathways": {
-      "Co-opted by incumbents": 0.021,
-      "Litigation-led": 0.059,
-      "Fractures into sectarianism": 0.023,
-      "Federalizes via states": 0.053
+      "Co-opted by incumbents": 0.022,
+      "Litigation-led": 0.063,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.057
      }
     },
     "bull": {
-     "p_institutionalize": 0.192,
+     "p_institutionalize": 0.214,
      "pathways": {
-      "Co-opted by incumbents": 0.026,
-      "Litigation-led": 0.074,
-      "Fractures into sectarianism": 0.024,
-      "Federalizes via states": 0.067
+      "Co-opted by incumbents": 0.029,
+      "Litigation-led": 0.083,
+      "Fractures into sectarianism": 0.027,
+      "Federalizes via states": 0.075
      }
     },
     "bear": {
-     "p_institutionalize": 0.127,
+     "p_institutionalize": 0.13,
      "pathways": {
-      "Co-opted by incumbents": 0.016,
-      "Litigation-led": 0.046,
+      "Co-opted by incumbents": 0.017,
+      "Litigation-led": 0.048,
       "Fractures into sectarianism": 0.022,
-      "Federalizes via states": 0.042
+      "Federalizes via states": 0.043
      }
     }
    },
@@ -2875,24 +3278,24 @@
      "name": "Consumer advocacy",
      "vehicle": "Public Citizen",
      "years_to_outcome": 6.0,
-     "distance": 0.64
+     "distance": 0.62
     },
     {
      "name": "Net neutrality",
      "vehicle": "FCC Open Internet Order",
      "years_to_outcome": 9.0,
-     "distance": 0.79
+     "distance": 0.75
     },
     {
      "name": "Niagara Movement / NAACP founding",
      "vehicle": "NAACP",
      "years_to_outcome": 4.0,
-     "distance": 0.99
+     "distance": 0.95
     }
    ],
    "counter_hypotheses": [
-    "The forecasted movement may be delayed due to significant opposition from technology companies that could prolong the legislative process beyond 24 months.",
-    "The forecasted movement may be undermined by a lack of public awareness and advocacy, which could reduce the momentum needed to establish such institutions within the predicted timeframe."
+    "The forecasted movement may be delayed due to significant legal challenges and opposition from technology companies that could prolong the process of establishing durable institutions.",
+    "The forecasted movement may be hindered by a lack of political will or funding at the state level, which could prevent the formation of the necessary institutions within the specified timeframe."
    ]
   },
   {
@@ -2927,41 +3330,41 @@
    ],
    "salience_velocity": 12.7,
    "institutional_readiness": 70,
-   "p24": 0.178,
-   "p24_lo": 0.093,
-   "p24_hi": 0.254,
+   "p24": 0.205,
+   "p24_lo": 0.122,
+   "p24_hi": 0.279,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.077,
-     "raw": 0.03
+     "share": 0.1,
+     "raw": 0.047
     },
     {
      "feature": "legal_talent",
-     "share": 0.432,
-     "raw": 0.17
+     "share": 0.349,
+     "raw": 0.162
     },
     {
      "feature": "elite_bridge",
-     "share": 0.042,
-     "raw": 0.016
+     "share": 0.124,
+     "raw": 0.058
     },
     {
      "feature": "high_control",
-     "share": 0.261,
+     "share": 0.219,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": 0.188,
-     "raw": 0.074
+     "share": 0.208,
+     "raw": 0.097
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 16,
-    "degree_centrality": 0.62,
+    "shared_actor_links": 18,
+    "degree_centrality": 0.58,
     "top_neighbors": [
      "e_pbm",
      "e_wellness",
@@ -2971,57 +3374,57 @@
    "counter_movement_volatility": 0.18,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.178,
+     "p_institutionalize": 0.205,
      "pathways": {
-      "Co-opted by incumbents": 0.026,
-      "Litigation-led": 0.04,
-      "Fractures into sectarianism": 0.017,
-      "Federalizes via states": 0.093
+      "Co-opted by incumbents": 0.031,
+      "Litigation-led": 0.046,
+      "Fractures into sectarianism": 0.02,
+      "Federalizes via states": 0.108
      }
     },
     "bull": {
-     "p_institutionalize": 0.218,
+     "p_institutionalize": 0.26,
      "pathways": {
-      "Co-opted by incumbents": 0.033,
-      "Litigation-led": 0.05,
-      "Fractures into sectarianism": 0.018,
-      "Federalizes via states": 0.116
+      "Co-opted by incumbents": 0.039,
+      "Litigation-led": 0.06,
+      "Fractures into sectarianism": 0.022,
+      "Federalizes via states": 0.139
      }
     },
     "bear": {
-     "p_institutionalize": 0.144,
+     "p_institutionalize": 0.16,
      "pathways": {
-      "Co-opted by incumbents": 0.021,
-      "Litigation-led": 0.032,
-      "Fractures into sectarianism": 0.017,
-      "Federalizes via states": 0.074
+      "Co-opted by incumbents": 0.023,
+      "Litigation-led": 0.036,
+      "Fractures into sectarianism": 0.018,
+      "Federalizes via states": 0.082
      }
     }
    },
    "predicted_form": "institutionalized_ngo",
    "precedents": [
     {
+     "name": "Jewish communal defense organizing",
+     "vehicle": "American Jewish Committee (1906) / ADL (1913)",
+     "years_to_outcome": 3.0,
+     "distance": 0.46
+    },
+    {
      "name": "Goldwater-Reagan conservatism",
      "vehicle": "Heritage Foundation",
      "years_to_outcome": 13.0,
-     "distance": 0.89
-    },
-    {
-     "name": "Prohibition (Anti-Saloon League)",
-     "vehicle": "18th Amendment",
-     "years_to_outcome": 26.0,
-     "distance": 0.92
+     "distance": 0.85
     },
     {
      "name": "Modern environmental movement",
      "vehicle": "NRDC / Earth Day / EPA",
      "years_to_outcome": 8.0,
-     "distance": 0.92
+     "distance": 0.88
     }
    ],
    "counter_hypotheses": [
-    "Tech companies and platform operators successfully lobby against the proposed age-verification laws, arguing that they are technologically unfeasible and infringe on user privacy rights, leading to a significant delay or abandonment of such initiatives.",
-    "Public opinion and advocacy groups strongly oppose the age-verification measures, arguing that they could lead to unintended consequences such as reduced internet access for minors or increased surveillance, causing policymakers to reconsider or shelve these proposals."
+    "The forecasted movement may be delayed or hindered by significant opposition from tech companies that argue such regulations would stifle innovation and user experience.",
+    "The forecasted movement may face challenges in achieving bipartisan support, making it difficult to pass comprehensive legislation or enact state laws within the given timeframe."
    ]
   },
   {
@@ -3055,74 +3458,74 @@
    ],
    "salience_velocity": 3.3,
    "institutional_readiness": 55,
-   "p24": 0.107,
-   "p24_lo": 0.045,
-   "p24_hi": 0.161,
+   "p24": 0.11,
+   "p24_lo": 0.055,
+   "p24_hi": 0.153,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.009,
-     "raw": -0.004
+     "share": -0.017,
+     "raw": -0.009
     },
     {
      "feature": "legal_talent",
-     "share": 0.179,
-     "raw": 0.084
+     "share": 0.146,
+     "raw": 0.074
     },
     {
      "feature": "elite_bridge",
-     "share": 0.0,
-     "raw": 0.0
+     "share": -0.002,
+     "raw": -0.001
     },
     {
      "feature": "high_control",
-     "share": 0.218,
+     "share": 0.202,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.593,
-     "raw": -0.279
+     "share": -0.633,
+     "raw": -0.32
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 4,
-    "degree_centrality": 0.25,
+    "shared_actor_links": 5,
+    "degree_centrality": 0.26,
     "top_neighbors": [
      "e_kids",
-     "e_food",
-     "e_pbm"
+     "e_pbm",
+     "e_food"
     ]
    },
    "counter_movement_volatility": 0.18,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.107,
+     "p_institutionalize": 0.11,
      "pathways": {
       "Co-opted by incumbents": 0.013,
       "Litigation-led": 0.024,
-      "Fractures into sectarianism": 0.016,
-      "Federalizes via states": 0.054
+      "Fractures into sectarianism": 0.017,
+      "Federalizes via states": 0.055
      }
     },
     "bull": {
-     "p_institutionalize": 0.132,
+     "p_institutionalize": 0.142,
      "pathways": {
-      "Co-opted by incumbents": 0.017,
-      "Litigation-led": 0.03,
-      "Fractures into sectarianism": 0.017,
-      "Federalizes via states": 0.068
+      "Co-opted by incumbents": 0.018,
+      "Litigation-led": 0.032,
+      "Fractures into sectarianism": 0.018,
+      "Federalizes via states": 0.073
      }
     },
     "bear": {
-     "p_institutionalize": 0.086,
+     "p_institutionalize": 0.084,
      "pathways": {
       "Co-opted by incumbents": 0.01,
-      "Litigation-led": 0.019,
+      "Litigation-led": 0.018,
       "Fractures into sectarianism": 0.015,
-      "Federalizes via states": 0.042
+      "Federalizes via states": 0.041
      }
     }
    },
@@ -3132,19 +3535,19 @@
      "name": "Cannabis legalization",
      "vehicle": "California Proposition 215",
      "years_to_outcome": 26.0,
-     "distance": 1.0
+     "distance": 0.98
     },
     {
      "name": "Libertarian movement",
      "vehicle": "Cato Institute",
      "years_to_outcome": 6.0,
-     "distance": 1.1
+     "distance": 1.05
     },
     {
-     "name": "Psychedelic decriminalization",
-     "vehicle": "Denver decriminalization measure",
-     "years_to_outcome": 33.0,
-     "distance": 1.27
+     "name": "Mexican-American civic organizing",
+     "vehicle": "LULAC",
+     "years_to_outcome": 8.0,
+     "distance": 1.05
     }
    ],
    "counter_hypotheses": [
@@ -3183,41 +3586,41 @@
    ],
    "salience_velocity": 11.1,
    "institutional_readiness": 62,
-   "p24": 0.209,
-   "p24_lo": 0.124,
-   "p24_hi": 0.286,
+   "p24": 0.236,
+   "p24_lo": 0.154,
+   "p24_hi": 0.321,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.054,
-     "raw": 0.03
+     "share": 0.076,
+     "raw": 0.047
     },
     {
      "feature": "legal_talent",
-     "share": 0.613,
+     "share": 0.554,
      "raw": 0.34
     },
     {
      "feature": "elite_bridge",
-     "share": 0.015,
-     "raw": 0.008
+     "share": 0.046,
+     "raw": 0.028
     },
     {
      "feature": "high_control",
-     "share": 0.185,
+     "share": 0.166,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": 0.133,
-     "raw": 0.074
+     "share": 0.158,
+     "raw": 0.097
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 9,
-    "degree_centrality": 0.44,
+    "shared_actor_links": 10,
+    "degree_centrality": 0.42,
     "top_neighbors": [
      "e_datacenter",
      "e_pbm",
@@ -3227,30 +3630,30 @@
    "counter_movement_volatility": 0.18,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.209,
+     "p_institutionalize": 0.236,
      "pathways": {
-      "Co-opted by incumbents": 0.033,
-      "Litigation-led": 0.095,
-      "Fractures into sectarianism": 0.026,
-      "Federalizes via states": 0.054
+      "Co-opted by incumbents": 0.037,
+      "Litigation-led": 0.108,
+      "Fractures into sectarianism": 0.03,
+      "Federalizes via states": 0.061
      }
     },
     "bull": {
-     "p_institutionalize": 0.255,
+     "p_institutionalize": 0.298,
      "pathways": {
-      "Co-opted by incumbents": 0.041,
-      "Litigation-led": 0.119,
-      "Fractures into sectarianism": 0.028,
-      "Federalizes via states": 0.068
+      "Co-opted by incumbents": 0.048,
+      "Litigation-led": 0.139,
+      "Fractures into sectarianism": 0.032,
+      "Federalizes via states": 0.079
      }
     },
     "bear": {
-     "p_institutionalize": 0.171,
+     "p_institutionalize": 0.185,
      "pathways": {
-      "Co-opted by incumbents": 0.026,
-      "Litigation-led": 0.076,
-      "Fractures into sectarianism": 0.025,
-      "Federalizes via states": 0.043
+      "Co-opted by incumbents": 0.029,
+      "Litigation-led": 0.082,
+      "Fractures into sectarianism": 0.027,
+      "Federalizes via states": 0.047
      }
     }
    },
@@ -3260,24 +3663,24 @@
      "name": "Modern environmental movement",
      "vehicle": "NRDC / Earth Day / EPA",
      "years_to_outcome": 8.0,
-     "distance": 0.79
+     "distance": 0.75
+    },
+    {
+     "name": "Chicano movement",
+     "vehicle": "MALDEF",
+     "years_to_outcome": 3.0,
+     "distance": 0.88
     },
     {
      "name": "#MeToo",
      "vehicle": "Time's Up Legal Defense Fund",
      "years_to_outcome": 1.0,
-     "distance": 1.2
-    },
-    {
-     "name": "Conservative legal movement",
-     "vehicle": "Federalist Society",
-     "years_to_outcome": 11.0,
-     "distance": 1.38
+     "distance": 1.15
     }
    ],
    "counter_hypotheses": [
-    "The coalition may struggle to gain sufficient support from a diverse range of creators and artists, leading to internal conflicts and a lack of unified action.",
-    "Regulatory or legal barriers at the state level may prevent the coalition from achieving its goals, despite the support of influential stakeholders."
+    "Tech companies may preemptively address the concerns of creators and artists by developing transparent AI training practices that include consent and compensation mechanisms, reducing the need for a separate institution.",
+    "Legislative efforts in the specified states may face significant opposition from tech industry lobbyists, delaying or preventing the formation of any new institutions focused on AI-copyright governance."
    ]
   },
   {
@@ -3311,41 +3714,41 @@
    ],
    "salience_velocity": -2.7,
    "institutional_readiness": 60,
-   "p24": 0.142,
-   "p24_lo": 0.076,
-   "p24_hi": 0.2,
+   "p24": 0.155,
+   "p24_lo": 0.094,
+   "p24_hi": 0.215,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.038,
-     "raw": 0.013
+     "share": 0.051,
+     "raw": 0.019
     },
     {
      "feature": "legal_talent",
-     "share": 0.505,
-     "raw": 0.17
+     "share": 0.439,
+     "raw": 0.162
     },
     {
      "feature": "elite_bridge",
-     "share": 0.001,
-     "raw": 0.0
+     "share": -0.003,
+     "raw": -0.001
     },
     {
      "feature": "high_control",
-     "share": -0.236,
-     "raw": -0.079
+     "share": -0.244,
+     "raw": -0.09
     },
     {
      "feature": "shock_exposure",
-     "share": 0.22,
-     "raw": 0.074
+     "share": 0.262,
+     "raw": 0.097
     }
    ],
-   "bridge_score": 0.9,
+   "bridge_score": 0.83,
    "network": {
-    "bridge_score": 0.9,
-    "shared_actor_links": 10,
-    "degree_centrality": 0.56,
+    "bridge_score": 0.83,
+    "shared_actor_links": 12,
+    "degree_centrality": 0.58,
     "top_neighbors": [
      "e_pbm",
      "e_nature",
@@ -3355,30 +3758,30 @@
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.142,
+     "p_institutionalize": 0.155,
      "pathways": {
-      "Co-opted by incumbents": 0.016,
-      "Litigation-led": 0.036,
-      "Fractures into sectarianism": 0.026,
-      "Federalizes via states": 0.065
+      "Co-opted by incumbents": 0.017,
+      "Litigation-led": 0.039,
+      "Fractures into sectarianism": 0.028,
+      "Federalizes via states": 0.071
      }
     },
     "bull": {
-     "p_institutionalize": 0.175,
+     "p_institutionalize": 0.199,
      "pathways": {
-      "Co-opted by incumbents": 0.02,
-      "Litigation-led": 0.045,
-      "Fractures into sectarianism": 0.027,
-      "Federalizes via states": 0.083
+      "Co-opted by incumbents": 0.023,
+      "Litigation-led": 0.051,
+      "Fractures into sectarianism": 0.031,
+      "Federalizes via states": 0.094
      }
     },
     "bear": {
-     "p_institutionalize": 0.115,
+     "p_institutionalize": 0.12,
      "pathways": {
-      "Co-opted by incumbents": 0.012,
-      "Litigation-led": 0.028,
-      "Fractures into sectarianism": 0.024,
-      "Federalizes via states": 0.051
+      "Co-opted by incumbents": 0.013,
+      "Litigation-led": 0.029,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.053
      }
     }
    },
@@ -3388,24 +3791,24 @@
      "name": "Digital privacy",
      "vehicle": "California Consumer Privacy Act",
      "years_to_outcome": 5.0,
-     "distance": 1.11
+     "distance": 1.13
     },
     {
      "name": "Modern environmental movement",
      "vehicle": "NRDC / Earth Day / EPA",
      "years_to_outcome": 8.0,
-     "distance": 1.12
+     "distance": 1.14
     },
     {
      "name": "Pro-life movement",
      "vehicle": "National Right to Life Committee",
      "years_to_outcome": 1.0,
-     "distance": 1.19
+     "distance": 1.16
     }
    ],
    "counter_hypotheses": [
-    "The political climate may shift in a way that reduces support for restrictive mandates, leading to fewer legislative efforts in the specified states.",
-    "Opposition from healthcare professionals, public health advocates, and other groups may successfully counter the movement, preventing the formation of durable institutions."
+    "The political landscape may shift significantly, leading to increased support for public health measures and reducing the likelihood of restrictive legislation being enacted or maintained.",
+    "Judicial decisions at the state or federal level may rule against restrictive mandates, thereby undermining the movement's legislative efforts and reducing the chance of forming a durable institution."
    ]
   },
   {
@@ -3440,61 +3843,63 @@
    ],
    "salience_velocity": 7.4,
    "institutional_readiness": 50,
-   "p24": 0.099,
-   "p24_lo": 0.039,
-   "p24_hi": 0.151,
+   "p24": 0.104,
+   "p24_lo": 0.053,
+   "p24_hi": 0.15,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.059,
-     "raw": 0.013
+     "share": 0.074,
+     "raw": 0.019
     },
     {
      "feature": "legal_talent",
+     "share": -0.059,
+     "raw": -0.015
+    },
+    {
+     "feature": "elite_bridge",
      "share": -0.005,
      "raw": -0.001
     },
     {
-     "feature": "elite_bridge",
-     "share": 0.001,
-     "raw": 0.0
-    },
-    {
      "feature": "high_control",
-     "share": 0.054,
-     "raw": 0.012
+     "share": 0.022,
+     "raw": 0.006
     },
     {
      "feature": "shock_exposure",
-     "share": -0.882,
-     "raw": -0.191
+     "share": -0.84,
+     "raw": -0.216
     }
    ],
-   "bridge_score": 0.0,
+   "bridge_score": 1.0,
    "network": {
-    "bridge_score": 0.0,
-    "shared_actor_links": 0,
-    "degree_centrality": 0.0,
-    "top_neighbors": []
+    "bridge_score": 1.0,
+    "shared_actor_links": 1,
+    "degree_centrality": 0.05,
+    "top_neighbors": [
+     "e_antidei"
+    ]
    },
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.099,
+     "p_institutionalize": 0.104,
      "pathways": {
       "Co-opted by incumbents": 0.016,
-      "Litigation-led": 0.023,
-      "Fractures into sectarianism": 0.021,
-      "Federalizes via states": 0.04
+      "Litigation-led": 0.024,
+      "Fractures into sectarianism": 0.022,
+      "Federalizes via states": 0.042
      }
     },
     "bull": {
-     "p_institutionalize": 0.123,
+     "p_institutionalize": 0.134,
      "pathways": {
-      "Co-opted by incumbents": 0.02,
-      "Litigation-led": 0.029,
-      "Fractures into sectarianism": 0.023,
-      "Federalizes via states": 0.051
+      "Co-opted by incumbents": 0.022,
+      "Litigation-led": 0.032,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.056
      }
     },
     "bear": {
@@ -3519,13 +3924,13 @@
      "name": "Cannabis legalization",
      "vehicle": "California Proposition 215",
      "years_to_outcome": 26.0,
-     "distance": 0.8
+     "distance": 0.77
     },
     {
      "name": "Psychedelic decriminalization",
      "vehicle": "Denver decriminalization measure",
      "years_to_outcome": 33.0,
-     "distance": 0.92
+     "distance": 0.88
     }
    ],
    "counter_hypotheses": [
@@ -3564,41 +3969,41 @@
    ],
    "salience_velocity": 10.5,
    "institutional_readiness": 70,
-   "p24": 0.151,
-   "p24_lo": 0.068,
-   "p24_hi": 0.225,
+   "p24": 0.171,
+   "p24_lo": 0.096,
+   "p24_hi": 0.243,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.108,
-     "raw": 0.047
+     "share": 0.146,
+     "raw": 0.074
     },
     {
      "feature": "legal_talent",
-     "share": 0.387,
-     "raw": 0.17
+     "share": 0.32,
+     "raw": 0.162
     },
     {
      "feature": "elite_bridge",
-     "share": 0.038,
-     "raw": 0.016
+     "share": 0.113,
+     "raw": 0.058
     },
     {
      "feature": "high_control",
-     "share": 0.234,
+     "share": 0.201,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": -0.234,
-     "raw": -0.103
+     "share": -0.22,
+     "raw": -0.112
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 19,
-    "degree_centrality": 0.69,
+    "shared_actor_links": 22,
+    "degree_centrality": 0.68,
     "top_neighbors": [
      "e_kids",
      "e_nature",
@@ -3608,30 +4013,30 @@
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.151,
+     "p_institutionalize": 0.171,
      "pathways": {
-      "Co-opted by incumbents": 0.026,
-      "Litigation-led": 0.039,
-      "Fractures into sectarianism": 0.015,
-      "Federalizes via states": 0.071
+      "Co-opted by incumbents": 0.029,
+      "Litigation-led": 0.044,
+      "Fractures into sectarianism": 0.017,
+      "Federalizes via states": 0.081
      }
     },
     "bull": {
-     "p_institutionalize": 0.186,
+     "p_institutionalize": 0.219,
      "pathways": {
-      "Co-opted by incumbents": 0.032,
-      "Litigation-led": 0.049,
-      "Fractures into sectarianism": 0.016,
-      "Federalizes via states": 0.089
+      "Co-opted by incumbents": 0.038,
+      "Litigation-led": 0.058,
+      "Fractures into sectarianism": 0.018,
+      "Federalizes via states": 0.105
      }
     },
     "bear": {
-     "p_institutionalize": 0.122,
+     "p_institutionalize": 0.133,
      "pathways": {
-      "Co-opted by incumbents": 0.02,
-      "Litigation-led": 0.031,
-      "Fractures into sectarianism": 0.014,
-      "Federalizes via states": 0.057
+      "Co-opted by incumbents": 0.022,
+      "Litigation-led": 0.034,
+      "Fractures into sectarianism": 0.015,
+      "Federalizes via states": 0.062
      }
     }
    },
@@ -3641,24 +4046,24 @@
      "name": "Anti-ESG backlash",
      "vehicle": "Texas SB 13 / state model bills",
      "years_to_outcome": 0.5,
-     "distance": 0.77
+     "distance": 0.74
     },
     {
      "name": "Goldwater-Reagan conservatism",
      "vehicle": "Heritage Foundation",
      "years_to_outcome": 13.0,
-     "distance": 1.1
+     "distance": 1.05
     },
     {
-     "name": "Prohibition (Anti-Saloon League)",
-     "vehicle": "18th Amendment",
-     "years_to_outcome": 26.0,
-     "distance": 1.37
+     "name": "Chicano movement",
+     "vehicle": "MALDEF",
+     "years_to_outcome": 3.0,
+     "distance": 1.16
     }
    ],
    "counter_hypotheses": [
-    "The forecasted movement may be delayed due to political gridlock and lack of bipartisan support, reducing the likelihood of forming a durable institution within the specified timeframe.",
-    "Opposition from powerful industry stakeholders could effectively lobby against the proposed reforms, leading to significant amendments or the failure of the movement to establish a durable institution."
+    "The forecasted movement may face significant opposition from powerful industry stakeholders, delaying or preventing the formation of any durable institution within the specified timeframe.",
+    "State legislatures in AR, TX, and IA may prioritize other pressing issues over PBM reform, leading to a lack of focus and momentum needed to establish a durable institution within 24 months."
    ]
   },
   {
@@ -3692,41 +4097,41 @@
    ],
    "salience_velocity": 13.2,
    "institutional_readiness": 55,
-   "p24": 0.135,
-   "p24_lo": 0.071,
-   "p24_hi": 0.184,
+   "p24": 0.144,
+   "p24_lo": 0.087,
+   "p24_hi": 0.195,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.028,
-     "raw": -0.004
+     "share": -0.059,
+     "raw": -0.009
     },
     {
      "feature": "legal_talent",
-     "share": 0.526,
-     "raw": 0.084
+     "share": 0.51,
+     "raw": 0.074
     },
     {
      "feature": "elite_bridge",
-     "share": 0.001,
-     "raw": 0.0
+     "share": -0.008,
+     "raw": -0.001
     },
     {
      "feature": "high_control",
-     "share": 0.356,
-     "raw": 0.057
+     "share": 0.372,
+     "raw": 0.054
     },
     {
      "feature": "shock_exposure",
-     "share": -0.09,
-     "raw": -0.014
+     "share": -0.05,
+     "raw": -0.007
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 10,
-    "degree_centrality": 0.44,
+    "shared_actor_links": 12,
+    "degree_centrality": 0.42,
     "top_neighbors": [
      "e_kids",
      "e_pbm",
@@ -3736,30 +4141,30 @@
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.135,
+     "p_institutionalize": 0.144,
      "pathways": {
-      "Co-opted by incumbents": 0.016,
-      "Litigation-led": 0.029,
-      "Fractures into sectarianism": 0.022,
-      "Federalizes via states": 0.067
+      "Co-opted by incumbents": 0.017,
+      "Litigation-led": 0.031,
+      "Fractures into sectarianism": 0.024,
+      "Federalizes via states": 0.071
      }
     },
     "bull": {
-     "p_institutionalize": 0.166,
+     "p_institutionalize": 0.185,
      "pathways": {
-      "Co-opted by incumbents": 0.02,
-      "Litigation-led": 0.037,
-      "Fractures into sectarianism": 0.024,
-      "Federalizes via states": 0.085
+      "Co-opted by incumbents": 0.023,
+      "Litigation-led": 0.041,
+      "Fractures into sectarianism": 0.026,
+      "Federalizes via states": 0.094
      }
     },
     "bear": {
-     "p_institutionalize": 0.109,
+     "p_institutionalize": 0.111,
      "pathways": {
       "Co-opted by incumbents": 0.013,
-      "Litigation-led": 0.023,
+      "Litigation-led": 0.024,
       "Fractures into sectarianism": 0.021,
-      "Federalizes via states": 0.052
+      "Federalizes via states": 0.053
      }
     }
    },
@@ -3769,24 +4174,24 @@
      "name": "Pro-life movement",
      "vehicle": "National Right to Life Committee",
      "years_to_outcome": 1.0,
-     "distance": 0.53
-    },
-    {
-     "name": "Net neutrality",
-     "vehicle": "FCC Open Internet Order",
-     "years_to_outcome": 9.0,
-     "distance": 0.78
+     "distance": 0.52
     },
     {
      "name": "Digital privacy",
      "vehicle": "California Consumer Privacy Act",
      "years_to_outcome": 5.0,
-     "distance": 0.78
+     "distance": 0.76
+    },
+    {
+     "name": "Women's suffrage",
+     "vehicle": "National American Woman Suffrage Association",
+     "years_to_outcome": 42.0,
+     "distance": 0.76
     }
    ],
    "counter_hypotheses": [
-    "The forecasted movement may be delayed due to competing legislative priorities and limited political will among key stakeholders in the identified states, reducing the likelihood of timely enactment.",
-    "Public opinion and industry lobbying efforts may effectively counteract proposed restrictions, leading to the dilution or defeat of restrictive legislation in the targeted states."
+    "The forecasted movement may be hindered by strong opposition from food industry lobbyists, which could delay or prevent the formation of any durable institutions within the predicted timeframe.",
+    "Public opinion and support for food-dye and ultra-processed food restrictions may be lower than anticipated, leading to insufficient momentum for the movement to establish a durable institution within 24 months."
    ]
   },
   {
@@ -3820,74 +4225,74 @@
    ],
    "salience_velocity": 2.6,
    "institutional_readiness": 72,
-   "p24": 0.257,
-   "p24_lo": 0.148,
-   "p24_hi": 0.369,
+   "p24": 0.302,
+   "p24_lo": 0.194,
+   "p24_hi": 0.418,
    "attribution": [
     {
      "feature": "funding",
-     "share": 0.084,
-     "raw": 0.065
+     "share": 0.116,
+     "raw": 0.102
     },
     {
      "feature": "legal_talent",
-     "share": 0.444,
+     "share": 0.388,
      "raw": 0.34
     },
     {
      "feature": "elite_bridge",
-     "share": 0.011,
-     "raw": 0.008
+     "share": 0.032,
+     "raw": 0.028
     },
     {
      "feature": "high_control",
-     "share": 0.134,
+     "share": 0.116,
      "raw": 0.102
     },
     {
      "feature": "shock_exposure",
-     "share": 0.327,
-     "raw": 0.25
+     "share": 0.348,
+     "raw": 0.305
     }
    ],
-   "bridge_score": 0.3,
+   "bridge_score": 0.46,
    "network": {
-    "bridge_score": 0.3,
-    "shared_actor_links": 10,
-    "degree_centrality": 0.44,
+    "bridge_score": 0.46,
+    "shared_actor_links": 13,
+    "degree_centrality": 0.47,
     "top_neighbors": [
      "e_commsolar",
      "e_superfund",
-     "e_nature"
+     "e_euroeth"
     ]
    },
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.257,
+     "p_institutionalize": 0.302,
      "pathways": {
-      "Co-opted by incumbents": 0.036,
-      "Litigation-led": 0.103,
-      "Fractures into sectarianism": 0.023,
-      "Federalizes via states": 0.095
+      "Co-opted by incumbents": 0.042,
+      "Litigation-led": 0.121,
+      "Fractures into sectarianism": 0.027,
+      "Federalizes via states": 0.112
      }
     },
     "bull": {
-     "p_institutionalize": 0.287,
+     "p_institutionalize": 0.344,
      "pathways": {
-      "Co-opted by incumbents": 0.041,
-      "Litigation-led": 0.117,
-      "Fractures into sectarianism": 0.021,
-      "Federalizes via states": 0.108
+      "Co-opted by incumbents": 0.049,
+      "Litigation-led": 0.14,
+      "Fractures into sectarianism": 0.026,
+      "Federalizes via states": 0.13
      }
     },
     "bear": {
-     "p_institutionalize": 0.211,
+     "p_institutionalize": 0.239,
      "pathways": {
-      "Co-opted by incumbents": 0.029,
-      "Litigation-led": 0.083,
-      "Fractures into sectarianism": 0.022,
-      "Federalizes via states": 0.077
+      "Co-opted by incumbents": 0.033,
+      "Litigation-led": 0.095,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.087
      }
     }
    },
@@ -3897,24 +4302,24 @@
      "name": "#MeToo",
      "vehicle": "Time's Up Legal Defense Fund",
      "years_to_outcome": 1.0,
-     "distance": 1.28
+     "distance": 1.23
     },
     {
      "name": "Black Lives Matter",
      "vehicle": "Black Lives Matter Global Network Foundation",
      "years_to_outcome": 4.0,
-     "distance": 1.58
+     "distance": 1.52
     },
     {
-     "name": "Prohibition (Anti-Saloon League)",
-     "vehicle": "18th Amendment",
-     "years_to_outcome": 26.0,
-     "distance": 1.95
+     "name": "Chicano movement",
+     "vehicle": "MALDEF",
+     "years_to_outcome": 3.0,
+     "distance": 1.84
     }
    ],
    "counter_hypotheses": [
-    "The political landscape in the targeted states may shift significantly, leading to a reduced likelihood of successful ballot measures due to changes in voter sentiment or political priorities.",
-    "Legal challenges or court rulings at the state or federal level could preempt the need for state constitutional amendments, rendering the movement less necessary or effective."
+    "Opposition groups successfully mobilize and counteract the movement by raising awareness and funding for anti-abortion initiatives, leading to a decline in support for reproductive-access ballot measures.",
+    "Key states experience significant political shifts that result in the election of officials who are strongly opposed to reproductive-access measures, thereby hindering the movement's progress and ability to form a durable institution."
    ]
   },
   {
@@ -3947,41 +4352,41 @@
    ],
    "salience_velocity": 7.6,
    "institutional_readiness": 55,
-   "p24": 0.182,
-   "p24_lo": 0.111,
-   "p24_hi": 0.248,
+   "p24": 0.196,
+   "p24_lo": 0.129,
+   "p24_hi": 0.263,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.01,
-     "raw": -0.004
+     "share": -0.017,
+     "raw": -0.009
     },
     {
      "feature": "legal_talent",
-     "share": 0.578,
-     "raw": 0.255
+     "share": 0.505,
+     "raw": 0.251
     },
     {
      "feature": "elite_bridge",
-     "share": -0.018,
-     "raw": -0.008
+     "share": -0.061,
+     "raw": -0.031
     },
     {
      "feature": "high_control",
-     "share": 0.026,
-     "raw": 0.012
+     "share": 0.012,
+     "raw": 0.006
     },
     {
      "feature": "shock_exposure",
-     "share": 0.368,
-     "raw": 0.162
+     "share": 0.405,
+     "raw": 0.201
     }
    ],
-   "bridge_score": 0.75,
+   "bridge_score": 0.6,
    "network": {
-    "bridge_score": 0.75,
-    "shared_actor_links": 4,
-    "degree_centrality": 0.25,
+    "bridge_score": 0.6,
+    "shared_actor_links": 5,
+    "degree_centrality": 0.26,
     "top_neighbors": [
      "e_datacenter",
      "e_creators",
@@ -3991,30 +4396,30 @@
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.182,
+     "p_institutionalize": 0.196,
      "pathways": {
-      "Co-opted by incumbents": 0.018,
-      "Litigation-led": 0.061,
-      "Fractures into sectarianism": 0.033,
-      "Federalizes via states": 0.07
+      "Co-opted by incumbents": 0.019,
+      "Litigation-led": 0.066,
+      "Fractures into sectarianism": 0.035,
+      "Federalizes via states": 0.076
      }
     },
     "bull": {
-     "p_institutionalize": 0.223,
+     "p_institutionalize": 0.249,
      "pathways": {
-      "Co-opted by incumbents": 0.022,
-      "Litigation-led": 0.077,
-      "Fractures into sectarianism": 0.035,
-      "Federalizes via states": 0.089
+      "Co-opted by incumbents": 0.025,
+      "Litigation-led": 0.086,
+      "Fractures into sectarianism": 0.039,
+      "Federalizes via states": 0.099
      }
     },
     "bear": {
-     "p_institutionalize": 0.148,
+     "p_institutionalize": 0.153,
      "pathways": {
       "Co-opted by incumbents": 0.014,
-      "Litigation-led": 0.048,
-      "Fractures into sectarianism": 0.031,
-      "Federalizes via states": 0.055
+      "Litigation-led": 0.049,
+      "Fractures into sectarianism": 0.032,
+      "Federalizes via states": 0.057
      }
     }
    },
@@ -4024,24 +4429,24 @@
      "name": "Digital privacy",
      "vehicle": "California Consumer Privacy Act",
      "years_to_outcome": 5.0,
-     "distance": 1.0
+     "distance": 0.98
     },
     {
      "name": "Modern environmental movement",
      "vehicle": "NRDC / Earth Day / EPA",
      "years_to_outcome": 8.0,
-     "distance": 1.38
+     "distance": 1.34
     },
     {
      "name": "Niagara Movement / NAACP founding",
      "vehicle": "NAACP",
      "years_to_outcome": 4.0,
-     "distance": 1.44
+     "distance": 1.39
     }
    ],
    "counter_hypotheses": [
-    "The political landscape may shift in a way that makes it more difficult for any single state to successfully pass and maintain such legislation, reducing the likelihood of a durable institution forming.",
-    "Public opinion and advocacy efforts may not sufficiently support the movement, leading to a lack of sustained momentum and resources needed to establish a durable institution within the given timeframe."
+    "The political climate may shift in a way that makes it less likely for such legislation to gain traction or support from key stakeholders.",
+    "Opposition from influential groups or public sentiment may grow stronger, leading to increased resistance against the formation of any related institutions."
    ]
   },
   {
@@ -4074,41 +4479,41 @@
    ],
    "salience_velocity": 13.1,
    "institutional_readiness": 12,
-   "p24": 0.034,
-   "p24_lo": 0.009,
-   "p24_hi": 0.071,
+   "p24": 0.031,
+   "p24_lo": 0.01,
+   "p24_hi": 0.062,
    "attribution": [
     {
      "feature": "funding",
-     "share": -0.034,
-     "raw": -0.039
+     "share": -0.047,
+     "raw": -0.064
     },
     {
      "feature": "legal_talent",
-     "share": -0.225,
-     "raw": -0.257
+     "share": -0.209,
+     "raw": -0.281
     },
     {
      "feature": "elite_bridge",
-     "share": -0.028,
-     "raw": -0.032
+     "share": -0.088,
+     "raw": -0.119
     },
     {
      "feature": "high_control",
-     "share": -0.546,
-     "raw": -0.624
+     "share": -0.495,
+     "raw": -0.667
     },
     {
      "feature": "shock_exposure",
-     "share": -0.167,
-     "raw": -0.191
+     "share": -0.16,
+     "raw": -0.216
     }
    ],
    "bridge_score": 1.0,
    "network": {
     "bridge_score": 1.0,
-    "shared_actor_links": 15,
-    "degree_centrality": 0.69,
+    "shared_actor_links": 17,
+    "degree_centrality": 0.63,
     "top_neighbors": [
      "e_kids",
      "e_pbm",
@@ -4118,29 +4523,29 @@
    "counter_movement_volatility": 0.29,
    "scenarios": {
     "base": {
-     "p_institutionalize": 0.034,
+     "p_institutionalize": 0.031,
      "pathways": {
-      "Co-opted by incumbents": 0.002,
-      "Litigation-led": 0.003,
-      "Fractures into sectarianism": 0.027,
-      "Federalizes via states": 0.003
+      "Co-opted by incumbents": 0.001,
+      "Litigation-led": 0.002,
+      "Fractures into sectarianism": 0.025,
+      "Federalizes via states": 0.002
      }
     },
     "bull": {
-     "p_institutionalize": 0.043,
+     "p_institutionalize": 0.04,
      "pathways": {
       "Co-opted by incumbents": 0.002,
       "Litigation-led": 0.004,
-      "Fractures into sectarianism": 0.033,
+      "Fractures into sectarianism": 0.031,
       "Federalizes via states": 0.004
      }
     },
     "bear": {
-     "p_institutionalize": 0.027,
+     "p_institutionalize": 0.024,
      "pathways": {
       "Co-opted by incumbents": 0.001,
       "Litigation-led": 0.002,
-      "Fractures into sectarianism": 0.023,
+      "Fractures into sectarianism": 0.019,
       "Federalizes via states": 0.002
      }
     }
@@ -4151,24 +4556,400 @@
      "name": "Branch Davidians",
      "vehicle": "none (dead end)",
      "years_to_outcome": 34.0,
-     "distance": 1.04
+     "distance": 1.02
     },
     {
      "name": "Weather Underground",
      "vehicle": "none (dead end)",
      "years_to_outcome": 7.0,
-     "distance": 1.04
+     "distance": 1.02
     },
     {
      "name": "Peoples Temple",
      "vehicle": "none (dead end)",
      "years_to_outcome": 23.0,
-     "distance": 1.53
+     "distance": 1.5
     }
    ],
    "counter_hypotheses": [
     "The online communities may lack the necessary resources and organizational skills to form a durable institution despite their shared interests.",
     "Government regulations or legal challenges could arise that prevent the formation of such an institution within the forecasted timeframe."
+   ]
+  },
+  {
+   "id": "e_whiteid",
+   "name": "Explicit white-identity advocacy organization (H1)",
+   "lane": "Civil Rights/Identity",
+   "states": [
+    "US"
+   ],
+   "lean": "R",
+   "desc": "A new national organization explicitly advocating for white Americans as a group, modeled on the NAACP, ADL or LULAC.",
+   "features": {
+    "funding": 0.25,
+    "legal_talent": 0.3,
+    "state_house": 0.2,
+    "elite_bridge": 0.15,
+    "high_control": 0.3,
+    "shock_exposure": 0.7
+   },
+   "attention_series": [
+    32.8,
+    32.0,
+    32.0,
+    42.6,
+    39.8,
+    51.7,
+    44.1,
+    45.2
+   ],
+   "salience_velocity": 6.1,
+   "institutional_readiness": 22,
+   "p24": 0.09,
+   "p24_lo": 0.045,
+   "p24_hi": 0.137,
+   "attribution": [
+    {
+     "feature": "funding",
+     "share": -0.092,
+     "raw": -0.05
+    },
+    {
+     "feature": "legal_talent",
+     "share": -0.192,
+     "raw": -0.104
+    },
+    {
+     "feature": "elite_bridge",
+     "share": -0.192,
+     "raw": -0.104
+    },
+    {
+     "feature": "high_control",
+     "share": -0.345,
+     "raw": -0.186
+    },
+    {
+     "feature": "shock_exposure",
+     "share": 0.179,
+     "raw": 0.097
+    }
+   ],
+   "bridge_score": 0.0,
+   "network": {
+    "bridge_score": 0.0,
+    "shared_actor_links": 0,
+    "degree_centrality": 0.0,
+    "top_neighbors": []
+   },
+   "counter_movement_volatility": 0.15,
+   "scenarios": {
+    "base": {
+     "p_institutionalize": 0.09,
+     "pathways": {
+      "Co-opted by incumbents": 0.008,
+      "Litigation-led": 0.02,
+      "Fractures into sectarianism": 0.045,
+      "Federalizes via states": 0.016
+     }
+    },
+    "bull": {
+     "p_institutionalize": 0.116,
+     "pathways": {
+      "Co-opted by incumbents": 0.012,
+      "Litigation-led": 0.028,
+      "Fractures into sectarianism": 0.054,
+      "Federalizes via states": 0.023
+     }
+    },
+    "bear": {
+     "p_institutionalize": 0.069,
+     "pathways": {
+      "Co-opted by incumbents": 0.006,
+      "Litigation-led": 0.014,
+      "Fractures into sectarianism": 0.038,
+      "Federalizes via states": 0.011
+     }
+    }
+   },
+   "predicted_form": "institutionalized_ngo",
+   "precedents": [
+    {
+     "name": "Anti-Vietnam War movement",
+     "vehicle": "National Mobilization Committee",
+     "years_to_outcome": 4.3,
+     "distance": 1.6
+    },
+    {
+     "name": "Agrarian populism (Grange/Alliances)",
+     "vehicle": "People's Party",
+     "years_to_outcome": 25.0,
+     "distance": 1.66
+    },
+    {
+     "name": "Occupy Wall Street",
+     "vehicle": "none (dead end)",
+     "years_to_outcome": 15.0,
+     "distance": 1.7
+    }
+   ],
+   "counter_hypotheses": [
+    "The proposed organization may face significant legal and ethical barriers that prevent its establishment and operation, such as anti-discrimination laws and public backlash.",
+    "Potential members or supporters of the organization may be deterred by negative media coverage and social stigma, leading to insufficient support for the organization to become a durable institution."
+   ]
+  },
+  {
+   "id": "e_antidei",
+   "name": "Anti-DEI / colorblind civil-rights litigation",
+   "lane": "Civil Rights/Identity",
+   "states": [
+    "US"
+   ],
+   "lean": "R",
+   "desc": "Litigation and agency complaints challenging race-conscious programs on behalf of majority-group plaintiffs, framed as colorblind equal protection.",
+   "features": {
+    "funding": 0.7,
+    "legal_talent": 0.9,
+    "state_house": 0.7,
+    "elite_bridge": 0.7,
+    "high_control": 0,
+    "shock_exposure": 0.8
+   },
+   "attention_series": [
+    29.7,
+    34.0,
+    34.0,
+    39.4,
+    47.6,
+    43.1,
+    53.8,
+    52.6
+   ],
+   "salience_velocity": 8.4,
+   "institutional_readiness": 75,
+   "p24": 0.298,
+   "p24_lo": 0.189,
+   "p24_hi": 0.408,
+   "attribution": [
+    {
+     "feature": "funding",
+     "share": 0.086,
+     "raw": 0.074
+    },
+    {
+     "feature": "legal_talent",
+     "share": 0.497,
+     "raw": 0.429
+    },
+    {
+     "feature": "elite_bridge",
+     "share": 0.067,
+     "raw": 0.058
+    },
+    {
+     "feature": "high_control",
+     "share": 0.118,
+     "raw": 0.102
+    },
+    {
+     "feature": "shock_exposure",
+     "share": 0.233,
+     "raw": 0.201
+    }
+   ],
+   "bridge_score": 0.8,
+   "network": {
+    "bridge_score": 0.8,
+    "shared_actor_links": 10,
+    "degree_centrality": 0.53,
+    "top_neighbors": [
+     "e_superfund",
+     "e_commsolar",
+     "e_datacenter"
+    ]
+   },
+   "counter_movement_volatility": 0.15,
+   "scenarios": {
+    "base": {
+     "p_institutionalize": 0.298,
+     "pathways": {
+      "Co-opted by incumbents": 0.044,
+      "Litigation-led": 0.131,
+      "Fractures into sectarianism": 0.026,
+      "Federalizes via states": 0.097
+     }
+    },
+    "bull": {
+     "p_institutionalize": 0.372,
+     "pathways": {
+      "Co-opted by incumbents": 0.056,
+      "Litigation-led": 0.166,
+      "Fractures into sectarianism": 0.027,
+      "Federalizes via states": 0.123
+     }
+    },
+    "bear": {
+     "p_institutionalize": 0.236,
+     "pathways": {
+      "Co-opted by incumbents": 0.035,
+      "Litigation-led": 0.102,
+      "Fractures into sectarianism": 0.024,
+      "Federalizes via states": 0.075
+     }
+    }
+   },
+   "predicted_form": "single_issue_litigation",
+   "precedents": [
+    {
+     "name": "#MeToo",
+     "vehicle": "Time's Up Legal Defense Fund",
+     "years_to_outcome": 1.0,
+     "distance": 1.05
+    },
+    {
+     "name": "Conservative legal movement",
+     "vehicle": "Federalist Society",
+     "years_to_outcome": 11.0,
+     "distance": 1.24
+    },
+    {
+     "name": "Chicano movement",
+     "vehicle": "MALDEF",
+     "years_to_outcome": 3.0,
+     "distance": 1.33
+    }
+   ],
+   "counter_hypotheses": [
+    "The political and legal landscape may shift to favor race-conscious programs, reducing the incentive and support for anti-DEI litigation.",
+    "Key legal precedents or changes in agency policies may emerge that effectively limit the avenues available for anti-DEI litigation, making it less likely to form a durable institution."
+   ]
+  },
+  {
+   "id": "e_euroeth",
+   "name": "European-heritage ethnic coalition advocacy",
+   "lane": "Civil Rights/Identity",
+   "states": [
+    "NY",
+    "PA",
+    "IL"
+   ],
+   "lean": "B",
+   "desc": "Italian-, Irish- and Polish-American heritage groups coordinating on anti-defamation and representation issues.",
+   "features": {
+    "funding": 0.3,
+    "legal_talent": 0.3,
+    "state_house": 0.4,
+    "elite_bridge": 0.4,
+    "high_control": 0,
+    "shock_exposure": 0.3
+   },
+   "attention_series": [
+    35.8,
+    39.3,
+    39.1,
+    42.6,
+    43.7,
+    42.1,
+    36.0,
+    38.1
+   ],
+   "salience_velocity": 0.3,
+   "institutional_readiness": 35,
+   "p24": 0.086,
+   "p24_lo": 0.04,
+   "p24_hi": 0.124,
+   "attribution": [
+    {
+     "feature": "funding",
+     "share": -0.061,
+     "raw": -0.036
+    },
+    {
+     "feature": "legal_talent",
+     "share": -0.175,
+     "raw": -0.104
+    },
+    {
+     "feature": "elite_bridge",
+     "share": -0.052,
+     "raw": -0.031
+    },
+    {
+     "feature": "high_control",
+     "share": 0.172,
+     "raw": 0.102
+    },
+    {
+     "feature": "shock_exposure",
+     "share": -0.54,
+     "raw": -0.32
+    }
+   ],
+   "bridge_score": 1.0,
+   "network": {
+    "bridge_score": 1.0,
+    "shared_actor_links": 20,
+    "degree_centrality": 0.63,
+    "top_neighbors": [
+     "e_nature",
+     "e_commsolar",
+     "e_aisafety"
+    ]
+   },
+   "counter_movement_volatility": 0.15,
+   "scenarios": {
+    "base": {
+     "p_institutionalize": 0.086,
+     "pathways": {
+      "Co-opted by incumbents": 0.014,
+      "Litigation-led": 0.02,
+      "Fractures into sectarianism": 0.024,
+      "Federalizes via states": 0.027
+     }
+    },
+    "bull": {
+     "p_institutionalize": 0.111,
+     "pathways": {
+      "Co-opted by incumbents": 0.019,
+      "Litigation-led": 0.028,
+      "Fractures into sectarianism": 0.028,
+      "Federalizes via states": 0.037
+     }
+    },
+    "bear": {
+     "p_institutionalize": 0.066,
+     "pathways": {
+      "Co-opted by incumbents": 0.01,
+      "Litigation-led": 0.015,
+      "Fractures into sectarianism": 0.021,
+      "Federalizes via states": 0.02
+     }
+    }
+   },
+   "predicted_form": "institutionalized_ngo",
+   "precedents": [
+    {
+     "name": "Nisei civic organizing",
+     "vehicle": "Japanese American Citizens League",
+     "years_to_outcome": 6.0,
+     "distance": 0.57
+    },
+    {
+     "name": "Mexican-American civic organizing",
+     "vehicle": "LULAC",
+     "years_to_outcome": 8.0,
+     "distance": 0.72
+    },
+    {
+     "name": "Psychedelic decriminalization",
+     "vehicle": "Denver decriminalization measure",
+     "years_to_outcome": 33.0,
+     "distance": 0.97
+    }
+   ],
+   "counter_hypotheses": [
+    "The diverse interests and historical rivalries among Italian-, Irish-, and Polish-American heritage groups may hinder effective coordination and collaboration on common issues, reducing the likelihood of forming a durable institution.",
+    "External political and social dynamics, such as shifts in national or state policies, may divert attention and resources away from the advocacy efforts of these heritage groups, impacting their ability to establish a lasting organization."
    ]
   }
  ],
@@ -4180,36 +4961,45 @@
    "high_control",
    "shock_exposure"
   ],
-  "beta": [
-   -0.172,
-   -0.853,
-   -0.082,
-   0.908,
-   -0.883
+  "theta": [
+   3.6702956727942526,
+   -0.27516630413212717,
+   -0.887946784522792,
+   -0.29343751404321144,
+   0.9609179387015306,
+   -1.0423022481149913,
+   0.0923594429304439
   ],
-  "weibull_shape": 1.12,
+  "beta": [
+   -0.275,
+   -0.888,
+   -0.293,
+   0.961,
+   -1.042
+  ],
+  "weibull_shape": 1.1,
   "validation": {
    "horizon_years": 5.0,
-   "brier": 0.244,
-   "brier_climatology": 0.247,
-   "brier_skill": 0.011,
+   "brier": 0.229,
+   "brier_climatology": 0.246,
+   "brier_skill": 0.071,
    "reliability": [
     {
      "bin": "0.00-0.33",
-     "n": 24,
-     "mean_pred": 0.25,
-     "observed": 0.38
+     "n": 25,
+     "mean_pred": 0.24,
+     "observed": 0.28
     },
     {
      "bin": "0.33-0.66",
-     "n": 19,
-     "mean_pred": 0.41,
-     "observed": 0.53
+     "n": 25,
+     "mean_pred": 0.44,
+     "observed": 0.6
     }
    ],
-   "n": 43,
-   "events": 38,
-   "censored": 5
+   "n": 50,
+   "events": 44,
+   "censored": 6
   }
  },
  "hawkes": {
@@ -5355,6 +6145,382 @@
      "institutional": 1
     }
    ]
+  },
+  "Civil Rights/Identity": {
+   "mu": 0.5250422147928474,
+   "branching": 0.15488746814180557,
+   "beta": 0.5141448373817262,
+   "half_life_years": 1.348155481030959,
+   "current_intensity": 0.6363998857949843,
+   "expected_events_next_2y": 1.407169679756394,
+   "curve_x": [
+    2012.48,
+    2012.57,
+    2012.66,
+    2012.74,
+    2012.83,
+    2012.92,
+    2013.01,
+    2013.1,
+    2013.19,
+    2013.27,
+    2013.36,
+    2013.45,
+    2013.54,
+    2013.63,
+    2013.71,
+    2013.8,
+    2013.89,
+    2013.98,
+    2014.07,
+    2014.16,
+    2014.24,
+    2014.33,
+    2014.42,
+    2014.51,
+    2014.6,
+    2014.68,
+    2014.77,
+    2014.86,
+    2014.95,
+    2015.04,
+    2015.13,
+    2015.21,
+    2015.3,
+    2015.39,
+    2015.48,
+    2015.57,
+    2015.65,
+    2015.74,
+    2015.83,
+    2015.92,
+    2016.01,
+    2016.1,
+    2016.18,
+    2016.27,
+    2016.36,
+    2016.45,
+    2016.54,
+    2016.62,
+    2016.71,
+    2016.8,
+    2016.89,
+    2016.98,
+    2017.07,
+    2017.15,
+    2017.24,
+    2017.33,
+    2017.42,
+    2017.51,
+    2017.59,
+    2017.68,
+    2017.77,
+    2017.86,
+    2017.95,
+    2018.04,
+    2018.12,
+    2018.21,
+    2018.3,
+    2018.39,
+    2018.48,
+    2018.56,
+    2018.65,
+    2018.74,
+    2018.83,
+    2018.92,
+    2019.01,
+    2019.09,
+    2019.18,
+    2019.27,
+    2019.36,
+    2019.45,
+    2019.53,
+    2019.62,
+    2019.71,
+    2019.8,
+    2019.89,
+    2019.97,
+    2020.06,
+    2020.15,
+    2020.24,
+    2020.33,
+    2020.42,
+    2020.5,
+    2020.59,
+    2020.68,
+    2020.77,
+    2020.86,
+    2020.94,
+    2021.03,
+    2021.12,
+    2021.21,
+    2021.3,
+    2021.39,
+    2021.47,
+    2021.56,
+    2021.65,
+    2021.74,
+    2021.83,
+    2021.91,
+    2022.0,
+    2022.09,
+    2022.18,
+    2022.27,
+    2022.36,
+    2022.44,
+    2022.53,
+    2022.62,
+    2022.71,
+    2022.8,
+    2022.88,
+    2022.97,
+    2023.06,
+    2023.15,
+    2023.24,
+    2023.33,
+    2023.41,
+    2023.5,
+    2023.59,
+    2023.68,
+    2023.77,
+    2023.85,
+    2023.94,
+    2024.03,
+    2024.12,
+    2024.21,
+    2024.3,
+    2024.38,
+    2024.47,
+    2024.56,
+    2024.65,
+    2024.74,
+    2024.82,
+    2024.91,
+    2025.0,
+    2025.09,
+    2025.18,
+    2025.27,
+    2025.35,
+    2025.44,
+    2025.53,
+    2025.62,
+    2025.71,
+    2025.79,
+    2025.88,
+    2025.97,
+    2026.06,
+    2026.15,
+    2026.24,
+    2026.32,
+    2026.41,
+    2026.5
+   ],
+   "curve_y": [
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.525,
+    0.602,
+    0.599,
+    0.596,
+    0.593,
+    0.59,
+    0.587,
+    0.584,
+    0.581,
+    0.579,
+    0.576,
+    0.574,
+    0.572,
+    0.57,
+    0.645,
+    0.639,
+    0.634,
+    0.629,
+    0.625,
+    0.62,
+    0.616,
+    0.612,
+    0.608,
+    0.605,
+    0.601,
+    0.598,
+    0.594,
+    0.591,
+    0.588,
+    0.586,
+    0.583,
+    0.58,
+    0.578,
+    0.576,
+    0.573,
+    0.571,
+    0.569,
+    0.567,
+    0.565,
+    0.564,
+    0.562,
+    0.56,
+    0.559,
+    0.557,
+    0.556,
+    0.554,
+    0.553,
+    0.552,
+    0.627,
+    0.623,
+    0.618,
+    0.614,
+    0.61,
+    0.607,
+    0.603,
+    0.6,
+    0.596,
+    0.593,
+    0.59,
+    0.587,
+    0.584,
+    0.582,
+    0.579,
+    0.577,
+    0.575,
+    0.572,
+    0.57,
+    0.568,
+    0.566,
+    0.565,
+    0.563,
+    0.561,
+    0.56,
+    0.558,
+    0.557,
+    0.555,
+    0.554,
+    0.553,
+    0.551,
+    0.629,
+    0.625,
+    0.62,
+    0.616,
+    0.612,
+    0.608,
+    0.604,
+    0.601,
+    0.597,
+    0.594,
+    0.591,
+    0.588,
+    0.664,
+    0.658,
+    0.652,
+    0.646,
+    0.641,
+    0.636,
+    0.631,
+    0.626,
+    0.622,
+    0.618,
+    0.613,
+    0.61,
+    0.606,
+    0.602,
+    0.599,
+    0.595,
+    0.592,
+    0.589,
+    0.587,
+    0.584,
+    0.581,
+    0.579,
+    0.576,
+    0.653,
+    0.648,
+    0.642,
+    0.637,
+    0.632,
+    0.627,
+    0.623,
+    0.618,
+    0.614,
+    0.61,
+    0.606,
+    0.603,
+    0.599,
+    0.596,
+    0.593,
+    0.59,
+    0.587,
+    0.584,
+    0.66,
+    0.654,
+    0.648,
+    0.643,
+    0.717,
+    0.708,
+    0.7,
+    0.693,
+    0.685,
+    0.678,
+    0.671,
+    0.665,
+    0.659,
+    0.653,
+    0.647,
+    0.642,
+    0.636
+   ],
+   "n_events": 8,
+   "institutional_share": 0.62,
+   "events": [
+    {
+     "t": 2013.48,
+     "label": "Shelby County v. Holder (Jun 2013)",
+     "institutional": 1
+    },
+    {
+     "t": 2014.61,
+     "label": "Ferguson protests (Aug 2014)",
+     "institutional": 0
+    },
+    {
+     "t": 2017.61,
+     "label": "Charlottesville rally (Aug 2017)",
+     "institutional": 0
+    },
+    {
+     "t": 2020.4,
+     "label": "George Floyd protests (May 2020)",
+     "institutional": 0
+    },
+    {
+     "t": 2021.45,
+     "label": "State bills restricting race-related curricula (2021)",
+     "institutional": 1
+    },
+    {
+     "t": 2023.49,
+     "label": "SFFA v. Harvard (Jun 2023)",
+     "institutional": 1
+    },
+    {
+     "t": 2025.06,
+     "label": "Executive order ending federal DEI programs (Jan 2025)",
+     "institutional": 1
+    },
+    {
+     "t": 2025.43,
+     "label": "Ames v. Ohio Dept. of Youth Services (Jun 2025)",
+     "institutional": 1
+    }
+   ]
   }
  },
  "abm": [
@@ -6198,41 +7364,177 @@
  "compliance": {
   "cases": [
    {
+    "total_lobbying": 0.0,
+    "lobbying_nontaxable_amount": 0.0,
+    "grassroots_nontaxable_amount": 0.0,
+    "lobbying_excess": 0.0,
+    "grassroots_excess": 0.0,
+    "excess_lobbying_expenditures": 0.0,
+    "excise_tax": 0.0,
     "exempt": 0,
-    "lobbying": 0.0,
-    "grassroots": 0.0
+    "direct": 0,
+    "grassroots": 0
    },
    {
+    "total_lobbying": 15000.0,
+    "lobbying_nontaxable_amount": 20000.0,
+    "grassroots_nontaxable_amount": 5000.0,
+    "lobbying_excess": 0.0,
+    "grassroots_excess": 0.0,
+    "excess_lobbying_expenditures": 0.0,
+    "excise_tax": 0.0,
     "exempt": 100000,
-    "lobbying": 20000.0,
-    "grassroots": 5000.0
+    "direct": 10000,
+    "grassroots": 5000
    },
    {
+    "total_lobbying": 120000.0,
+    "lobbying_nontaxable_amount": 100000.0,
+    "grassroots_nontaxable_amount": 25000.0,
+    "lobbying_excess": 20000.0,
+    "grassroots_excess": 5000.0,
+    "excess_lobbying_expenditures": 20000.0,
+    "excise_tax": 5000.0,
     "exempt": 500000,
-    "lobbying": 100000.0,
-    "grassroots": 25000.0
+    "direct": 90000,
+    "grassroots": 30000
    },
    {
+    "total_lobbying": 210000.0,
+    "lobbying_nontaxable_amount": 175000.0,
+    "grassroots_nontaxable_amount": 43750.0,
+    "lobbying_excess": 35000.0,
+    "grassroots_excess": 16250.0,
+    "excess_lobbying_expenditures": 35000.0,
+    "excise_tax": 8750.0,
     "exempt": 1000000,
-    "lobbying": 175000.0,
-    "grassroots": 43750.0
+    "direct": 150000,
+    "grassroots": 60000
    },
    {
+    "total_lobbying": 300000.0,
+    "lobbying_nontaxable_amount": 225000.0,
+    "grassroots_nontaxable_amount": 56250.0,
+    "lobbying_excess": 75000.0,
+    "grassroots_excess": 0.0,
+    "excess_lobbying_expenditures": 75000.0,
+    "excise_tax": 18750.0,
     "exempt": 1500000,
-    "lobbying": 225000.0,
-    "grassroots": 56250.0
+    "direct": 260000,
+    "grassroots": 40000
    },
    {
+    "total_lobbying": 420000.0,
+    "lobbying_nontaxable_amount": 400000.0,
+    "grassroots_nontaxable_amount": 100000.0,
+    "lobbying_excess": 20000.0,
+    "grassroots_excess": 20000.0,
+    "excess_lobbying_expenditures": 20000.0,
+    "excise_tax": 5000.0,
     "exempt": 5000000,
-    "lobbying": 400000.0,
-    "grassroots": 100000.0
+    "direct": 300000,
+    "grassroots": 120000
    },
    {
+    "total_lobbying": 1300000.0,
+    "lobbying_nontaxable_amount": 1000000.0,
+    "grassroots_nontaxable_amount": 250000.0,
+    "lobbying_excess": 300000.0,
+    "grassroots_excess": 150000.0,
+    "excess_lobbying_expenditures": 300000.0,
+    "excise_tax": 75000.0,
     "exempt": 17000000,
-    "lobbying": 1000000.0,
-    "grassroots": 250000.0
+    "direct": 900000,
+    "grassroots": 400000
    }
   ],
+  "ceiling_cases": [
+   {
+    "lobbying_ceiling": 450000.0,
+    "grassroots_ceiling": 112500.0,
+    "lobbying_ceiling_exceeded": false,
+    "grassroots_ceiling_exceeded": false,
+    "exemption_at_risk": false,
+    "inputs": [
+     400000,
+     300000,
+     100000,
+     75000
+    ]
+   },
+   {
+    "lobbying_ceiling": 450000.0,
+    "grassroots_ceiling": 112500.0,
+    "lobbying_ceiling_exceeded": true,
+    "grassroots_ceiling_exceeded": true,
+    "exemption_at_risk": true,
+    "inputs": [
+     500000,
+     300000,
+     120000,
+     75000
+    ]
+   },
+   {
+    "lobbying_ceiling": 450000.0,
+    "grassroots_ceiling": 112500.0,
+    "lobbying_ceiling_exceeded": false,
+    "grassroots_ceiling_exceeded": false,
+    "exemption_at_risk": false,
+    "inputs": [
+     450000,
+     300000,
+     112500,
+     75000
+    ]
+   }
+  ],
+  "regimes": {
+   "institutionalized_ngo": [
+    [
+     "501(c)(3) public charity",
+     "Lobbying must be insubstantial, or within 501(h) limits if elected. No candidate electioneering."
+    ],
+    [
+     "501(c)(4) social welfare org",
+     "Lobbying unlimited if it serves the mission; political campaign activity cannot be the primary activity."
+    ],
+    [
+     "Lobbying Disclosure Act",
+     "Registration once paid staff or firms meet the contact and 20%-of-time tests and the inflation-adjusted dollar thresholds. LD-2 quarterly, LD-203 semiannual."
+    ]
+   ],
+   "electoral_faction": [
+    [
+     "FEC / PAC rules",
+     "Contribution limits and reporting for federal candidates and PACs (limits change each cycle)."
+    ],
+    [
+     "Section 527 / ballot committees",
+     "State ballot-measure committees follow state law in each listed state."
+    ],
+    [
+     "State lobbying registration",
+     "Each listed state has its own registration and reporting rules (not modeled)."
+    ]
+   ],
+   "single_issue_litigation": [
+    [
+     "501(c)(3) public-interest law firm",
+     "Litigation and amicus briefs are not lobbying. Testimony counts as lobbying unless it is technical advice requested in writing by a committee, or nonpartisan analysis."
+    ],
+    [
+     "Lobbying Disclosure Act",
+     "Applies only if the group also employs or hires lobbyists who meet the LDA tests."
+    ]
+   ],
+   "high_control_deadend": [
+    [
+     "No regulated vehicle expected",
+     "Engagement is a reputational-risk question, not a disclosure question. Research public conduct only; never profile members."
+    ]
+   ]
+  },
   "catala_source": "rules/lobbying_limits.catala_en",
   "checks": {
    "500k": true,
@@ -6241,6 +7543,254 @@
    "cap": true
   }
  },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "An explicitly white-identity advocacy organization, modelled on the NAACP, AJC/ADL or LULAC, grows out of current movements and institutionalizes within 24 months.",
+   "precedents": [
+    {
+     "id": "naacp",
+     "name": "Niagara Movement / NAACP founding",
+     "group": "Black Americans",
+     "start": 1905,
+     "vehicle": "NAACP",
+     "years": 4,
+     "institutionalized": true,
+     "funding": 0.4,
+     "legal": 0.8,
+     "elite_bridge": 0.5,
+     "note": "Durable; mainstream access; litigation arm (LDF, 1940) won Brown v. Board."
+    },
+    {
+     "id": "jewdef",
+     "name": "Jewish communal defense organizing",
+     "group": "Jewish Americans",
+     "start": 1903,
+     "vehicle": "American Jewish Committee (1906) / ADL (1913)",
+     "years": 3,
+     "institutionalized": true,
+     "funding": 0.6,
+     "legal": 0.6,
+     "elite_bridge": 0.8,
+     "note": "Durable; mainstream access; anti-defamation model copied by later groups."
+    },
+    {
+     "id": "mexam",
+     "name": "Mexican-American civic organizing",
+     "group": "Mexican Americans",
+     "start": 1921,
+     "vehicle": "LULAC",
+     "years": 8,
+     "institutionalized": true,
+     "funding": 0.3,
+     "legal": 0.4,
+     "elite_bridge": 0.4,
+     "note": "Durable; mainstream access; still the oldest Latino civil rights group."
+    },
+    {
+     "id": "chicano",
+     "name": "Chicano movement",
+     "group": "Mexican Americans",
+     "start": 1965,
+     "vehicle": "MALDEF",
+     "years": 3,
+     "institutionalized": true,
+     "funding": 0.7,
+     "legal": 0.8,
+     "elite_bridge": 0.6,
+     "note": "Durable; foundation-funded litigation shop."
+    },
+    {
+     "id": "jacl",
+     "name": "Nisei civic organizing",
+     "group": "Japanese Americans",
+     "start": 1923,
+     "vehicle": "Japanese American Citizens League",
+     "years": 6,
+     "institutionalized": true,
+     "funding": 0.3,
+     "legal": 0.3,
+     "elite_bridge": 0.4,
+     "note": "Durable; led the redress campaign that won the Civil Liberties Act of 1988."
+    },
+    {
+     "id": "massres",
+     "name": "Massive Resistance (segregationist)",
+     "group": "White Southerners (segregationist)",
+     "start": 1954.4,
+     "vehicle": "Citizens' Councils",
+     "years": 0.2,
+     "institutionalized": true,
+     "funding": 0.6,
+     "legal": 0.5,
+     "elite_bridge": 0.85,
+     "note": "Formed fast with elite sponsorship, then collapsed as segregation lost legal and elite support."
+    },
+    {
+     "id": "whiterts",
+     "name": "White-rights organizing (1980s-90s)",
+     "group": "White Americans (explicit)",
+     "start": 1980,
+     "vehicle": "none durable",
+     "years": 46,
+     "institutionalized": false,
+     "funding": 0.15,
+     "legal": 0.1,
+     "elite_bridge": 0.05,
+     "note": "No durable mainstream vehicle; groups stayed marginal and stigmatized."
+    },
+    {
+     "id": "colorblind",
+     "name": "Anti-affirmative-action legal movement",
+     "group": "Framed as race-neutral",
+     "start": 1978,
+     "vehicle": "Center for Individual Rights",
+     "years": 11,
+     "institutionalized": true,
+     "funding": 0.6,
+     "legal": 0.9,
+     "elite_bridge": 0.7,
+     "note": "Durable; won at the Supreme Court. Advances overlapping goals without white-identity framing."
+    }
+   ],
+   "vehicles": [
+    {
+     "id": "e_whiteid",
+     "label": "Explicit white-identity advocacy org (the hypothesis as stated)",
+     "p24": 0.09,
+     "lo": 0.045,
+     "hi": 0.137
+    },
+    {
+     "id": "e_antidei",
+     "label": "Colorblind / anti-DEI litigation (absorbs the demand under race-neutral framing)",
+     "p24": 0.298,
+     "lo": 0.189,
+     "hi": 0.408
+    },
+    {
+     "id": "e_euroeth",
+     "label": "European-heritage ethnic groups (Italian-, Irish-, Polish-American)",
+     "p24": 0.086,
+     "lo": 0.04,
+     "hi": 0.124
+    }
+   ],
+   "elite_sweep": [
+    {
+     "elite_bridge": 0.0,
+     "p24": 0.086
+    },
+    {
+     "elite_bridge": 0.05,
+     "p24": 0.087
+    },
+    {
+     "elite_bridge": 0.1,
+     "p24": 0.088
+    },
+    {
+     "elite_bridge": 0.15,
+     "p24": 0.09
+    },
+    {
+     "elite_bridge": 0.2,
+     "p24": 0.091
+    },
+    {
+     "elite_bridge": 0.25,
+     "p24": 0.092
+    },
+    {
+     "elite_bridge": 0.3,
+     "p24": 0.094
+    },
+    {
+     "elite_bridge": 0.35,
+     "p24": 0.095
+    },
+    {
+     "elite_bridge": 0.4,
+     "p24": 0.097
+    },
+    {
+     "elite_bridge": 0.45,
+     "p24": 0.098
+    },
+    {
+     "elite_bridge": 0.5,
+     "p24": 0.1
+    },
+    {
+     "elite_bridge": 0.55,
+     "p24": 0.101
+    },
+    {
+     "elite_bridge": 0.6,
+     "p24": 0.103
+    },
+    {
+     "elite_bridge": 0.65,
+     "p24": 0.104
+    },
+    {
+     "elite_bridge": 0.7,
+     "p24": 0.106
+    },
+    {
+     "elite_bridge": 0.75,
+     "p24": 0.108
+    },
+    {
+     "elite_bridge": 0.8,
+     "p24": 0.109
+    },
+    {
+     "elite_bridge": 0.85,
+     "p24": 0.111
+    },
+    {
+     "elite_bridge": 0.9,
+     "p24": 0.113
+    },
+    {
+     "elite_bridge": 0.95,
+     "p24": 0.114
+    },
+    {
+     "elite_bridge": 1.0,
+     "p24": 0.116
+    }
+   ],
+   "base_features": [
+    0.25,
+    0.3,
+    0.15,
+    0.3,
+    0.7
+   ],
+   "signals": [
+    "Elite bridge: elected officials, major donors or established law firms publicly affiliating. Historically the strongest separator between the Citizens' Councils (formed in weeks) and the 1980s groups (never mainstreamed).",
+    "Legal talent: experienced appellate counsel taking cases under explicit group-identity framing, not colorblind framing.",
+    "Funding visibility: 990 filings showing foundation grants, and access to mainstream payment processors and banks.",
+    "Framing drift: whether existing colorblind litigation groups begin to adopt explicit group-identity language, or the reverse.",
+    "Counter-mobilization: designation as a hate group, deplatforming, or donor boycotts, which historically cut the elite bridge."
+   ],
+   "llm": {
+    "for": [
+     "Recent political discourse has increasingly highlighted racial identity and group advocacy, potentially creating a fertile ground for a new organization to gain traction.",
+     "The success of colorblind litigation strategies in high-profile cases like SFFA v. Harvard may lead some to seek more explicit advocacy for white Americans, feeling underrepresented in current political dynamics.",
+     "The rise of social media and online organizing tools provides new avenues for mobilizing support and resources for niche advocacy groups."
+    ],
+    "against": [
+     "Historically, similar organizations have struggled to gain lasting mainstream acceptance and political access, suggesting a potential repeat of past failures.",
+     "Current political polarization and the stigma associated with explicitly racial advocacy may deter potential donors and supporters from backing such an organization.",
+     "The legal and social landscape has evolved to prioritize inclusivity and diversity, making it challenging for a group advocating solely for one racial identity to gain widespread legitimacy."
+    ],
+    "most_likely_alternative": "The hypothesis is unlikely to materialize, and any such organization would likely remain marginal and struggle for sustained influence."
+   }
+  }
+ ],
  "historical": [
   {
    "id": "fed",
@@ -6628,6 +8178,69 @@
    "end": 2021.5,
    "vehicle": "Texas SB 13 / state model bills",
    "kind": "electoral_faction"
+  },
+  {
+   "id": "jewdef",
+   "name": "Jewish communal defense organizing",
+   "start": 1903,
+   "event": 1906,
+   "end": 1906,
+   "vehicle": "American Jewish Committee (1906) / ADL (1913)",
+   "kind": "institutionalized_ngo"
+  },
+  {
+   "id": "mexam",
+   "name": "Mexican-American civic organizing",
+   "start": 1921,
+   "event": 1929,
+   "end": 1929,
+   "vehicle": "LULAC",
+   "kind": "institutionalized_ngo"
+  },
+  {
+   "id": "chicano",
+   "name": "Chicano movement",
+   "start": 1965,
+   "event": 1968,
+   "end": 1968,
+   "vehicle": "MALDEF",
+   "kind": "single_issue_litigation"
+  },
+  {
+   "id": "jacl",
+   "name": "Nisei civic organizing",
+   "start": 1923,
+   "event": 1929,
+   "end": 1929,
+   "vehicle": "Japanese American Citizens League",
+   "kind": "institutionalized_ngo"
+  },
+  {
+   "id": "massres",
+   "name": "Massive Resistance (segregationist)",
+   "start": 1954.4,
+   "event": 1954.6,
+   "end": 1954.6,
+   "vehicle": "Citizens' Councils",
+   "kind": "electoral_faction"
+  },
+  {
+   "id": "whiterts",
+   "name": "White-rights organizing (1980s-90s)",
+   "start": 1980,
+   "event": null,
+   "end": 2026,
+   "vehicle": "",
+   "kind": "institutionalized_ngo"
+  },
+  {
+   "id": "colorblind",
+   "name": "Anti-affirmative-action legal movement",
+   "start": 1978,
+   "event": 1989,
+   "end": 1989,
+   "vehicle": "Center for Individual Rights",
+   "kind": "single_issue_litigation"
   }
  ]
 }
